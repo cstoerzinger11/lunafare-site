@@ -18,5 +18,5 @@
 ## Links
 
 - Home and calculator: https://lunafare.ai/
-- Agent Pricing Tracker (every term, sourced and dated): https://lunafare.ai/agent-pricing
+- Agent Pricing Tracker (every term, sourced and dated): https://lunafare.ai/agent-pricing/
 - Contact: hello@lunafare.ai
