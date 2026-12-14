@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ServiceNow AI Agent Pricing: What Outside Agents Cost in Assists | Lunafare AI</title>
-<meta name="description" content="How ServiceNow charges outside AI agents (Claude, ChatGPT, Copilot, your own) through its MCP Server: assists per call and per record, the default $0.20 overage, a worked example, and what ServiceNow hasn't said yet. Every figure sourced.">
+<meta name="description" content="How ServiceNow charges outside AI agents (Claude, ChatGPT, Copilot, your own) through its MCP Server, from ServiceNow's own Otto Overview and Overage Fee Schedule: assists per call and per record, the default $0.20 overage, a worked example, and what ServiceNow hasn't said yet. Every figure sourced.">
 <link rel="canonical" href="https://lunafare.ai/servicenow-agent-pricing/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b1530">
@@ -24,6 +24,7 @@
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lunafare AI","item":"https://lunafare.ai/"},{"@type":"ListItem","position":2,"name":"Agent Pricing Tracker","item":"https://lunafare.ai/agent-pricing/"},{"@type":"ListItem","position":3,"name":"ServiceNow agent pricing","item":"https://lunafare.ai/servicenow-agent-pricing/"}]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How does ServiceNow charge outside AI agents?","acceptedAnswer":{"@type":"Answer","text":"As of December 2026: in assists, per the ServiceNow Otto Overview effective November 12, 2026. One call to the ServiceNow MCP Server is 1 assist; records written through it are 1 assist per 20 records and records read are 1 per 100. Any Otto or Now Assist skill the work runs adds that skill's published assist count. The default overage fee is $0.20 per assist (ServiceNow Overage Fee Schedule, effective January 30, 2026); your contract may set a different price."}},
+{"@type":"Question","name":"Does ServiceNow publish its assist pricing for AI agents?","acceptedAnswer":{"@type":"Answer","text":"As of December 2026: partly. The ServiceNow Otto Overview (effective November 12, 2026, section 2.1) publishes assist counts per MCP Server call, per record read or written, and per Otto or Now Assist skill, and the ServiceNow Overage Fee Schedule (effective January 30, 2026) sets a default overage of $0.20 per assist. Each customer's included assist pool and contract price are set in its order form and aren't public."}},
 {"@type":"Question","name":"Do outside agents use the same assists as Now Assist?","acceptedAnswer":{"@type":"Answer","text":"As of December 2026: yes. ServiceNow lists MCP Server calls and record reads and writes in the same assist table as its own Otto and Now Assist skills. Included assists are set by contract and pooled across the account for 12-month periods; use above the pool is invoiced."}},
 {"@type":"Question","name":"Does a business rule or flow make an agent's action cost more on ServiceNow?","acceptedAnswer":{"@type":"Answer","text":"As of December 2026: ordinary business rules and flows don't add assists by themselves. Automation adds assists when it runs an Otto or Now Assist skill or LLM call. ServiceNow hasn't said whether an ordinary flow started by an agent's write counts as an 'Automation execution', which its table lists at 5 assists."}}
 ]}
@@ -121,6 +122,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </tbody></table></div>
 <p>We count record assists fractionally across the week (1,000 ÷ 20). If ServiceNow rounds up per call, each update would be at least 1 assist. The unpublished terms move this one workload from about $10 to over $1,200 a week. If the incidents also trigger a ticket summary skill, add 1 assist each. Whether any of this is invoiced depends on how much of your contract's assist pool is left.</p>
 </div>
+
+<h2 id="published">Does ServiceNow publish its assist pricing?</h2>
+<p>Partly. The assist counts are published: the <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/servicenow-otto-overview.pdf" rel="nofollow">Otto Overview</a> (effective Nov 12, 2026, section 2.1) lists assists per MCP Server call, per record read or written, and per Otto / Now Assist skill. The default overage price, $0.20 per assist, is in the <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/sn-overage-fee-schedule.pdf" rel="nofollow">Overage Fee Schedule</a> (effective Jan 30, 2026). What isn't public is your own pool and contract price, which are set in your order form, and the three terms listed above.</p>
 
 <h2 id="unknowns">What ServiceNow hasn't said yet</h2>
 <ol>
