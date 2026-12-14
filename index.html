@@ -30,7 +30,7 @@
 {"@type":"SoftwareApplication","name":"Lunafare AI agent cost scan","applicationCategory":"BusinessApplication","operatingSystem":"Windows, macOS, Linux","url":"https://lunafare.ai/#scan","publisher":{"@id":"https://lunafare.ai/#org"},"description":"A free, read-only scan that estimates what AI agents would cost today on the platforms that charge them, priced from each platform's published rates and your own automation. Salesforce scans are available now; ServiceNow and Microsoft Dynamics 365 are in prototype.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Which platforms do you support?","acceptedAnswer":{"@type":"Answer","text":"Any platform that charges AI agents, or has said it will. Salesforce scans are ready today; ServiceNow and Microsoft Dynamics 365 scans are in prototype. Preflight's gateway is built to work with any platform an agent calls, and the platforms our first users name decide what comes next."}},
-{"@type":"Question","name":"Am I being billed already?","acceptedAnswer":{"@type":"Answer","text":"It depends on the platform. Salesforce gives at least 30 days' written notice before metering starts, and agents already in use must be registered by March 8, 2027. ServiceNow counts outside-agent actions against assists now. Others, like Workday, haven't published a price for outside agents."}},
+{"@type":"Question","name":"Am I being billed already?","acceptedAnswer":{"@type":"Answer","text":"It depends on the platform. Salesforce gives at least 30 days' written notice before metering starts, personal agents already in use must be registered by March 8, 2027, and enterprise agents are targeted for February 2027. ServiceNow counts outside-agent actions against assists now. Others, like Workday, haven't published a price for outside agents."}},
 {"@type":"Question","name":"Is Lunafare AI part of any of these platforms?","acceptedAnswer":{"@type":"Answer","text":"No. Lunafare AI is independent. We read each platform's published terms and your own configuration, and show what they mean together."}},
 {"@type":"Question","name":"What's still unclear in the pricing?","acceptedAnswer":{"@type":"Answer","text":"A lot. Salesforce hasn't said whether before-save Flows count as Advanced, or whether a multi-record call is one action. ServiceNow hasn't published assist values for every case. Where a rule is unclear we show a low to high range rather than guess."}},
 {"@type":"Question","name":"Will the recommended fixes break anything?","acceptedAnswer":{"@type":"Answer","text":"Nothing changes until your team makes the change. Each one says what the automation does, which fields it uses, and why it ran when it did. Some rules run on every change for a good reason; those we leave flagged, not fixed. Test changes in a sandbox first."}},
@@ -227,7 +227,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
   <div><b>$0.01 to $0.10</b><p>Salesforce, per outside-agent action. The tenfold jump comes from the automation an action sets off.</p></div>
   <div><b>1 assist</b><p>ServiceNow, per call to its MCP Server, plus more for records written or read. Default overage is $0.20 an assist.</p></div>
   <div><b>0.1 credit</b><p>Microsoft, per Dataverse MCP tool call an outside agent makes, at $0.01 a Copilot Credit pay-as-you-go.</p></div>
-  <div><b>Mar 8, 2027</b><p>The first deadline to register agents already in use (Salesforce). It won't be the last.</p></div>
+  <div><b>Feb 2027</b><p>Salesforce enterprise agents, the kind that pay from the first action, are targeted to go live. Personal agents in use must register by March 8.</p></div>
 </div></section>
 
 <section class="band" id="shift"><div class="wrap">
@@ -235,7 +235,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
   <p class="lead">Seat licences assumed a person behind every click. Agents break that, so each platform is choosing how to charge for them. Three models have appeared, and most companies will face all three at once.</p>
   <div class="models" id="models">
     <article class="model"><header><h3>Priced per action</h3><p>Each thing an agent does is counted and charged.</p></header>
-      <div class="pl"><b>Salesforce<em class="on">Live</em></b><p>$0.01 per Standard action, $0.10 when it fires automation. Register agents by March 8, 2027; billing follows at least 30 days' notice.</p></div>
+      <div class="pl"><b>Salesforce<em class="on">Live</em></b><p>$0.01 per Standard action, $0.10 when it fires automation. Personal agents in use must register by March 8, 2027; enterprise agents follow from February 2027. Billing follows at least 30 days' notice.</p></div>
       <div class="pl"><b>ServiceNow<em class="on">Live</em></b><p>Outside agents act through its MCP server and consume assists, the same currency as its own AI: 1 assist per MCP call, plus 1 per 20 records written or 100 read, with overage at $0.20 an assist. It's not yet clear whether call and record charges stack.</p></div>
     </article>
     <article class="model"><header><h3>Paid in credits</h3><p>Agent work draws down a prepaid pool you top up.</p></header>
@@ -248,6 +248,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
       <div class="pl"><b>Others<em class="part">Watching</em></b><p>HubSpot, Zendesk, SAP and NetSuite: no outside-agent fee announced. We'll add each when it is.</p></div>
     </article>
   </div>
+  <p class="small" style="margin:14px 0 0"><a href="/agent-pricing">See the full Agent Pricing Tracker</a>: every term, its source and what the vendors haven't said yet.</p>
   <details class="src"><summary>Sources, checked December 14, 2026</summary><ul>
     <li>Salesforce, "How Agents Will Work with Salesforce, and What It Will Cost", December 2, 2026, and the Flex Credits rate card</li>
     <li><a href="https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-opens-its-full-system-of-action-to-every-AI-Agent-in-the-enterprise/default.aspx">ServiceNow: opens its full system of action to every AI agent in the enterprise</a></li>
@@ -437,7 +438,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
   <h2>Questions</h2>
   <div class="faq">
     <details open><summary>Which platforms do you support?</summary><p>Any platform that charges AI agents, or has said it will. Salesforce scans are ready today; ServiceNow and Microsoft Dynamics 365 scans are in prototype. Preflight's gateway is built to work with any platform an agent calls, and the platforms our first users name decide what comes next.</p></details>
-    <details><summary>Am I being billed already?</summary><p>It depends on the platform. Salesforce gives at least 30 days' written notice before metering starts, and agents already in use must be registered by March 8, 2027. ServiceNow counts outside-agent actions against assists now. Others, like Workday, haven't published a price for outside agents.</p></details>
+    <details><summary>Am I being billed already?</summary><p>It depends on the platform. Salesforce gives at least 30 days' written notice before metering starts, personal agents already in use must be registered by March 8, 2027, and enterprise agents are targeted for February 2027. ServiceNow counts outside-agent actions against assists now. Others, like Workday, haven't published a price for outside agents.</p></details>
     <details><summary>Is Lunafare AI part of any of these platforms?</summary><p>No. Lunafare AI is independent. We read each platform's published terms and your own configuration, and show what they mean together.</p></details>
     <details><summary>What's still unclear in the pricing?</summary><p>A lot. Salesforce hasn't said whether before-save Flows count as Advanced, or whether a multi-record call is one action. ServiceNow hasn't published assist values for every case. Where a rule is unclear we show a low to high range rather than guess.</p></details>
     <details><summary>Will the recommended fixes break anything?</summary><p>Nothing changes until your team makes the change. Each one says what the automation does, which fields it uses, and why it ran when it did. Some rules run on every change for a good reason; those we leave flagged, not fixed. Test changes in a sandbox first.</p></details>

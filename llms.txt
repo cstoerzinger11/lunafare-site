@@ -10,7 +10,7 @@
 
 ## Agent pricing by platform (checked December 14, 2026)
 
-- Salesforce (announced December 2, 2026): $0.01 per Standard action (2 Flex Credits at $0.005); $0.10 per Advanced action (20 credits), which includes any call that fires a Flow or Apex. Personal agents draw first on a pooled allowance (500 actions per licensed user a month on Enterprise and Unlimited); enterprise agents on an integration user are metered from the first action. Agents already in use must be registered by March 8, 2027. Billing starts only after at least 30 days' written notice. Unknown: whether before-save Flows count as Advanced, and whether a multi-record call is one action.
+- Salesforce (announced December 2, 2026): $0.01 per Standard action (2 Flex Credits at $0.005); $0.10 per Advanced action (20 credits), which includes any call that fires a Flow or Apex. Personal agents draw first on a pooled allowance (500 actions per licensed user a month on Enterprise and Unlimited); enterprise agents on an integration user are metered from the first action. Personal agents already in use must be registered by March 8, 2027; enterprise agents are targeted for February 2027. Billing starts only after at least 30 days' written notice. Unknown: whether before-save Flows count as Advanced, and whether a multi-record call is one action.
 - ServiceNow (Otto Overview, effective November 12, 2026): 1 assist per ServiceNow MCP Server call; record writes 1 assist per 20 records, reads 1 per 100; default overage $0.20 per assist. Unknown: whether one call pays both the per-call and per-record rows.
 - Microsoft Dataverse / Dynamics 365 (Copilot Credits Guide, December 2026): 0.1 Copilot Credit per Dataverse MCP tool call; $0.01 per credit pay-as-you-go. Ordinary flows and plug-ins add no credits; AI steps and Copilot Studio agents do.
 - Reported, not confirmed by the vendor: Atlassian Rovo MCP (basic calls free, enriched calls 1 to 10 Rovo credits), Workday Agent Gateway (Flex Credits; price not public), SAP (AI Units per agent action). HubSpot, NetSuite and Slack: no outside-agent fee reported.
@@ -18,4 +18,5 @@
 ## Links
 
 - Home and calculator: https://lunafare.ai/
+- Agent Pricing Tracker (every term, sourced and dated): https://lunafare.ai/agent-pricing
 - Contact: hello@lunafare.ai

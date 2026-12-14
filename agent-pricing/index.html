@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Pricing Tracker: Salesforce, ServiceNow, Microsoft and More | Lunafare AI</title>
+<meta name="description" content="What Salesforce, ServiceNow, Microsoft, Atlassian, Workday, SAP and other platforms charge AI agents that work inside them. Every figure sourced and dated; unknowns marked unknown.">
+<link rel="canonical" href="https://lunafare.ai/agent-pricing">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1530">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lunafare AI">
+<meta property="og:title" content="AI Agent Pricing Tracker">
+<meta property="og:description" content="What each business platform charges AI agents, with the source and the date checked.">
+<meta property="og:url" content="https://lunafare.ai/agent-pricing">
+<meta property="og:image" content="https://lunafare.ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Source of every figure: rates.json, platforms/servicenow/rates.json, platforms/microsoft/rates.json, FUTURE_STATE.md section 3 (copy: gtm/agent_pricing_tracker.md). Update those first, then this page, the change log and dateModified. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Article","@id":"https://lunafare.ai/agent-pricing#article","headline":"AI Agent Pricing Tracker","description":"What each business platform charges AI agents that work inside it, with the source and the date checked.","datePublished":"2026-12-14","dateModified":"2026-12-14","url":"https://lunafare.ai/agent-pricing","image":"https://lunafare.ai/og.png","author":{"@type":"Organization","@id":"https://lunafare.ai/#org","name":"Lunafare AI","url":"https://lunafare.ai/"},"publisher":{"@id":"https://lunafare.ai/#org"},"about":["AI agent pricing","Salesforce agent pricing","ServiceNow assists","Microsoft Copilot Credits"]},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lunafare AI","item":"https://lunafare.ai/"},{"@type":"ListItem","position":2,"name":"Agent Pricing Tracker","item":"https://lunafare.ai/agent-pricing"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much does Salesforce charge AI agents?","acceptedAnswer":{"@type":"Answer","text":"As of December 2026: Salesforce announced on December 2, 2026 that outside agents pay per action in Flex Credits at $0.005 each: a Standard action (one create, read, update or delete on one object) is 2 credits, $0.01; an Advanced action (several objects, a business process API, or any call that fires a Flow or Apex) is 20 credits, $0.10. Personal agents already in use must be registered by March 8, 2027; enterprise and partner agents are targeted for general availability in February 2027, with no registration deadline announced for them. Billing starts only after at least 30 days' written notice."}},
+{"@type":"Question","name":"How does ServiceNow charge outside AI agents?","acceptedAnswer":{"@type":"Answer","text":"As of December 2026: In assists, per the ServiceNow Otto Overview effective November 12, 2026: 1 assist per call to the ServiceNow MCP Server; record writes 1 assist per 20 records and reads 1 per 100. The default overage fee is $0.20 per assist. Whether one call pays both the per-call and per-record rows is not stated."}},
+{"@type":"Question","name":"How does Microsoft charge AI agents for Dataverse and Dynamics 365?","acceptedAnswer":{"@type":"Answer","text":"As of December 2026: In Copilot Credits, $0.01 each pay-as-you-go, per Microsoft's Copilot Credits Guide (December 2026). A deterministic Dataverse MCP tool call is 0.1 credit. The search_data tool and LLM-based Dynamics 365 tools are usage-based with no fixed figure."}}
+]}
+]}
+</script>
+<style>
+:root{color-scheme:light;--ink:#0b1530;--mute:#5b6478;--line:#dcdfe6;--tide:#0f6e82;--bg:#f4f2ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+nav{background:#0b1530;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,16px)}
+nav a.home{display:inline-flex;align-items:center;gap:10px;color:#f4f2ea;text-decoration:none;font:600 22px Sora,"Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:-.02em;padding:14px 0}
+nav .ai{margin-left:-4px;font-weight:400;color:#6fd6e8}
+nav a.cta{background:#6fd6e8;color:#0b1530;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:8px;font-size:15px}
+main{max-width:1040px;margin:0 auto;padding:40px 20px 64px}
+h1,h2,h3{font-family:Sora,"Segoe UI",system-ui,-apple-system,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+h1{font-size:clamp(30px,4.5vw,44px);margin:0 0 10px}
+h2{font-size:24px;margin:44px 0 8px}
+.lede{font-size:18px;max-width:720px;margin:0 0 8px}
+.meta{color:var(--mute);margin:0 0 20px;font-size:15px}
+a{color:var(--tide)}
+.tbl{overflow-x:auto;margin:10px 0 8px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:#fbfaf6}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.src{color:var(--mute);font-size:14px;margin:4px 0 0}
+.tag{display:inline-block;font:600 12px/1 Inter,"Segoe UI",system-ui,sans-serif;padding:4px 7px;border-radius:5px;white-space:nowrap}
+.off{background:#d4f2f8;color:#0b1530}
+.sec{background:#ebe7da;color:#0b1530}
+.asm{background:#e6e9f2;color:#0b1530}
+.unk{background:#0b1530;color:#f4f2ea}
+dl.key{display:grid;grid-template-columns:max-content 1fr;gap:6px 12px;margin:10px 0}
+dl.key dd{margin:0}
+.box{background:#0b1530;color:#f4f2ea;border-radius:12px;padding:22px 24px;margin:40px 0 0}
+.box h2{margin:0 0 6px;color:#f4f2ea}
+.box p{margin:0 0 14px;max-width:680px}
+.box a{display:inline-block;background:#6fd6e8;color:#0b1530;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+ol li{margin:0 0 6px}
+.note{font-size:14px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;max-width:760px}
+tr.grp td{background:#fbfaf6;font:600 13px/1.3 Inter,"Segoe UI",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+tr.rep td{color:#3d4558}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<nav><a class="home" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <span class="ai">ai</span></a><a class="cta" href="/#join">Get a free scan</a></nav>
+<main>
+<h1>AI Agent Pricing Tracker</h1>
+<p class="lede">What each business platform charges AI agents (Claude, ChatGPT, Copilot or your own) that work inside it, with the source and the date we checked. When a vendor hasn't said, we write "unknown".</p>
+<p class="meta">Last updated December 14, 2026 · Vendor terms checked December 10–14, 2026</p>
+<p class="note">Figures are our reading of each vendor's published terms as of the dates shown. Vendors change their terms often, and your own contract may differ. Check the vendor's current terms before relying on any figure. This page is not legal, financial or procurement advice.</p>
+
+<dl class="key">
+<dt><span class="tag off">Official</span></dt><dd>From the vendor's own published terms.</dd>
+<dt><span class="tag sec">Reported</span></dt><dd>Reported by a third party; not yet confirmed from the vendor.</dd>
+<dt><span class="tag asm">Assumed</span></dt><dd>The vendor gives a rule but not a number for this case; we show the range our scan uses.</dd>
+<dt><span class="tag unk">Unknown</span></dt><dd>The vendor hasn't said.</dd>
+</dl>
+
+<h2 id="glance">At a glance</h2>
+<div class="tbl"><table>
+<thead><tr><th>Platform</th><th>How outside agents are charged</th><th>Status</th><th>Confidence</th><th>Checked</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="5">Published by the vendor</td></tr>
+<tr><td><a href="#salesforce">Salesforce</a></td><td>Per action: $0.01 Standard, $0.10 Advanced (fires a Flow or Apex, or spans several objects)</td><td>Announced Dec 2, 2026. Personal agents in use: register by Mar 8, 2027. Enterprise agents: targeted for Feb 2027. Not metered yet: billing after at least 30 days' written notice</td><td><span class="tag off">Official</span></td><td>Dec 10, 2026</td></tr>
+<tr><td><a href="#servicenow">ServiceNow</a></td><td>In assists: 1 per MCP Server call; writes 1 per 20 records, reads 1 per 100; $0.20 default overage per assist</td><td>Published (Otto Overview, effective Nov 12, 2026)</td><td><span class="tag off">Official</span></td><td>Dec 11, 2026</td></tr>
+<tr><td><a href="#microsoft">Microsoft Dataverse / Dynamics 365</a></td><td>In Copilot Credits: 0.1 per Dataverse MCP tool call; $0.01 a credit pay-as-you-go</td><td>Published (Copilot Credits Guide, Dec 2026)</td><td><span class="tag off">Official</span></td><td>Dec 11, 2026</td></tr>
+<tr class="grp"><td colspan="5">Reported or not yet priced for outside agents</td></tr>
+<tr class="rep"><td><a href="#reported">Atlassian Jira / Confluence</a></td><td>Rovo MCP basic reads and writes free; enriched calls 1–10 Rovo credits; $0.01 a credit after a per-user allowance</td><td>Reported live since Dec 3, 2026</td><td><span class="tag sec">Reported</span></td><td>Dec 14, 2026</td></tr>
+<tr class="rep"><td>Workday</td><td>No outside-agent price confirmed</td><td>Rate card through sales</td><td><span class="tag unk">Unknown</span></td><td>Dec 10, 2026</td></tr>
+<tr class="rep"><td>Zendesk</td><td>No outside-agent price confirmed</td><td>Watching</td><td><span class="tag unk">Unknown</span></td><td>Dec 10, 2026</td></tr>
+<tr class="rep"><td>SAP</td><td>No outside-agent price published (its own agents use AI Units)</td><td>2027 terms unpublished</td><td><span class="tag unk">Unknown</span></td><td>Dec 14, 2026</td></tr>
+<tr class="rep"><td>HubSpot</td><td>No outside-agent fee announced (reported)</td><td>Watching</td><td><span class="tag sec">Reported</span></td><td>Dec 10, 2026</td></tr>
+<tr class="rep"><td>NetSuite</td><td>No outside-agent fee announced (reported)</td><td>Watching</td><td><span class="tag sec">Reported</span></td><td>Dec 10, 2026</td></tr>
+<tr class="rep"><td><a href="#reported">Slack</a></td><td>No fee; apps that aren't Marketplace-approved are rate-limited</td><td>Published (Slack changelog, May 29, 2025)</td><td><span class="tag off">Official</span></td><td>Dec 14, 2026</td></tr>
+</tbody></table></div>
+
+<h2 id="salesforce">Salesforce agent pricing</h2>
+<p class="src">Source: Salesforce, <a href="https://salesforce.com/news/stories/agents-pricing-packaging-update" rel="nofollow">"How Agents Will Work with Salesforce, and What It Will Cost"</a> (Dec 2, 2026), and the Flex Credits rate card. Effective Dec 2, 2026; checked Dec 10, 2026.</p>
+<div class="tbl"><table>
+<thead><tr><th>Term</th><th>Value</th><th>Confidence</th></tr></thead>
+<tbody>
+<tr><td>Flex Credit price</td><td>$0.005</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Standard action: one create, read, update or delete on one object (metadata included)</td><td>2 credits = <strong>$0.01</strong></td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Advanced action: work across several objects, a business process API, or any call that fires a Flow or Apex (record-triggered automation included)</td><td>20 credits = <strong>$0.10</strong></td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Describe and discover calls</td><td>Free within fair use</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Failed requests</td><td>Not charged</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Personal agents (signed in as one person): pooled monthly allowance per licensed user</td><td>Starter 200, Pro Suite 200, Enterprise 500, Unlimited 500, Core 5,000, Advanced 5,000, Max 12,500, Agentforce 1 12,500 actions</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Enterprise agents (shared integration user)</td><td>Metered from the first action</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Ordinary integrations (not registered agents)</td><td>Keep their API limits and pricing; not metered</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Registration deadline for personal agents already in use</td><td><strong>March 8, 2027</strong></td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Enterprise and partner agents</td><td>Targeted for general availability in February 2027; no registration deadline announced. Every agent must register and identify itself</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Sandboxes, scratch orgs, Developer Edition orgs</td><td>Free within fair use</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>When billing starts</td><td>Not yet. Only after at least 30 days' written notice</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Do before-save Flows, workflow rules or Process Builder count as Advanced?</td><td>Not stated</td><td><span class="tag unk">Unknown</span></td></tr>
+<tr><td>Is a multi-record call one action or one per record?</td><td>Not stated</td><td><span class="tag unk">Unknown</span></td></tr>
+</tbody></table></div>
+
+<h2 id="servicenow">ServiceNow agent pricing</h2>
+<p class="src">Sources: <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/servicenow-otto-overview.pdf" rel="nofollow">ServiceNow Otto Overview</a> (formerly Now Assist Overview), effective Nov 12, 2026, section 2.1; <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/sn-overage-fee-schedule.pdf" rel="nofollow">ServiceNow Overage Fee Schedule</a>, effective Jan 30, 2026. Checked Dec 11, 2026.</p>
+<div class="tbl"><table>
+<thead><tr><th>Term</th><th>Value</th><th>Confidence</th></tr></thead>
+<tbody>
+<tr><td>Unit</td><td>Assist</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Default overage fee per assist</td><td><strong>$0.20</strong> (contract prices are often lower)</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Call to the ServiceNow MCP Server</td><td><strong>1 assist</strong> per call</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Record writes through the MCP Server (outside a GenAI skill or agentic workflow)</td><td>1 assist per 20 records</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Record reads through the MCP Server (same exclusion)</td><td>1 assist per 100 records</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Does one MCP call pay both the per-call and per-record rows?</td><td>Not stated. Our scan shows the low end as the record row alone and the high end as both</td><td><span class="tag unk">Unknown</span></td></tr>
+<tr><td>A Now Assist / Otto skill or Generative AI Controller call run by automation</td><td>Each skill has its own published count (from 1 to over 1,000); our scan uses 1–10 per run, changeable</td><td><span class="tag asm">Assumed</span></td></tr>
+<tr><td>A record-triggered flow started by an agent's write</td><td>Not stated whether it counts as "Automation execution" (listed at 5 assists); our scan uses 0–5</td><td><span class="tag asm">Assumed</span></td></tr>
+<tr><td>Sub-production instances</td><td>Metered like production</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Included assists</td><td>Set by contract, pooled across the account for 12-month periods</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Ordinary business rules and flows</td><td>Don't add assists by themselves; only when they run a skill or LLM call (and possibly as an "Automation execution", not stated)</td><td><span class="tag off">Official</span></td></tr>
+</tbody></table></div>
+
+<h2 id="microsoft">Microsoft Dataverse and Dynamics 365 agent pricing</h2>
+<p class="src">Sources: <a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/ai/CopilotCreditsGuide.pdf" rel="nofollow">Microsoft Copilot Credits Guide</a> (December 2026); Microsoft Learn, <a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp" rel="nofollow">Connect to Dataverse with MCP</a> (updated Nov 13, 2026); <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management" rel="nofollow">Copilot Studio billing rates and management</a> (updated Dec 4, 2026); <a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp-faq" rel="nofollow">Dataverse MCP FAQ</a> (updated Dec 9, 2026). Checked Dec 11, 2026.</p>
+<div class="tbl"><table>
+<thead><tr><th>Term</th><th>Value</th><th>Confidence</th></tr></thead>
+<tbody>
+<tr><td>Unit</td><td>Copilot Credit</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Credit price, pay-as-you-go</td><td><strong>$0.01</strong> (prepaid options cost less)</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Deterministic Dataverse MCP tool call (read_query, describe, search, create_record, update_record, delete_record and similar)</td><td><strong>0.1 credit</strong> per call ($0.001 pay-as-you-go)</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>search_data tool and LLM-based Dynamics 365 tools</td><td>Usage-based; no fixed figure</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Ordinary Power Automate cloud flows started by an agent's write</td><td>0 credits (Power Automate licensing and request limits apply)</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Plug-ins, classic workflows, business rules</td><td>Not listed as credit meters; we count 0</td><td><span class="tag asm">Assumed</span></td></tr>
+<tr><td>AI tool run by that automation (AI Builder prompt and similar)</td><td>Published rates by tier: basic 0.1, standard 1.5 per response, premium 10 per 1,000 tokens, content processing 8 per page; our scan uses 0.1–10 per run</td><td><span class="tag asm">Assumed</span></td></tr>
+<tr><td>Automation that calls a Copilot Studio agent</td><td>5 credits per agent action, 2 per generative answer; our scan uses 5–30 per run</td><td><span class="tag asm">Assumed</span></td></tr>
+<tr><td>Copilot Studio agent flows</td><td>13 credits per 100 actions</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>License exemption for Dataverse MCP calls</td><td>Not clear. Earlier reports named exempt licenses; Microsoft's current FAQ says billing depends on how you access the server and what your license covers</td><td><span class="tag unk">Unknown</span></td></tr>
+<tr><td>Non-Microsoft clients (Claude, ChatGPT)</td><td>An admin must allow MCP clients in the environment</td><td><span class="tag off">Official</span></td></tr>
+</tbody></table></div>
+
+<h2 id="reported">Reported, or not yet priced for outside agents</h2>
+<p>These vendors haven't published an outside-agent price we could confirm. Where a third party has reported one, we name the source and date so you can check it. We list them so you know what to watch, not as prices.</p>
+<div class="tbl"><table>
+<thead><tr><th>Platform</th><th>What we found</th><th>Source</th><th>What's unknown</th></tr></thead>
+<tbody>
+<tr><td>Atlassian Jira / Confluence</td><td>Rovo MCP basic reads and writes free; calls that pull enriched Teamwork Graph context use 1–10 Rovo credits each; per-user allowance, then $0.01 a credit; billed since Dec 3, 2026 <span class="tag sec">Reported</span></td><td>Reported by <a href="https://www.novalutions.de/en/rovo-credits/" rel="nofollow">novalutions</a> and <a href="https://beyondthe.news/dossiers/atlassian-rovo-mcp-teamwork-graph-usage-billing-december-2026" rel="nofollow">beyondthe.news</a>, December 2026; not yet confirmed on Atlassian's own pages</td><td>Vendor confirmation; whether Jira Automation runs started by agents count against plan limits</td></tr>
+<tr><td>Workday</td><td>No outside-agent price confirmed <span class="tag unk">Unknown</span></td><td>No published Workday rate card; pricing is through sales</td><td>Whether and how outside agents are metered; credit price</td></tr>
+<tr><td>Zendesk</td><td>No outside-agent price confirmed <span class="tag unk">Unknown</span></td><td>Zendesk prices its own AI agents per automated resolution; we found no published charge for outside agents</td><td>Whether outside agents via MCP are charged at all</td></tr>
+<tr><td>SAP</td><td>No outside-agent price published. SAP's AI Units pricing covers SAP's own agents <span class="tag unk">Unknown</span></td><td><a href="https://www.sap.com/products/artificial-intelligence/pricing.html" rel="nofollow">SAP AI pricing</a>, checked Dec 14, 2026</td><td>Any rate for outside agents; 2027 terms</td></tr>
+<tr><td>HubSpot</td><td>No outside-agent fee announced <span class="tag sec">Reported</span></td><td>Third-party reporting, November 2026; not confirmed on HubSpot's own pages</td><td>Vendor confirmation</td></tr>
+<tr><td>NetSuite</td><td>No outside-agent fee announced <span class="tag sec">Reported</span></td><td>Third-party reporting, December 2026; not confirmed on Oracle's own pages</td><td>Vendor confirmation</td></tr>
+<tr><td>Slack</td><td>No fee. Commercially distributed apps that aren't Marketplace-approved, created or newly installed after May 29, 2025, are limited to 1 request a minute; internal apps are exempt <span class="tag off">Official</span></td><td><a href="https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps" rel="nofollow">Slack changelog</a>, May 29, 2025</td><td>Nothing on pricing</td></tr>
+</tbody></table></div>
+
+<h2 id="unknowns">What we don't know yet</h2>
+<p>The open questions that move the bill most. We update this list when a vendor answers.</p>
+<ol>
+<li><strong>Salesforce:</strong> do before-save Flows, workflow rules or Process Builder make an action Advanced?</li>
+<li><strong>Salesforce:</strong> is a call that touches many records one action or one per record?</li>
+<li><strong>Salesforce:</strong> when will billing notice be sent? Only the minimum, 30 days, is published.</li>
+<li><strong>ServiceNow:</strong> does one MCP call pay both the per-call and per-record rows?</li>
+<li><strong>ServiceNow:</strong> does an ordinary record-triggered flow count as an "Automation execution"?</li>
+<li><strong>Microsoft:</strong> which licenses, if any, exempt Dataverse MCP calls?</li>
+<li><strong>Workday, Zendesk and SAP:</strong> will outside agents be charged, and at what rate?</li>
+</ol>
+
+<h2 id="changes">Change log</h2>
+<div class="tbl"><table>
+<thead><tr><th>Date</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>Dec 14, 2026</td><td>Tracker published. Salesforce registration wording checked against the announcement: the March 8, 2027 deadline is for personal agents. Atlassian, SAP and Slack checked; reported figures without a named source removed</td></tr>
+<tr><td>Dec 11, 2026</td><td>ServiceNow and Microsoft terms checked against vendor documents</td></tr>
+<tr><td>Dec 10, 2026</td><td>Salesforce terms checked; watch list checked</td></tr>
+<tr><td>Dec 2, 2026</td><td>Salesforce publishes agent pricing</td></tr>
+</tbody></table></div>
+
+<div class="box">
+<h2>What would your agents cost?</h2>
+<p>The price per action is only half the bill. The other half is your own automation: on Salesforce, the same agent call costs $0.01 or $0.10 depending on whether it sets off a Flow or Apex. Our free scan reads your automation settings and record counts, never the contents of your records, and prices every object.</p>
+<a href="/#join">Get a free scan</a>
+</div>
+<div style="margin-top:32px"><p class="note">Figures are our reading of each vendor's published terms as of the dates shown. Vendors change their terms often, and your own contract may differ. Check the vendor's current terms before relying on any figure. This page is not legal, financial or procurement advice.</p></div>
+</main>
+<footer>Lunafare AI · hello@lunafare.ai · Lunafare AI is independent and not affiliated with or endorsed by any platform named on this page. All product and company names are trademarks of their respective owners.</footer>
+</body>
+</html>
