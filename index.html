@@ -3,11 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lunafare AI: the cost of what runs in the dark</title>
+<title>AI Agent Pricing and a Free Cost Scan | Lunafare AI</title>
 <meta name="claude:search" content="Landing page for Lunafare AI, a platform-neutral cost layer for AI agents that work inside business platforms such as Salesforce, ServiceNow, Workday, Microsoft and Slack, which are starting to meter, credit or limit agent actions. Visitors see a printed receipt of one week of agent work across platforms, read how each platform prices agents, see a before and after example of removing an unneeded automation surcharge, estimate their bill and savings in a calculator, and sign up for one of the first free scans. Midnight navy hero and bands over a moonlight page, with a cyan halo accent on costs and a crescent moon logo, like a startup marketing site.">
-<meta name="description" content="The platforms your business runs on are starting to charge AI agents for the work they do. Lunafare AI shows what your agents will cost on every platform, and how to cut the spend you don't need.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-32%20-32%2064%2064%22%3E%3Crect%20x%3D%22-32%22%20y%3D%22-32%22%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b1530%22/%3E%3Cpath%20transform%3D%22scale%281.2%29%22%20fill%3D%22%23f4f2ea%22%20d%3D%22M-0.660%20-19.989A20%2020%200%201%200%2018.198%208.298A17%2017%200%200%201%20-0.660%20-19.989Z%22/%3E%3C/svg%3E">
+<meta name="description" content="Salesforce, ServiceNow, Microsoft and other platforms now charge AI agents for the work they do. Lunafare AI shows what your agents will cost on each platform, with every rate sourced, and finds the automation that makes them cost more. Free scan.">
 <meta name="theme-color" content="#0b1530">
+<link rel="canonical" href="https://lunafare.ai/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="https://lunafare.ai/llms.txt" title="Lunafare AI summary for AI assistants">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lunafare AI">
+<meta property="og:url" content="https://lunafare.ai/">
+<meta property="og:title" content="AI agent pricing and a free cost scan | Lunafare AI">
+<meta property="og:description" content="Salesforce, ServiceNow, Microsoft and others now charge AI agents for the work they do. See what yours will cost, platform by platform, with every rate sourced.">
+<meta property="og:image" content="https://lunafare.ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lunafare AI: same agent call, $0.01 or $0.10, depending on the automation it sets off">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI agent pricing and a free cost scan | Lunafare AI">
+<meta name="twitter:description" content="Platforms now charge AI agents for the work they do. See what yours will cost, with every rate sourced.">
+<meta name="twitter:image" content="https://lunafare.ai/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://lunafare.ai/#org","name":"Lunafare AI","alternateName":"Lunafare","url":"https://lunafare.ai/","logo":"https://lunafare.ai/favicon.svg","email":"hello@lunafare.ai","slogan":"The cost of what runs in the dark.","description":"Independent cost control for AI agents working inside business platforms: forecasts what agents will cost on each platform and finds automation that makes them cost more than they need to."},
+{"@type":"WebSite","@id":"https://lunafare.ai/#site","name":"Lunafare AI","url":"https://lunafare.ai/","publisher":{"@id":"https://lunafare.ai/#org"},"inLanguage":"en-US"},
+{"@type":"SoftwareApplication","name":"Lunafare AI agent cost scan","applicationCategory":"BusinessApplication","operatingSystem":"Windows, macOS, Linux","url":"https://lunafare.ai/#scan","publisher":{"@id":"https://lunafare.ai/#org"},"description":"A free, read-only scan that estimates what AI agents would cost today on the platforms that charge them, priced from each platform's published rates and your own automation. Salesforce scans are available now; ServiceNow and Microsoft Dynamics 365 are in prototype.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Which platforms do you support?","acceptedAnswer":{"@type":"Answer","text":"Any platform that charges AI agents, or has said it will. Salesforce scans are ready today; ServiceNow and Microsoft Dynamics 365 scans are in prototype. Preflight's gateway is built to work with any platform an agent calls, and the platforms our first users name decide what comes next."}},
+{"@type":"Question","name":"Am I being billed already?","acceptedAnswer":{"@type":"Answer","text":"It depends on the platform. Salesforce gives at least 30 days' written notice before metering starts, and agents already in use must be registered by March 8, 2027. ServiceNow counts outside-agent actions against assists now. Others, like Workday, haven't published a price for outside agents."}},
+{"@type":"Question","name":"Is Lunafare AI part of any of these platforms?","acceptedAnswer":{"@type":"Answer","text":"No. Lunafare AI is independent. We read each platform's published terms and your own configuration, and show what they mean together."}},
+{"@type":"Question","name":"What's still unclear in the pricing?","acceptedAnswer":{"@type":"Answer","text":"A lot. Salesforce hasn't said whether before-save Flows count as Advanced, or whether a multi-record call is one action. ServiceNow hasn't published assist values for every case. Where a rule is unclear we show a low to high range rather than guess."}},
+{"@type":"Question","name":"Will the recommended fixes break anything?","acceptedAnswer":{"@type":"Answer","text":"Not if you review them, and nothing changes until you do. Each one says what the automation does, which fields it uses, and why it ran when it did. Some rules run on every change for a good reason; those we leave flagged, not fixed. Test changes in a sandbox first."}},
+{"@type":"Question","name":"Is the scan safe to run on production?","acceptedAnswer":{"@type":"Answer","text":"It only reads, through each platform's official read-only API (on Salesforce, the official Salesforce CLI), and never sees record contents. Start in a sandbox, or log in as a read-only user, if you prefer."}},
+{"@type":"Question","name":"What will Lunafare AI cost?","acceptedAnswer":{"@type":"Answer","text":"The scan is free: it shows what you would pay today. The savings review, Preflight and the meter are paid, and we are setting their prices with our first users, so tell us what they would be worth to you."}}
+]}
+]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
@@ -34,6 +65,7 @@ a{color:var(--std)}
 .band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{font-size:18px;color:var(--mute)}
+.kicker{margin:0 0 12px;font:600 14px/1.4 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6fd6e8}
 .mute{color:var(--mute)}
 .small{font-size:13.5px;color:var(--mute)}
 .alt{background:var(--tint)}
@@ -181,6 +213,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
 
 <header class="band night" id="top"><div class="wrap hero">
   <div>
+    <p class="kicker">AI agent pricing, tracked and forecast on every platform</p>
     <h1>Are you ready to pay for the agents on your platforms?</h1>
     <p class="lead">The systems your company runs on are starting to charge AI agents for the work they do. Some price every action an agent takes. Some draw it from a pool of AI credits. Others slow agents down unless the app is approved.</p>
     <p class="lead">Your agents (Claude, ChatGPT, Copilot or your own) already work across all of them. Lunafare AI shows what that work will cost on each platform you run, then finds the automation you're paying for but don't need, and tells you how to fix it.</p>
@@ -202,7 +235,21 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
 <section class="band" id="shift"><div class="wrap">
   <h2>The meter is coming to every platform agents touch</h2>
   <p class="lead">Seat licences assumed a person behind every click. Agents break that, so each platform is choosing how to charge for them. Three models have appeared, and most companies will face all three at once.</p>
-  <div class="models" id="models"></div>
+  <div class="models" id="models">
+    <article class="model"><header><h3>Priced per action</h3><p>Each thing an agent does is counted and charged.</p></header>
+      <div class="pl"><b>Salesforce<em class="on">Live</em></b><p>$0.01 per Standard action, $0.10 when it fires automation. Register agents by March 8, 2027; billing follows at least 30 days' notice.</p></div>
+      <div class="pl"><b>ServiceNow<em class="on">Live</em></b><p>Outside agents act through its MCP server and consume assists, the same currency as its own AI: 1 assist per MCP call, plus 1 per 20 records written or 100 read, with overage at $0.20 an assist. It's not yet clear whether call and record charges stack.</p></div>
+    </article>
+    <article class="model"><header><h3>Paid in credits</h3><p>Agent work draws down a prepaid pool you top up.</p></header>
+      <div class="pl"><b>Microsoft<em class="on">Live</em></b><p>Billed in Copilot Credits, $0.01 each pay-as-you-go. Each Dataverse MCP tool call an outside agent makes is 0.1 credit; an autonomous agent action is 5.</p></div>
+      <div class="pl"><b>Atlassian<em class="part">Reported</em></b><p>Rovo MCP calls that pull enriched Teamwork Graph context use 1 to 10 Rovo credits each; basic reads and writes are free. Overage is $0.01 a credit, billed since December 3, 2026 (secondary reporting).</p></div>
+      <div class="pl"><b>Workday<em class="part">Reported</em></b><p>Its Agent Gateway is reported to meter outside agents at 10 to 50 Flex Credits per 100 calls. The Flex Credit price isn't public (secondary reporting).</p></div>
+    </article>
+    <article class="model"><header><h3>Gated or throttled</h3><p>Access is limited unless the app is approved or upgraded.</p></header>
+      <div class="pl"><b>Slack<em class="on">Live</em></b><p>Commercially distributed apps that aren't Marketplace-approved, created or newly installed after May 29, 2025, can request message history once a minute, 15 messages at a time. Existing installs keep their old limits; internal apps are exempt.</p></div>
+      <div class="pl"><b>Others<em class="part">Watching</em></b><p>HubSpot, Zendesk, SAP and NetSuite: no outside-agent fee announced. We'll add each when it is.</p></div>
+    </article>
+  </div>
   <details class="src"><summary>Sources, checked December 14, 2026</summary><ul>
     <li>Salesforce, "How Agents Will Work with Salesforce, and What It Will Cost", December 2, 2026, and the Flex Credits rate card</li>
     <li><a href="https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-opens-its-full-system-of-action-to-every-AI-Agent-in-the-enterprise/default.aspx">ServiceNow: opens its full system of action to every AI agent in the enterprise</a></li>
@@ -409,17 +456,6 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
 {
 const SF={std:0.01,adv:0.10};
 const ALLOW={"Starter":200,"Pro Suite":200,"Enterprise":500,"Unlimited":500,"Agentforce 1":12500};
-const MODELS=[
-  ["Priced per action","Each thing an agent does is counted and charged.",[
-    ["Salesforce","Live","on","$0.01 per Standard action, $0.10 when it fires automation. Register agents by March 8, 2027; billing follows at least 30 days' notice."],
-    ["ServiceNow","Live","on","Outside agents act through its MCP server and consume assists, the same currency as its own AI: 1 assist per MCP call, plus 1 per 20 records written or 100 read, with overage at $0.20 an assist. It's not yet clear whether call and record charges stack."]]],
-  ["Paid in credits","Agent work draws down a prepaid pool you top up.",[
-    ["Microsoft","Live","on","Billed in Copilot Credits, $0.01 each pay-as-you-go. Each Dataverse MCP tool call an outside agent makes is 0.1 credit; an autonomous agent action is 5."],
-    ["Atlassian","Reported","part","Rovo MCP calls that pull enriched Teamwork Graph context use 1 to 10 Rovo credits each; basic reads and writes are free. Overage is $0.01 a credit, billed since December 3, 2026 (secondary reporting)."],
-    ["Workday","Reported","part","Its Agent Gateway is reported to meter outside agents at 10 to 50 Flex Credits per 100 calls. The Flex Credit price isn't public (secondary reporting)."]]],
-  ["Gated or throttled","Access is limited unless the app is approved or upgraded.",[
-    ["Slack","Live","on","Commercially distributed apps that aren't Marketplace-approved, created or newly installed after May 29, 2025, can request message history once a minute, 15 messages at a time. Existing installs keep their old limits; internal apps are exempt."],
-    ["Others","Watching","part","HubSpot, Zendesk, SAP and NetSuite: no outside-agent fee announced. We'll add each when it is."]]]];
 const SAMPLE=[
   ["Salesforce",[["Contact update","adv",1200],["Opportunity stage change","adv",800],["Account update","std",900],["Case read","std",6000],["Describe object","free",2400]]],
   ["ServiceNow",[["Incident updates","u",3000,"assists"]]],
@@ -457,8 +493,6 @@ const line=(name,kind,q,v,anim,vc)=>`<div class="rl${anim?" in":""}"${anim?` sty
   $("after").innerHTML=`<div class="hd after"><strong>AFTER</strong><br>Runs when billing address changes</div>${line("Address changed","adv","×"+n0(N*hit),usd0(aAdv))}${line("Other edits","std","×"+n0(N*(1-hit)),usd0(aStd))}<div class="rt">${line("Per year","","",usd0(a))}<div class="save">Save ${usd0(b-a)}</div></div>`;
 }
 
-// pricing models
-$("models").innerHTML=MODELS.map(([t,d,ps])=>`<article class="model"><header><h3>${esc(t)}</h3><p>${esc(d)}</p></header>${ps.map(([n,s,c,x])=>`<div class="pl"><b>${esc(n)}<em class="${c}">${esc(s)}</em></b><p>${esc(x)}</p></div>`).join("")}</article>`).join("");
 
 // calculator
 const ed=$("ed");ed.innerHTML=Object.keys(ALLOW).map(k=>`<option${k==="Enterprise"?" selected":""}>${esc(k)}</option>`).join("");
