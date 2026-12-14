@@ -33,16 +33,14 @@
 {"@type":"Question","name":"Am I being billed already?","acceptedAnswer":{"@type":"Answer","text":"It depends on the platform. Salesforce gives at least 30 days' written notice before metering starts, and agents already in use must be registered by March 8, 2027. ServiceNow counts outside-agent actions against assists now. Others, like Workday, haven't published a price for outside agents."}},
 {"@type":"Question","name":"Is Lunafare AI part of any of these platforms?","acceptedAnswer":{"@type":"Answer","text":"No. Lunafare AI is independent. We read each platform's published terms and your own configuration, and show what they mean together."}},
 {"@type":"Question","name":"What's still unclear in the pricing?","acceptedAnswer":{"@type":"Answer","text":"A lot. Salesforce hasn't said whether before-save Flows count as Advanced, or whether a multi-record call is one action. ServiceNow hasn't published assist values for every case. Where a rule is unclear we show a low to high range rather than guess."}},
-{"@type":"Question","name":"Will the recommended fixes break anything?","acceptedAnswer":{"@type":"Answer","text":"Not if you review them, and nothing changes until you do. Each one says what the automation does, which fields it uses, and why it ran when it did. Some rules run on every change for a good reason; those we leave flagged, not fixed. Test changes in a sandbox first."}},
-{"@type":"Question","name":"Is the scan safe to run on production?","acceptedAnswer":{"@type":"Answer","text":"It only reads, through each platform's official read-only API (on Salesforce, the official Salesforce CLI), and never sees record contents. Start in a sandbox, or log in as a read-only user, if you prefer."}},
+{"@type":"Question","name":"Will the recommended fixes break anything?","acceptedAnswer":{"@type":"Answer","text":"Nothing changes until your team makes the change. Each one says what the automation does, which fields it uses, and why it ran when it did. Some rules run on every change for a good reason; those we leave flagged, not fixed. Test changes in a sandbox first."}},
+{"@type":"Question","name":"Is the scan safe to run on production?","acceptedAnswer":{"@type":"Answer","text":"It only sends read requests, through each platform's official API (on Salesforce, the official Salesforce CLI), and never reads the contents of your records. Start in a sandbox, or log in as a read-only user, if you prefer."}},
 {"@type":"Question","name":"What will Lunafare AI cost?","acceptedAnswer":{"@type":"Answer","text":"The scan is free: it shows what you would pay today. The savings review, Preflight and the meter are paid, and we are setting their prices with our first users, so tell us what they would be worth to you."}}
 ]}
 ]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
-/* Lunafare brand: see brand/BRAND_GUIDE.md
+/* Lunafare brand: see brand/BRAND_GUIDE.md. Fonts: system fonts only (no Google Fonts request, for privacy; legal R3). Sora, Inter and Plex Mono are used only if installed locally.
    VOICE occasion: a launch page for a cost tool, confident and exact, never alarmist
    IDEA a fare receipt: one ride, many platforms, each agent action a line item, some still unpriced
    PICTURE the hero's printed "agent tab" across platforms, then the calculator re-prints it live
@@ -55,8 +53,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,"Segoe UI",system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,"Segoe UI",system-ui,-apple-system,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
 h1{font-size:clamp(34px,5vw,52px)}
 h2{font-size:clamp(28px,3.6vw,40px)}
 h3{font-size:20px;line-height:1.2}
@@ -65,25 +63,25 @@ a{color:var(--std)}
 .band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{font-size:18px;color:var(--mute)}
-.kicker{margin:0 0 12px;font:600 14px/1.4 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6fd6e8}
+.kicker{margin:0 0 12px;font:600 14px/1.4 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6fd6e8}
 .mute{color:var(--mute)}
 .small{font-size:13.5px;color:var(--mute)}
 .alt{background:var(--tint)}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,#060c1d 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #16224a;--ink:#f4f2ea;--std:#6fd6e8;--adv:#6fd6e8;--on-adv:#0b1530}
 nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;letter-spacing:-.02em;font:600 22px Sora,"Segoe UI",system-ui,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo{display:flex;align-items:center;gap:10px;letter-spacing:-.02em;font:600 22px Sora,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
 .logo .ai{margin-left:-4px;font-weight:400;color:var(--adv)}
 footer .logo .ai{color:#6fd6e8}
 nav .links{display:flex;gap:18px;flex-wrap:wrap}
 nav .links a{color:var(--ink);text-decoration:none;font-size:15px}
 nav .links a:hover{color:var(--std)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;font:600 16px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;font:600 16px Inter,"Segoe UI",system-ui,-apple-system,sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
 .btn.pri{background:var(--adv);border-color:var(--adv);color:var(--on-adv)}
 .btn:hover{filter:brightness(1.08)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip input:focus-visible+span,.seg input:focus-visible+span{outline:3px solid var(--std);outline-offset:2px}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 0}
-.receipt{font:14px/1.5 "IBM Plex Mono",ui-monospace,monospace;background:var(--paper);color:var(--ink);padding:22px 22px 30px;border:1px solid var(--line);box-shadow:0 22px 40px -22px rgba(0,0,0,.6);transform:rotate(1.2deg);-webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 6px,#000 7px) 0 0/16px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,transparent 6px,#000 7px) 0 0/16px 100% repeat-x}
+.receipt{font:14px/1.5 "IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;background:var(--paper);color:var(--ink);padding:22px 22px 30px;border:1px solid var(--line);box-shadow:0 22px 40px -22px rgba(0,0,0,.6);transform:rotate(1.2deg);-webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 6px,#000 7px) 0 0/16px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,transparent 6px,#000 7px) 0 0/16px 100% repeat-x}
 .receipt .hd{text-align:center;border-bottom:1px dashed var(--mute);padding-bottom:10px;margin-bottom:6px}
 .receipt .hd strong{font-size:16px;letter-spacing:.04em}
 .receipt .pf{font-weight:600;margin-top:10px;padding-top:4px;color:var(--std)}
@@ -97,11 +95,11 @@ nav .links a:hover{color:var(--std)}
 .tag.f{border:1px solid var(--free);color:var(--free)}
 .rt{border-top:1px dashed var(--mute);margin-top:10px;padding-top:10px}
 .rt .rl{font-weight:600}
-.big{font:700 clamp(28px,3.8vw,40px)/1.1 "IBM Plex Mono",monospace;color:var(--adv);text-align:right;white-space:nowrap}
+.big{font:700 clamp(28px,3.8vw,40px)/1.1 "IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;color:var(--adv);text-align:right;white-space:nowrap}
 .big small{font-size:.55em;color:var(--mute)}
 .facts{background:var(--band);color:#f4f2ea;border-top:1px solid #16224a}
 .facts .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.facts b{display:block;font:700 clamp(28px,3.4vw,42px)/1.05 Sora,"Segoe UI",system-ui,sans-serif;margin-bottom:6px}
+.facts b{display:block;font:700 clamp(28px,3.4vw,42px)/1.05 Sora,"Segoe UI",system-ui,-apple-system,sans-serif;margin-bottom:6px}
 .facts p{color:#a9b4c6;font-size:15px;margin:0}
 .models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
 .model{border:1px solid var(--line);border-radius:14px;background:var(--bg);display:flex;flex-direction:column}
@@ -122,7 +120,7 @@ nav .links a:hover{color:var(--std)}
 .st{border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--bg);font-size:14.5px;font-weight:500}
 .st.hot{border-color:var(--adv);color:var(--adv)}
 .arr{color:var(--mute)}
-.price{font:700 34px Sora,"Segoe UI",system-ui,sans-serif}
+.price{font:700 34px Sora,"Segoe UI",system-ui,-apple-system,sans-serif}
 .price.a{color:var(--adv)}.price.s{color:var(--std)}
 .auto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
 .auto div{border-left:3px solid var(--adv);padding:4px 0 4px 12px}
@@ -130,7 +128,7 @@ nav .links a:hover{color:var(--std)}
 .auto span{font-size:14px;color:var(--mute)}
 .gw{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr);gap:14px;align-items:center;margin:28px 0}
 .col{display:flex;flex-direction:column;gap:8px}
-.col h3{font-size:16px;margin:0 0 4px;color:var(--mute);font-family:Inter,sans-serif;letter-spacing:0}
+.col h3{font-size:16px;margin:0 0 4px;color:var(--mute);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:0}
 .pill{border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg);font-weight:500;font-size:15px}
 .hub{background:var(--band);color:#f4f2ea;border-radius:14px;padding:22px}
 .hub h3{color:#f4f2ea}
@@ -148,7 +146,7 @@ nav .links a:hover{color:var(--std)}
 .field label,.lbl{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:6px}
 .field output{font-weight:600;color:var(--std);white-space:nowrap}
 input[type=range]{width:100%;height:44px;accent-color:var(--std);margin:0}
-input[type=number],input[type=text],input[type=email],select,textarea{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:46px}
+input[type=number],input[type=text],input[type=email],select,textarea{width:100%;font:16px Inter,"Segoe UI",system-ui,-apple-system,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:46px}
 textarea{min-height:90px;resize:vertical}
 .seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
 .seg label{flex:1;margin:0;cursor:pointer;position:relative}
@@ -170,7 +168,7 @@ tr:last-child td{border-bottom:0}
 .ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .receipt.flat{transform:none;font-size:13px;padding:16px 14px 26px}
 .receipt .hd.after{color:var(--std)}
-.save{font:700 clamp(22px,2.6vw,30px)/1.1 "IBM Plex Mono",monospace;color:var(--std);text-align:right;white-space:nowrap}
+.save{font:700 clamp(22px,2.6vw,30px)/1.1 "IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;color:var(--std);text-align:right;white-space:nowrap}
 .strike{text-decoration:line-through;color:var(--mute)}
 .recs{padding-left:22px;margin:0 0 1em}
 .recs li{margin-bottom:12px}
@@ -380,7 +378,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
     <h2>Start with a free scan: what you'd pay today</h2>
     <p class="lead">The scan answers one question: if agents did the work your systems do now, what would it cost, with your automation exactly as it is today? Every create and update is priced from the platform's published rates and your own automation.</p>
     <p>It's an estimate of your current state, nothing more. It doesn't recommend changes or touch anything. Finding the spend you don't need is a separate step we do with you afterwards. The scan is read-only, takes about ten minutes, and runs on your own machine.</p>
-    <ul><li>Reads automation settings and record counts, never record contents</li><li>Never installs, creates, changes or deletes anything</li><li>Sends nothing anywhere. You choose whether to share an anonymized copy.</li><li>Short Python scripts you can read, a fingerprint to check the download, and a test that fails if the kit ever gains a write</li></ul>
+    <ul><li>Reads automation settings and record counts, never the contents of your records. For the users who changed the most records it keeps only an ID and user type. It reads Apex trigger code to check one pattern, without keeping it.</li><li>Never installs, creates, changes or deletes anything</li><li>Sends nothing anywhere. You choose whether to share an anonymized copy.</li><li>Short Python scripts you can read, a fingerprint to check the download, and a test that fails if the kit ever gains a write</li></ul>
     <p>Salesforce scans are ready now. ServiceNow and Microsoft Dynamics 365 scans are in prototype, and we'll run them with our first users. Tell us which platforms your agents touch; that decides what comes next.</p>
   </div>
   <div>
@@ -412,7 +410,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
     <h2>Be one of the first to run a scan</h2>
     <p class="lead">We're running the first scans now, free, for companies whose agents work inside their business platforms, or soon will. If a platform charges your agents, or has said it will, we want to see what it costs you.</p>
     <ul><li>A free scan of what your agents would cost today, for a sandbox or production</li><li>A 30-minute review of your results, and where the savings are</li><li>Early access to Preflight and the cross-platform meter</li></ul>
-    <p class="small">We'll use your details only to contact you about Lunafare AI.</p>
+    <p class="small">We'll use your details only to reply and to talk to you about Lunafare AI.</p>
   </div>
   <div>
     <form id="form" data-endpoint="https://api.web3forms.com/submit" data-access-key="835b76e1-188d-47fd-bc01-4a5db096055a" novalidate>
@@ -429,6 +427,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
       <div class="field"><label for="fm">Anything we should know? <span class="mute" style="font-weight:400">Optional</span></label><textarea id="fm" name="note"></textarea></div>
       <p class="err" id="ferr" role="alert"></p>
       <button class="btn pri" type="submit" style="width:100%">Get my free scan</button>
+
       <p class="small" id="fnote" style="margin:10px 0 0"></p>
     </form>
   </div>
@@ -441,15 +440,15 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
     <details><summary>Am I being billed already?</summary><p>It depends on the platform. Salesforce gives at least 30 days' written notice before metering starts, and agents already in use must be registered by March 8, 2027. ServiceNow counts outside-agent actions against assists now. Others, like Workday, haven't published a price for outside agents.</p></details>
     <details><summary>Is Lunafare AI part of any of these platforms?</summary><p>No. Lunafare AI is independent. We read each platform's published terms and your own configuration, and show what they mean together.</p></details>
     <details><summary>What's still unclear in the pricing?</summary><p>A lot. Salesforce hasn't said whether before-save Flows count as Advanced, or whether a multi-record call is one action. ServiceNow hasn't published assist values for every case. Where a rule is unclear we show a low to high range rather than guess.</p></details>
-    <details><summary>Will the recommended fixes break anything?</summary><p>Not if you review them, and nothing changes until you do. Each one says what the automation does, which fields it uses, and why it ran when it did. Some rules run on every change for a good reason; those we leave flagged, not fixed. Test changes in a sandbox first.</p></details>
-    <details><summary>Is the scan safe to run on production?</summary><p>It only reads, through each platform's official read-only API (on Salesforce, the official Salesforce CLI), and never sees record contents. Start in a sandbox, or log in as a read-only user, if you prefer.</p></details>
+    <details><summary>Will the recommended fixes break anything?</summary><p>Nothing changes until your team makes the change. Each one says what the automation does, which fields it uses, and why it ran when it did. Some rules run on every change for a good reason; those we leave flagged, not fixed. Test changes in a sandbox first.</p></details>
+    <details><summary>Is the scan safe to run on production?</summary><p>It only sends read requests, through each platform's official API (on Salesforce, the official Salesforce CLI), and never reads the contents of your records. Start in a sandbox, or log in as a read-only user, if you prefer.</p></details>
     <details><summary>What will Lunafare AI cost?</summary><p>The scan is free: it shows what you would pay today. The savings review, Preflight and the meter are paid, and we are setting their prices with our first users, so tell us what they would be worth to you.</p></details>
   </div>
 </div></section>
 
 <footer class="band"><div class="wrap">
   <div><a class="logo" href="#top" style="margin-bottom:8px" aria-label="Lunafare AI"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <span class="ai">ai</span></a><p class="small">The cost of what runs in the dark.</p></div>
-  <div><p class="small">hello@lunafare.ai</p><p class="small">Lunafare AI is independent and not affiliated with or endorsed by any platform named on this page.<br>Salesforce, ServiceNow, Workday, Microsoft, Copilot and Slack are trademarks of their owners.<br>Platform terms checked December 14, 2026.</p></div>
+  <div><p class="small">hello@lunafare.ai</p><p class="small">Lunafare AI is independent and not affiliated with or endorsed by any platform named on this page.<br>All product and company names are trademarks of their respective owners.<br>Platform terms checked December 14, 2026.</p></div>
 </div></footer>
 
 <script>
