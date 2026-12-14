@@ -6,7 +6,7 @@ The public website for **Lunafare**, served at https://lunafare.ai by GitHub Pag
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The home page (currently a "coming soon" placeholder) |
+| `index.html` | The home page: the full Lunafare AI launch page, copied from `site/index.html` in the agent cost-scan project |
 | `styles.css` | Shared styles, using the Lunafare brand colours (midnight, moonlight, halo) |
 | `favicon.svg` | Crescent icon on a midnight tile |
 | `404.html` | Shown by GitHub Pages for any missing page |
