@@ -19,4 +19,5 @@
 
 - Home and calculator: https://lunafare.ai/
 - Agent Pricing Tracker (every term, sourced and dated): https://lunafare.ai/agent-pricing/
+- ServiceNow AI agent pricing explained, with a worked example: https://lunafare.ai/servicenow-agent-pricing/
 - Contact: hello@lunafare.ai

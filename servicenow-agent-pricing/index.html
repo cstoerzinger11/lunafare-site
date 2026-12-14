@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServiceNow AI Agent Pricing: What Outside Agents Cost in Assists | Lunafare AI</title>
+<meta name="description" content="How ServiceNow charges outside AI agents (Claude, ChatGPT, Copilot, your own) through its MCP Server: assists per call and per record, the default $0.20 overage, a worked example, and what ServiceNow hasn't said yet. Every figure sourced.">
+<link rel="canonical" href="https://lunafare.ai/servicenow-agent-pricing/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1530">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lunafare AI">
+<meta property="og:title" content="ServiceNow AI agent pricing: what outside agents cost in assists">
+<meta property="og:description" content="Assists per MCP call and per record, the $0.20 default overage, a worked example and the open questions. Every figure sourced.">
+<meta property="og:url" content="https://lunafare.ai/servicenow-agent-pricing/">
+<meta property="og:image" content="https://lunafare.ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- DRAFT, not published. Every figure: platforms/servicenow/rates.json (checked Dec 14, 2026). Never call the ServiceNow scan "validated" until the CTO's scorecard passes and the CLO clears it (gtm/servicenow_gtm_plan.md). CLO scores this page before publishing. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Article","@id":"https://lunafare.ai/servicenow-agent-pricing/#article","headline":"ServiceNow AI agent pricing: what outside agents cost in assists","description":"How ServiceNow charges outside AI agents through its MCP Server, with sources, a worked example and the open questions.","datePublished":"2026-12-14","dateModified":"2026-12-14","url":"https://lunafare.ai/servicenow-agent-pricing/","image":"https://lunafare.ai/og.png","author":{"@type":"Organization","@id":"https://lunafare.ai/#org","name":"Lunafare AI","url":"https://lunafare.ai/"},"publisher":{"@id":"https://lunafare.ai/#org"},"about":["ServiceNow AI agent pricing","ServiceNow assists","ServiceNow MCP Server","Now Assist"]},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lunafare AI","item":"https://lunafare.ai/"},{"@type":"ListItem","position":2,"name":"Agent Pricing Tracker","item":"https://lunafare.ai/agent-pricing/"},{"@type":"ListItem","position":3,"name":"ServiceNow agent pricing","item":"https://lunafare.ai/servicenow-agent-pricing/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does ServiceNow charge outside AI agents?","acceptedAnswer":{"@type":"Answer","text":"As of December 2026: in assists, per the ServiceNow Otto Overview effective November 12, 2026. One call to the ServiceNow MCP Server is 1 assist; records written through it are 1 assist per 20 records and records read are 1 per 100. Any Otto or Now Assist skill the work runs adds that skill's published assist count. The default overage fee is $0.20 per assist (ServiceNow Overage Fee Schedule, effective January 30, 2026); your contract may set a different price."}},
+{"@type":"Question","name":"Do outside agents use the same assists as Now Assist?","acceptedAnswer":{"@type":"Answer","text":"As of December 2026: yes. ServiceNow lists MCP Server calls and record reads and writes in the same assist table as its own Otto and Now Assist skills. Included assists are set by contract and pooled across the account for 12-month periods; use above the pool is invoiced."}},
+{"@type":"Question","name":"Does a business rule or flow make an agent's action cost more on ServiceNow?","acceptedAnswer":{"@type":"Answer","text":"As of December 2026: ordinary business rules and flows don't add assists by themselves. Automation adds assists when it runs an Otto or Now Assist skill or LLM call. ServiceNow hasn't said whether an ordinary flow started by an agent's write counts as an 'Automation execution', which its table lists at 5 assists."}}
+]}
+]}
+</script>
+<style>
+:root{color-scheme:light;--ink:#0b1530;--mute:#5b6478;--line:#dcdfe6;--tide:#0f6e82;--bg:#f4f2ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+nav{background:#0b1530;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,16px)}
+nav a.home{display:inline-flex;align-items:center;gap:10px;color:#f4f2ea;text-decoration:none;font:600 22px Sora,"Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:-.02em;padding:14px 0}
+nav .ai{margin-left:-4px;font-weight:400;color:#6fd6e8}
+nav a.cta{background:#6fd6e8;color:#0b1530;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:8px;font-size:15px}
+main{max-width:900px;margin:0 auto;padding:40px 20px 64px}
+h1,h2,h3{font-family:Sora,"Segoe UI",system-ui,-apple-system,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+h1{font-size:clamp(28px,4.2vw,40px);margin:0 0 10px}
+h2{font-size:24px;margin:40px 0 8px}
+.lede{font-size:18px;max-width:720px;margin:0 0 8px}
+.meta{color:var(--mute);margin:0 0 14px;font-size:15px}
+a{color:var(--tide)}
+.tbl{overflow-x:auto;margin:10px 0 8px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:#fbfaf6}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.src{color:var(--mute);font-size:14px;margin:4px 0 0}
+.tag{display:inline-block;font:600 12px/1 Inter,"Segoe UI",system-ui,sans-serif;padding:4px 7px;border-radius:5px;white-space:nowrap}
+.off{background:#d4f2f8}.asm{background:#e6e9f2}.unk{background:#0b1530;color:#f4f2ea}
+.note{font-size:14px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;max-width:760px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.ex p{margin:0 0 10px}
+.box{background:#0b1530;color:#f4f2ea;border-radius:12px;padding:22px 24px;margin:40px 0 0}
+.box h2{margin:0 0 6px;color:#f4f2ea}
+.box p{margin:0 0 14px;max-width:680px}
+.box a{display:inline-block;background:#6fd6e8;color:#0b1530;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<nav><a class="home" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <span class="ai">ai</span></a><a class="cta" href="/#join">Get a free scan</a></nav>
+<main>
+<h1>ServiceNow AI agent pricing: what outside agents cost in assists</h1>
+<p class="lede">When Claude, ChatGPT, Copilot or your own agent works in ServiceNow through its MCP Server, it draws from the same pool of <strong>assists</strong> as Now Assist. Here is how that's counted, with ServiceNow's own sources, a worked example, and what ServiceNow hasn't said yet.</p>
+<p class="meta">Last updated December 14, 2026 · Terms checked December 14, 2026 · <a href="/agent-pricing/">All platforms: Agent Pricing Tracker</a></p>
+<p class="note">Figures are our reading of ServiceNow's published terms as of the dates shown. ServiceNow changes its terms, and your own contract may differ. Check ServiceNow's current terms before relying on any figure. This page is not legal, financial or procurement advice. Lunafare AI is independent and not affiliated with or endorsed by ServiceNow.</p>
+
+<h2 id="how">How outside agents are counted</h2>
+<p class="src">Sources: <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/servicenow-otto-overview.pdf" rel="nofollow">ServiceNow Otto Overview</a> (formerly Now Assist Overview), effective Nov 12, 2026, section 2.1; <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/sn-overage-fee-schedule.pdf" rel="nofollow">ServiceNow Overage Fee Schedule</a>, effective Jan 30, 2026.</p>
+<div class="tbl"><table>
+<thead><tr><th>What the agent does</th><th>Assists</th><th>Confidence</th></tr></thead>
+<tbody>
+<tr><td>One call to the ServiceNow MCP Server</td><td>1</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Records created, updated or deleted through the MCP Server (outside a GenAI skill or agentic workflow)</td><td>1 per 20 records</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Records read through the MCP Server (same exclusion)</td><td>1 per 100 records</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>An Otto / Now Assist skill the work runs</td><td>That skill's published count (see below)</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Default overage fee</td><td><strong>$0.20 per assist</strong></td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Your price</td><td>Your contract may set a different price per assist</td><td></td></tr>
+<tr><td>Included assists</td><td>Set by contract, pooled across the account for 12-month periods; use above the pool is invoiced</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Sub-production instances</td><td>Consume assists like production</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Does one MCP call pay both the per-call and the per-record rows?</td><td>Not published</td><td><span class="tag unk">Unknown</span></td></tr>
+<tr><td>Does an ordinary flow started by an agent's write count as an "Automation execution" (listed at 5 assists)?</td><td>Not published</td><td><span class="tag unk">Unknown</span></td></tr>
+<tr><td>Are record assists counted across all of a period's writes, or rounded up per call (so a one-record write is at least 1 assist)?</td><td>Not published</td><td><span class="tag unk">Unknown</span></td></tr>
+</tbody></table></div>
+
+<h2 id="skills">What AI skills add</h2>
+<p>Ordinary business rules and flows don't add assists by themselves. Automation adds assists when it runs an Otto or Now Assist skill or an LLM call. ServiceNow publishes a count for each skill, from 0 to 2,500. Some examples from the Otto Overview:</p>
+<div class="tbl"><table>
+<thead><tr><th>Skill</th><th>Assists per use</th></tr></thead>
+<tbody>
+<tr><td>Skill Kit custom LLM call</td><td class="n">1</td></tr>
+<tr><td>Standard ticket summary</td><td class="n">1</td></tr>
+<tr><td>Resolution note generation</td><td class="n">1</td></tr>
+<tr><td>Flow summarization</td><td class="n">5</td></tr>
+<tr><td>Code generation</td><td class="n">5</td></tr>
+<tr><td>Agentic workflow, small (1–4 actions)</td><td class="n">25</td></tr>
+<tr><td>Agentic workflow, medium (5–8 actions)</td><td class="n">50</td></tr>
+<tr><td>Agentic workflow, large (9–20 actions)</td><td class="n">150</td></tr>
+<tr><td>Article optimization</td><td class="n">1,000</td></tr>
+<tr><td>App generation</td><td class="n">2,500</td></tr>
+</tbody></table></div>
+<p>So the same agent write can cost a twentieth of an assist, or many assists, depending on what your automation does next. That's different from Salesforce, where firing any Flow or Apex raises the price of the action.</p>
+
+<h2 id="example">Worked example</h2>
+<div class="ex">
+<p><strong>Illustrative only</strong>, using the official rates above and the default $0.20 overage. Your volumes, contract price and pool will differ.</p>
+<p>An outside agent updates <strong>1,000 incidents a week</strong> through the MCP Server, one call per update. No AI skill runs.</p>
+<div class="tbl"><table>
+<thead><tr><th>Reading of the unpublished terms</th><th>Assists a week</th><th>At $0.20 overage</th></tr></thead>
+<tbody>
+<tr><td>Record writes only, counted across the week: 1,000 ÷ 20</td><td class="n">50</td><td class="n">$10</td></tr>
+<tr><td>Record writes only, rounded up per call: at least 1 assist for each one-record update</td><td class="n">1,000</td><td class="n">$200</td></tr>
+<tr><td>Call and writes both count (writes counted across the week): 1,000 + 50</td><td class="n">1,050</td><td class="n">$210</td></tr>
+<tr><td>If each update also starts a flow that counts as an "Automation execution": add 1,000 × 5</td><td class="n">+5,000</td><td class="n">+$1,000</td></tr>
+</tbody></table></div>
+<p>We count record assists fractionally across the week (1,000 ÷ 20). If ServiceNow rounds up per call, each update would be at least 1 assist. The unpublished terms move this one workload from about $10 to over $1,200 a week. If the incidents also trigger a ticket summary skill, add 1 assist each. Whether any of this is invoiced depends on how much of your contract's assist pool is left.</p>
+</div>
+
+<h2 id="unknowns">What ServiceNow hasn't said yet</h2>
+<ol>
+<li>Whether one MCP call pays both the per-call assist and the per-record assists.</li>
+<li>Whether an ordinary record-triggered flow started by an agent's write counts as an "Automation execution" at 5 assists.</li>
+<li>Whether record assists are counted across all of a period's writes, or rounded up per call, so that a one-record write costs at least 1 assist.</li>
+</ol>
+<p>We'll update this page when ServiceNow answers. Changes also go into the <a href="/agent-pricing/">Agent Pricing Tracker</a>.</p>
+
+<div class="box">
+<h2>How fast would agents use your assist pool?</h2>
+<p>We're building a read-only scan for ServiceNow that estimates assists table by table from your own volumes and AI automation, priced as a range where ServiceNow's terms are open. It's an early version: it only sends read requests, uses ServiceNow's standard Table and Aggregate APIs rather than the MCP Server, and is designed to run on a sub-production instance. Tell us if you'd like to be one of the first to run it.</p>
+<a href="/#join">Ask for a ServiceNow scan</a>
+</div>
+
+<div style="margin-top:32px"><p class="note">Figures are our reading of ServiceNow's published terms as of the dates shown. ServiceNow changes its terms, and your own contract may differ. Check ServiceNow's current terms before relying on any figure. This page is not legal, financial or procurement advice.</p></div>
+</main>
+<footer>Lunafare AI · hello@lunafare.ai · <a href="/privacy/">Privacy</a> · Lunafare AI is independent and not affiliated with or endorsed by ServiceNow or any platform named on this page. All product and company names are trademarks of their respective owners.</footer>
+</body>
+</html>
