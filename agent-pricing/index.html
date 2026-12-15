@@ -20,7 +20,7 @@
 <!-- Source of every figure: rates.json, platforms/servicenow/rates.json, platforms/microsoft/rates.json, FUTURE_STATE.md section 3 (copy: gtm/agent_pricing_tracker.md). Update those first, then this page, the change log and dateModified. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Article","@id":"https://lunafare.ai/agent-pricing/#article","headline":"AI Agent Pricing Tracker","description":"What each business platform charges AI agents that work inside it, with the source and the date checked.","datePublished":"2026-12-14","dateModified":"2026-12-14","url":"https://lunafare.ai/agent-pricing/","image":"https://lunafare.ai/og.png","author":{"@type":"Organization","@id":"https://lunafare.ai/#org","name":"Lunafare AI","url":"https://lunafare.ai/"},"publisher":{"@id":"https://lunafare.ai/#org"},"about":["AI agent pricing","Salesforce agent pricing","ServiceNow assists","Microsoft Copilot Credits"]},
+{"@type":"Article","@id":"https://lunafare.ai/agent-pricing/#article","headline":"AI Agent Pricing Tracker","description":"What each business platform charges AI agents that work inside it, with the source and the date checked.","datePublished":"2026-12-14","dateModified":"2026-12-15","url":"https://lunafare.ai/agent-pricing/","image":"https://lunafare.ai/og.png","author":{"@type":"Organization","@id":"https://lunafare.ai/#org","name":"Lunafare AI","url":"https://lunafare.ai/"},"publisher":{"@id":"https://lunafare.ai/#org"},"about":["AI agent pricing","Salesforce agent pricing","ServiceNow assists","Microsoft Copilot Credits"]},
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lunafare AI","item":"https://lunafare.ai/"},{"@type":"ListItem","position":2,"name":"Agent Pricing Tracker","item":"https://lunafare.ai/agent-pricing/"}]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How much does Salesforce charge AI agents?","acceptedAnswer":{"@type":"Answer","text":"As of December 2026: Salesforce announced on December 2, 2026 that outside agents pay per action in Flex Credits at $0.005 each: a Standard action (one create, read, update or delete on one object) is 2 credits, $0.01; an Advanced action (several objects, a business process API, or any call that fires a Flow or Apex) is 20 credits, $0.10. Personal agents already in use must be registered by March 8, 2027; enterprise and partner agents are targeted for general availability in February 2027, with no registration deadline announced for them. Billing starts only after at least 30 days' written notice."}},
@@ -77,7 +77,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <main>
 <h1>AI Agent Pricing Tracker</h1>
 <p class="lede">What each business platform charges AI agents (Claude, ChatGPT, Copilot or your own) that work inside it, with the source and the date we checked. When a vendor hasn't said, we write "unknown".</p>
-<p class="meta">Last updated December 14, 2026 · Vendor terms checked December 10–14, 2026</p>
+<p class="meta">Last updated December 15, 2026 · Vendor terms checked December 10–14, 2026</p>
 <p class="note">Figures are our reading of each vendor's published terms as of the dates shown. Vendors change their terms often, and your own contract may differ. Check the vendor's current terms before relying on any figure. This page is not legal, financial or procurement advice.</p>
 
 <dl class="key">
@@ -144,7 +144,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <tr><td>A record-triggered flow started by an agent's write</td><td>Not stated whether it counts as "Automation execution" (listed at 5 assists); our scan uses 0–5</td><td><span class="tag asm">Assumed</span></td></tr>
 <tr><td>Sub-production instances</td><td>Metered like production</td><td><span class="tag off">Official</span></td></tr>
 <tr><td>Included assists</td><td>Set by contract, pooled across the account for 12-month periods</td><td><span class="tag off">Official</span></td></tr>
-<tr><td>Ordinary business rules and flows</td><td>Don't add assists by themselves; only when they run a skill or LLM call (and possibly as an "Automation execution", not stated)</td><td><span class="tag off">Official</span></td></tr>
+<tr><td>Ordinary business rules and flows</td><td>Business rules: no charge listed. Flows: not stated whether one counts as an "Automation execution" (5 assists). Either adds assists when it runs a skill or LLM call</td><td><span class="tag unk">Unknown</span></td></tr>
 </tbody></table></div>
 
 <h2 id="microsoft">Microsoft Dataverse and Dynamics 365 agent pricing</h2>
