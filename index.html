@@ -425,6 +425,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
       <div class="field"><span class="lbl">Agents you use or plan to</span><div class="chips" id="fa"></div></div>
       <div class="field"><label for="ft">When will agents reach production?</label><select id="ft" name="timeline"><option value="">Choose one</option><option>Already live</option><option>Within 3 months</option><option>3 to 12 months</option><option>Not decided</option></select></div>
       <div class="field"><label class="check" for="fk"><input type="checkbox" id="fk" name="kit" checked><span>Send me the free scan for my platforms</span></label></div>
+      <div class="field"><label for="fh">How did you find us? <span class="mute" style="font-weight:400">Optional</span></label><select id="fh" name="source"><option value="">Choose one</option><option>Google or Bing search</option><option>ChatGPT, Perplexity, Gemini, Copilot or Claude</option><option>LinkedIn</option><option>A community or forum</option><option>A colleague or partner</option><option>Other</option></select></div>
       <div class="field"><label for="fm">Anything we should know? <span class="mute" style="font-weight:400">Optional</span></label><textarea id="fm" name="note"></textarea></div>
       <p class="err" id="ferr" role="alert"></p>
       <button class="btn pri" type="submit" style="width:100%">Get my free scan</button>
@@ -535,7 +536,7 @@ const form=$("form"),endpoint=form.dataset.endpoint;
 $("fnote").textContent=endpoint?"":"Preview: this form isn't connected yet, so nothing you enter is sent.";
 form.addEventListener("submit",async ev=>{
   ev.preventDefault();$("ferr").textContent="";
-  const fd=new FormData(form),data={name:fd.get("name").trim(),email:fd.get("email").trim(),company:fd.get("company").trim(),role:fd.get("role"),platforms:fd.getAll("platforms"),agents:fd.getAll("agents"),timeline:fd.get("timeline"),kit:!!fd.get("kit"),note:fd.get("note").trim()};
+  const fd=new FormData(form),data={name:fd.get("name").trim(),email:fd.get("email").trim(),company:fd.get("company").trim(),role:fd.get("role"),platforms:fd.getAll("platforms"),agents:fd.getAll("agents"),timeline:fd.get("timeline"),source:fd.get("source")||"",kit:!!fd.get("kit"),note:fd.get("note").trim()};
   if(!data.name){$("ferr").textContent="Please add your name.";$("fn").focus();return}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)){$("ferr").textContent="Please add a valid work email.";$("fe").focus();return}
   if(!data.platforms.length){$("ferr").textContent="Pick at least one platform, so we know where to start.";$("fp0").focus();return}
@@ -550,5 +551,6 @@ form.addEventListener("submit",async ev=>{
 });
 }
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "693b71b9ee3647f0bf64acee330c114f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
