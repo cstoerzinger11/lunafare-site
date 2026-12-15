@@ -20,4 +20,5 @@
 - Home and calculator: https://lunafare.ai/
 - Agent Pricing Tracker (every term, sourced and dated): https://lunafare.ai/agent-pricing/
 - ServiceNow AI agent pricing explained, with a worked example: https://lunafare.ai/servicenow-agent-pricing/
+- The 2027 guide to AI agent costs on Salesforce, with a modeled mid-size example: https://lunafare.ai/guides/salesforce-ai-agent-costs-2027/
 - Contact: hello@lunafare.ai
