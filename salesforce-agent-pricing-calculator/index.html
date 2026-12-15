@@ -78,7 +78,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <p class="note">This is an estimate from Salesforce's published terms as of the dates shown, not a quote. Salesforce changes its terms, and your own contract may differ. Nothing is metered yet: billing starts only after at least 30 days' written notice. The numbers you enter stay in your browser and aren't sent to Lunafare AI or anyone else. Like every page on this site, the visit is counted by Cloudflare Web Analytics (see <a href="/privacy/">Privacy</a>). Not legal, financial or procurement advice. Lunafare AI is independent and not affiliated with or endorsed by Salesforce.</p>
 
 <div class="calc">
-<p style="margin:0 0 10px"><strong>Agent writes by object.</strong> The starting rows are our <a href="/guides/salesforce-ai-agent-costs-2027/#example">modeled mid-size example</a>; replace them with your own.</p>
+<p style="margin:0 0 10px"><strong>Agent writes by object.</strong> The starting rows are an example with round numbers, not a typical company. Replace them with your own.</p>
 <div class="tbl"><table>
 <thead><tr><th>Object</th><th>Agent creates and updates a week</th><th>Automation on agent writes</th><th></th></tr></thead>
 <tbody id="rows"></tbody></table></div>
@@ -89,7 +89,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </div>
 <div class="row" id="perBox" style="display:none">
 <label>Edition<select id="ed"></select></label>
-<label>Licensed users<input type="number" id="users" min="0" step="10" value="250"></label>
+<label>Licensed users<input type="number" id="users" min="0" step="10" value="100"></label>
 </div>
 <div class="out" id="out" aria-live="polite"></div>
 </div>
@@ -130,7 +130,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 const STD=0.01,ADV=0.10,WK_MONTH=30/7,WK_YEAR=52;
 const ALLOW={"Starter, Pro Suite":200,"Enterprise, Unlimited":500,"Agentforce Core, Advanced":5000,"Max, Agentforce 1":12500};
 const AUTO=[["none","No Flow or Apex on agent writes"],["always","Flow or Apex that runs on every write"],["cond","Flow or Apex that runs only under conditions"],["unstated","Only a before-save Flow, workflow rule or Process Builder"]];
-const START=[["Contact",6800,"always"],["Lead",5200,"unstated"],["Opportunity",3000,"cond"]];
+const START=[["Example object A",1000,"none"],["Example object B",1000,"always"],["Example object C",1000,"cond"],["Example object D",1000,"unstated"]];
 const $=id=>document.getElementById(id),rows=$("rows");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const usd=v=>"$"+Math.round(v).toLocaleString("en-US"),usd100=v=>"$"+(Math.round(v/100)*100).toLocaleString("en-US");
@@ -156,6 +156,8 @@ ${unst>0?`<p>If Salesforce doesn't bill before-save Flows, workflow rules or Pro
 ${per?`<p class="mute">The personal-agent allowance covers about ${Math.round(share*100)}% of these actions.</p>`:""}
 <p class="mute">A year is 52 weeks; a month is 30 days. The range comes from automation that runs only under conditions.</p>`}
 START.forEach(r=>addRow(...r));
+const exNote=document.createElement("p");exNote.className="mute";exNote.style.margin="0 0 8px";exNote.textContent="Example result from the starting rows, not an estimate for your org.";$("out").before(exNote);
+const calcBox=$("out").closest(".calc")||$("out").parentElement,dropNote=()=>exNote.remove();calcBox.addEventListener("input",dropNote);calcBox.addEventListener("click",e=>{if(e.target.closest("button"))dropNote()});
 $("add").onclick=()=>{addRow("Account",1000,"none");calc()};
 ["reads","kind","ed","users"].forEach(id=>$(id).addEventListener("input",calc));
 calc();
