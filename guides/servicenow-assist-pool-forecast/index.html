@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServiceNow Assists: Forecast Your Pool Before Renewal | Lunafare AI</title>
+<meta name="description" content="How to forecast ServiceNow assist use when outside AI agents share the pool: what counts, where to see usage, a worked example in four readings of the terms, and what to ask ServiceNow before renewal.">
+<link rel="canonical" href="https://lunafare.ai/guides/servicenow-assist-pool-forecast/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1530">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ServiceNow assists: how to forecast your pool before renewal">
+<meta property="og:description" content="How to forecast ServiceNow assist use when outside AI agents share the pool: what counts, where to see usage, a worked example in four readings of the terms, and what to ask ServiceNow before renewal.">
+<meta property="og:url" content="https://lunafare.ai/guides/servicenow-assist-pool-forecast/">
+<meta property="og:image" content="https://lunafare.ai/og.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://lunafare.ai/guides/servicenow-assist-pool-forecast/#article", "headline": "ServiceNow assists: how to forecast your pool before renewal", "description": "How to forecast ServiceNow assist use when outside AI agents share the pool: what counts, where to see usage, a worked example in four readings of the terms, and what to ask ServiceNow before renewal.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "@id": "https://lunafare.ai/#org", "name": "Lunafare AI", "url": "https://lunafare.ai/"}, "publisher": {"@type": "Organization", "@id": "https://lunafare.ai/#org", "name": "Lunafare AI", "url": "https://lunafare.ai/"}, "mainEntityOfPage": "https://lunafare.ai/guides/servicenow-assist-pool-forecast/", "image": "https://lunafare.ai/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lunafare AI", "item": "https://lunafare.ai/"}, {"@type": "ListItem", "position": 2, "name": "ServiceNow AI agent pricing", "item": "https://lunafare.ai/servicenow-agent-pricing/"}, {"@type": "ListItem", "position": 3, "name": "Forecast your assist pool", "item": "https://lunafare.ai/guides/servicenow-assist-pool-forecast/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do outside AI agents use ServiceNow assists?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when they work through ServiceNow's MCP Server. ServiceNow's Otto Overview (effective November 12, 2026) lists 1 assist per MCP Server call, 1 assist per 20 records created, updated or deleted, and 1 assist per 100 records read. They draw on the same contract pool as Now Assist."}}, {"@type": "Question", "name": "Do ServiceNow sub-production instances use assists?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Production and sub-production instances draw on the same pool, though ServiceNow doesn't say so specifically for MCP Server calls. Its documentation says assists used in demo instances are excluded."}}, {"@type": "Question", "name": "Where can I see how many assists we have used?", "acceptedAnswer": {"@type": "Answer", "text": "In Subscription Management, which shows assist use by instance, skill and domain. AI Admin Center shows the last three months by skills, agents, agentic workflows and others. As of December 14, 2026, the documentation we read describes no separate breakdown for MCP Server calls or record reads and writes."}}, {"@type": "Question", "name": "What does ServiceNow charge when the assist pool runs out?", "acceptedAnswer": {"@type": "Answer", "text": "The default overage fee is $0.20 per assist (ServiceNow Overage Fee Schedule, effective January 30, 2026). Your contract may set a different price."}}]}]}
+</script>
+<style>
+:root{color-scheme:light;--ink:#0b1530;--mute:#5b6478;--line:#dcdfe6;--tide:#0f6e82;--bg:#f4f2ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+nav{background:#0b1530;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,16px)}
+nav a.home{display:inline-flex;align-items:center;gap:10px;color:#f4f2ea;text-decoration:none;font:600 22px Sora,"Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:-.02em;padding:14px 0}
+nav .ai{margin-left:-4px;font-weight:400;color:#6fd6e8}
+nav a.cta{background:#6fd6e8;color:#0b1530;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:8px;font-size:15px}
+main{max-width:900px;margin:0 auto;padding:40px 20px 64px}
+h1,h2,h3{font-family:Sora,"Segoe UI",system-ui,-apple-system,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+h1{font-size:clamp(28px,4.2vw,40px);margin:0 0 10px}
+h2{font-size:24px;margin:40px 0 8px}
+.lede{font-size:18px;max-width:720px;margin:0 0 8px}
+.meta{color:var(--mute);margin:0 0 14px;font-size:15px}
+a{color:var(--tide)}
+.tbl{overflow-x:auto;margin:10px 0 8px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:#fbfaf6}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.src{color:var(--mute);font-size:14px;margin:4px 0 0}
+.tag{display:inline-block;font:600 12px/1 Inter,"Segoe UI",system-ui,sans-serif;padding:4px 7px;border-radius:5px;white-space:nowrap}
+.off{background:#d4f2f8}.asm{background:#e6e9f2}.unk{background:#0b1530;color:#f4f2ea}
+.note{font-size:14px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;max-width:760px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.ex p{margin:0 0 10px}
+.strip{border:1px solid #6fd6e8;border-left:4px solid #6fd6e8;border-radius:10px;padding:14px 18px;margin:28px 0;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.strip p{margin:0;max-width:600px}
+.strip a{background:#0b1530;color:#f4f2ea;text-decoration:none;font-weight:600;padding:9px 14px;border-radius:8px;white-space:nowrap}
+.box{background:#0b1530;color:#f4f2ea;border-radius:12px;padding:22px 24px;margin:40px 0 0}
+.box h2{margin:0 0 6px;color:#f4f2ea}
+.box p{margin:0 0 14px;max-width:680px}
+.box a{display:inline-block;background:#6fd6e8;color:#0b1530;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<nav><a class="home" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <span class="ai">ai</span></a><a class="cta" href="/#join">Get a free scan</a></nav>
+<main>
+<h1>ServiceNow assists: how to forecast your pool before renewal</h1>
+<p class="lede">Your ServiceNow contract includes a yearly pool of <strong>assists</strong>. Now Assist draws on it, and so do outside AI agents such as Claude, ChatGPT or Copilot when they work through ServiceNow's MCP Server. Use above the pool is invoiced, at $0.20 an assist by default. This guide shows how to estimate whether your pool will last, and what to settle with ServiceNow before you renew.</p>
+<p class="meta">Published December 15, 2026 · Terms checked December 14, 2026 · <a href="/servicenow-agent-pricing/">ServiceNow AI agent pricing explained</a> · <a href="/agent-pricing/">Agent Pricing Tracker</a></p>
+<p class="note">Figures are our reading of ServiceNow's published terms as of the date shown. ServiceNow changes its terms, and your own contract may differ. Check ServiceNow's current terms and your order form before relying on any figure. This guide is not legal, financial or procurement advice. Lunafare AI is independent and not affiliated with or endorsed by ServiceNow.</p>
+
+<h2 id="counts">What draws on the pool</h2>
+<div class="tbl"><table>
+<thead><tr><th>Use</th><th>Assists</th></tr></thead>
+<tbody>
+<tr><td>One call to the ServiceNow MCP Server</td><td>1</td></tr>
+<tr><td>Records created, updated or deleted through the MCP Server</td><td>1 per 20 records</td></tr>
+<tr><td>Records read through the MCP Server</td><td>1 per 100 records</td></tr>
+<tr><td>A Now Assist / Otto skill</td><td>That skill's published count, from 0 to 2,500</td></tr>
+<tr><td>An agentic workflow</td><td>25, 50 or 150, by size</td></tr>
+<tr><td>An "Automation execution"</td><td>5</td></tr>
+</tbody></table></div>
+<p>The record rows leave out reads and writes made inside a GenAI skill or agentic workflow. ServiceNow says assists are used in sub-production instances as well as production, from the same pool. It doesn't say so specifically for MCP Server calls, so plan for agent tests to use the pool too.</p>
+<p class="src">Sources: <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/servicenow-otto-overview.pdf" rel="nofollow">ServiceNow Otto Overview</a>, effective Nov 12, 2026, section 2.1; <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/sn-overage-fee-schedule.pdf" rel="nofollow">ServiceNow Overage Fee Schedule</a>, effective Jan 30, 2026. Checked Dec 14, 2026.</p>
+
+<h2 id="steps">How to build the forecast</h2>
+<h3>1. Find your pool and your dates</h3>
+<p>Your order form sets how many assists are included. They are pooled across your account for a 12-month period. Write down the number, the date the period ends, your renewal date, and your price per assist above the pool if the contract names one.</p>
+<p class="src">Source for the pool terms: <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/servicenow-otto-overview.pdf" rel="nofollow">ServiceNow Otto Overview</a>, effective Nov 12, 2026. Checked Dec 14, 2026.</p>
+<h3>2. See what you use today</h3>
+<p>Subscription Management shows assist use <a href="https://www.servicenow.com/docs/r/platform-administration/monitoring-now-assist-usage.html" rel="nofollow">by instance, skill and domain</a>. It needs the usage_admin, sn_sub_man.admin or admin role. AI Admin Center shows the <a href="https://www.servicenow.com/docs/r/intelligent-experiences/now-assist-center-assist-consumption.html" rel="nofollow">last three months</a> by skills, agents, agentic workflows and others. Work out an average week.</p>
+<p>The documentation we read describes no separate line for MCP Server calls or record reads and writes. So you may see the pool going down without seeing that outside agents are the reason.</p>
+<p class="src">Sources: ServiceNow documentation, <a href="https://www.servicenow.com/docs/r/platform-administration/monitoring-now-assist-usage.html" rel="nofollow">Monitoring Now Assist usage</a> and <a href="https://www.servicenow.com/docs/r/intelligent-experiences/now-assist-center-assist-consumption.html" rel="nofollow">assist consumption in AI Admin Center</a>. Checked Dec 14, 2026.</p>
+<h3>3. Estimate what outside agents will do each week</h3>
+<p>For each agent, write down three numbers: calls to the MCP Server, records written, and records read. If agents aren't live yet, start from the work they will take over.</p>
+<h3>4. Add the AI skills their work sets off</h3>
+<p>Check whether a business rule or flow on those tables runs a Now Assist skill when a record changes. If it does, add that skill's count for each run. ServiceNow lists no assist charge for an ordinary business rule.</p>
+<h3>5. Work out the total as a range</h3>
+<p>Add today's weekly use to the agents' use, multiply by the weeks left in your period, and compare the result with what is left in the pool. Use a range, because ServiceNow hasn't published how some of these rows combine.</p>
+
+<div class="strip"><p><strong>How many assists will your instance burn?</strong> We're building a read-only scan for ServiceNow that estimates assists table by table from your own volumes and AI automation.</p><a href="/#join">Ask for a ServiceNow scan</a></div>
+
+<h2 id="example">Worked example</h2>
+<div class="ex">
+<p><strong>Illustrative only.</strong> The pool and volumes are made up; the rates are ServiceNow's. A company has a pool of <strong>300,000 assists a year</strong> and uses <strong>4,000 a week</strong> today, which is 208,000 a year. It adds outside agents that make <strong>1,000 one-record updates</strong> and <strong>2,000 one-record reads</strong> a week through the MCP Server, one call each. No AI skill runs. These are four possible readings of the terms, not all of them.</p>
+<div class="tbl"><table>
+<thead><tr><th>How the terms are read</th><th>Agent assists a week</th><th>Total for the year</th><th>The pool</th><th>Overage at $0.20</th></tr></thead>
+<tbody>
+<tr><td>Records only, added up across the week</td><td class="n">70</td><td class="n">211,640</td><td>Lasts the year</td><td class="n">$0</td></tr>
+<tr><td>Calls and records both count</td><td class="n">3,070</td><td class="n">367,640</td><td>Runs out in week 43</td><td class="n">$13,528</td></tr>
+<tr><td>Both count, and each call's records round up to 1 assist</td><td class="n">6,000</td><td class="n">520,000</td><td>Runs out in week 30</td><td class="n">$44,000</td></tr>
+<tr><td>Calls and records both count, and each update also starts a flow that counts as an "Automation execution"</td><td class="n">8,070</td><td class="n">627,640</td><td>Runs out in week 25</td><td class="n">$65,528</td></tr>
+</tbody></table></div>
+<p>The last row is the least certain. ServiceNow's separate Flow product also <a href="https://www.servicenow.com/community/flow-by-servicenow-blogs/what-is-flow-by-servicenow-a-first-look-from-the-team/ba-p/3603934" rel="nofollow">charges 5 assists per automation</a>, so "Automation execution" may mean that product, not ordinary flows on your instance. ServiceNow hasn't said.</p>
+<p style="margin:0">The agents do the same work in every row. Whether this company pays nothing or tens of thousands of dollars depends on terms ServiceNow hasn't published, so it is worth getting them in writing.</p>
+<p class="src">Sources: rates from the <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/servicenow-otto-overview.pdf" rel="nofollow">Otto Overview</a>, effective Nov 12, 2026, section 2.1; $0.20 from the <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/sn-overage-fee-schedule.pdf" rel="nofollow">Overage Fee Schedule</a>, effective Jan 30, 2026. Checked Dec 14, 2026.</p>
+</div>
+
+<h2 id="ask">What to ask ServiceNow before you renew</h2>
+<p>We couldn't find a published answer to the first three. The rest depend on your contract.</p>
+<ol>
+<li>Does one MCP Server call that writes a record use the call assist, the record assist, or both?</li>
+<li>Are record assists added up over a period, or rounded up for each call?</li>
+<li>Does an ordinary flow started by an agent's update count as an "Automation execution"?</li>
+<li>What is our price per assist above the pool, and for assists bought in advance?</li>
+<li>What happens to unused assists when the period ends?</li>
+<li>When is overage measured and invoiced, and will we be warned first?</li>
+<li>Can assist counts change during our term?</li>
+<li>Can we get a usage report that separates outside agents from Now Assist?</li>
+</ol>
+
+<h2 id="reduce">What can make a pool last longer</h2>
+<ul>
+<li><strong>Skip updates that change nothing,</strong> so agents don't write values a record already has.</li>
+<li><strong>Avoid repeat reads</strong> of records the agent has already read for the same task.</li>
+<li><strong>Check AI skills that run on every change,</strong> and limit them to the changes that need them.</li>
+<li><strong>Plan your testing.</strong> Agent tests in sub-production may use the same pool.</li>
+</ul>
+
+<div class="box">
+<h2>Know your assist burn before the renewal and before the overage invoice</h2>
+<p>We're building a read-only scan for ServiceNow that estimates assists table by table, priced as a range where ServiceNow's terms are open. It's an early version: the scan isn't an AI agent. It only sends read requests, through ServiceNow's standard Table and Aggregate APIs, and makes no changes, and it's designed to run on a sub-production instance. Tell us if you'd like to be one of the first to run it.</p>
+<a href="/#join">Ask for a ServiceNow scan</a>
+</div>
+
+<h2 id="faq">Questions</h2>
+<h3>Do outside AI agents use ServiceNow assists?</h3>
+<p>Yes, when they work through ServiceNow's MCP Server. ServiceNow's Otto Overview (effective November 12, 2026) lists 1 assist per MCP Server call, 1 assist per 20 records created, updated or deleted, and 1 assist per 100 records read. They draw on the same contract pool as Now Assist.</p>
+<h3>Do ServiceNow sub-production instances use assists?</h3>
+<p>Yes. Production and sub-production instances draw on the same pool, though ServiceNow doesn't say so specifically for MCP Server calls. Its documentation says assists used in demo instances are excluded.</p>
+<h3>Where can I see how many assists we have used?</h3>
+<p>In Subscription Management, which shows assist use by instance, skill and domain. AI Admin Center shows the last three months by skills, agents, agentic workflows and others. As of December 14, 2026, the documentation we read describes no separate breakdown for MCP Server calls or record reads and writes.</p>
+<h3>What does ServiceNow charge when the assist pool runs out?</h3>
+<p>The default overage fee is $0.20 per assist (ServiceNow Overage Fee Schedule, effective January 30, 2026). Your contract may set a different price.</p>
+<p class="src">Sources for these answers: <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/servicenow-otto-overview.pdf" rel="nofollow">Otto Overview</a> (Nov 12, 2026), <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/sn-overage-fee-schedule.pdf" rel="nofollow">Overage Fee Schedule</a> (Jan 30, 2026), <a href="https://www.servicenow.com/docs/r/platform-administration/monitoring-now-assist-usage.html" rel="nofollow">Monitoring Now Assist usage</a> and <a href="https://www.servicenow.com/docs/r/intelligent-experiences/now-assist-center-assist-consumption.html" rel="nofollow">AI Admin Center assist consumption</a>. Checked Dec 14, 2026.</p>
+</main>
+<footer>Lunafare AI · hello@lunafare.ai · <a href="/privacy/">Privacy</a> · Lunafare AI is independent and not affiliated with or endorsed by ServiceNow or any platform named on this page. All product and company names are trademarks of their respective owners.</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "693b71b9ee3647f0bf64acee330c114f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
