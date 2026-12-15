@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Cost Calculator for Any Platform | Lunafare AI</title>
+<meta name="description" content="Estimate what AI agents will cost on any platform: enter your rates and weekly volume, or start from Salesforce's published rates.">
+<meta name="theme-color" content="#060c1d">
+<link rel="canonical" href="https://lunafare.ai/agent-cost-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lunafare AI">
+<meta property="og:title" content="AI Agent Cost Calculator for Any Platform">
+<meta property="og:description" content="Estimate what AI agents will cost on any platform: enter your rates and weekly volume, or start from Salesforce's published rates.">
+<meta property="og:url" content="https://lunafare.ai/agent-cost-calculator/">
+<meta property="og:image" content="https://lunafare.ai/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://lunafare.ai/agent-cost-calculator/#page", "url": "https://lunafare.ai/agent-cost-calculator/", "name": "AI Agent Cost Calculator for Any Platform", "description": "Estimate what AI agents will cost on any platform: enter your rates and weekly volume, or start from Salesforce's published rates.", "isPartOf": {"@id": "https://lunafare.ai/#site"}, "publisher": {"@id": "https://lunafare.ai/#org"}, "inLanguage": "en-US"}</script>
+<link rel="preload" href="/fonts/Sora.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<!--shell:top--><a class="skip" href="#content">Skip to content</a>
+<header class="sh"><div class="w"><a class="lg" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <i>ai</i></a>
+<nav class="mn" id="menu" aria-label="Main"><div class="mi"><button class="t" type="button" aria-expanded="false">Product</button><div class="dd one"><a href="/product/#scan"><b>Scan</b><span>What your agents would cost today</span></a><a href="/product/#review"><b>Savings review</b><span>The automation you don't need to pay for</span></a><a href="/product/#preflight"><b>Preflight</b><span>A price on every call before it runs</span></a><a href="/product/#meter"><b>Meter and govern</b><span>One ledger, with budgets and limits</span></a><a class="all" href="/product/">Product overview</a></div></div><div class="mi"><button class="t" type="button" aria-expanded="false">Platforms</button><div class="dd one"><a href="/guides/salesforce-ai-agent-costs-2027/"><b>Salesforce</b><span>Announced: $0.01 or $0.10 an action</span></a><a href="/servicenow-agent-pricing/"><b>ServiceNow</b><span>How outside agents draw on assists</span></a><a href="/agent-pricing/#microsoft"><b>Microsoft</b><span>Copilot Credits and Dataverse</span></a><a href="/agent-pricing/#reported"><b>Workday, Atlassian and more</b><span>Where each vendor's terms stand</span></a><a class="all" href="/agent-pricing/">Compare all platforms</a></div></div><div class="mi"><button class="t" type="button" aria-expanded="false">Resources</button><div class="dd"><a href="/agent-pricing/"><b>Agent Pricing Tracker</b><span>Each platform's terms, and when we checked</span></a><a href="/salesforce-agent-pricing-calculator/"><b>Salesforce calculator</b><span>Price agent work object by object</span></a><a href="/guides/salesforce-ai-agent-costs-2027/"><b>Salesforce cost guide</b><span>Rates, dates and a worked budget</span></a><a href="/guides/salesforce-agent-registration-checklist/"><b>Registration checklist</b><span>Dates and steps for registering agents</span></a><a href="/which-salesforce-automation-is-advanced/"><b>What counts as Advanced</b><span>Which automation costs ten times more</span></a><a href="/guides/servicenow-assist-pool-forecast/"><b>Assist pool forecast</b><span>Size your ServiceNow pool before renewal</span></a><a class="all" href="/resources/">All resources</a></div></div><a class="t" href="/security/">Security</a><a class="t" href="/about/">About</a></nav>
+<a class="b p" href="/free-scan/">Get a free scan</a>
+<button class="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></header><!--/shell:top-->
+<main id="content">
+<div class="ph dark"><div class="w"><p class="bc"><a href="/resources/">Resources</a></p><h1>AI agent cost calculator</h1><p class="ld">Enter your platform's rates, or start from Salesforce's published ones, to see what agent work would cost you.</p></div></div>
+<section class="sx"><div class="w cx"><div>
+      <div class="field"><span class="lbl">Rates</span>
+        <div class="seg" role="radiogroup" aria-label="Rates">
+          <label><input type="radio" name="plat" value="cu" id="pCu" checked><span>Your platform's rates</span></label>
+          <label><input type="radio" name="plat" value="sf" id="pSf"><span>Salesforce, published</span></label>
+        </div>
+      </div>
+      <div class="two" id="cuBox">
+        <div class="field"><label for="rs">Price per plain action ($)</label><input type="number" id="rs" min="0" step="0.005" value="0.01"></div>
+        <div class="field"><label for="ra">Price when automation fires ($)</label><input type="number" id="ra" min="0" step="0.01" value="0.10"></div>
+      </div>
+      <div class="field"><label for="w">Records agents create or update each week <output id="wo"></output></label><input type="range" id="w" min="0" max="50000" step="500" value="6000"></div>
+      <div class="field"><label for="p">Share of those writes that set off automation <output id="po"></output></label><input type="range" id="p" min="0" max="100" step="5" value="45"></div>
+      <div class="field"><label for="x">Of those, automation that didn't need to run <output id="xo"></output></label><input type="range" id="x" min="0" max="100" step="5" value="25"><p class="sm" style="margin:4px 0 0">Your guess for now. A savings review measures it from your own automation.</p></div>
+      <div class="field"><label for="r">Records agents read each week <output id="ro"></output></label><input type="range" id="r" min="0" max="200000" step="1000" value="25000"></div>
+      <div id="sfBox">
+        <div class="field"><span class="lbl">How agents sign in to Salesforce</span>
+          <div class="seg" role="radiogroup" aria-label="How agents sign in">
+            <label><input type="radio" name="kind" value="ent" id="kEnt" checked><span>As a shared integration user</span></label>
+            <label><input type="radio" name="kind" value="per" id="kPer"><span>As each person</span></label>
+          </div>
+        </div>
+        <div class="two" id="perBox">
+          <div class="field"><label for="ed">Edition</label><select id="ed"></select></div>
+          <div class="field"><label for="u">Licensed users</label><input type="number" id="u" min="0" step="10" value="150"></div>
+        </div>
+        <p class="sm">Agents signed in as one person draw first on a monthly allowance pooled across licensed users; shared agents pay from the first action. Describe calls through MCP tools are free within fair use. Choose how your agents are set up today. This compares prices. It isn't advice to change how an agent signs in. We assume the allowance covers a fair mix of plain and automated actions. This estimate counts one action per record. If one call touching several records is a single Advanced action, the real cost could be higher or lower.</p>
+      </div>
+    <p class="sm">This estimate counts one action per record. If one call touching several records is a single Advanced action, the real cost could be higher or lower.</p></div><div class="res dark" id="calcOut" aria-live="polite"></div></div></section>
+<section class="sx moon"><div class="w ba"><div><h2 style="font-size:30px">Working on Salesforce?</h2><p class="ld">The Salesforce calculator prices agent writes object by object, with the range where Salesforce's rules are unclear.</p></div><div><a class="b p" href="/salesforce-agent-pricing-calculator/">Open the Salesforce calculator</a></div></div></section><section class="sx cta dark"><div class="w"><div><h2>Stop guessing the share</h2><p class="ld">The scan shows which of your objects set off automation, from your own org.</p></div><div class="row"><a class="b p" href="/free-scan/">Get a free scan</a><a class="b s" href="mailto:hello@lunafare.ai">Email us</a></div></div></section>
+</main>
+<!--shell:bottom--><footer class="sf"><div class="w"><div class="g"><div><a class="lg" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <i>ai</i></a><p>The cost of what runs in the dark.</p></div><div><h2>Product</h2><ul><li><a href="/product/#scan">Scan</a></li><li><a href="/product/#review">Savings review</a></li><li><a href="/product/#preflight">Preflight</a></li><li><a href="/product/#meter">Meter and govern</a></li></ul></div><div><h2>Platforms</h2><ul><li><a href="/guides/salesforce-ai-agent-costs-2027/">Salesforce</a></li><li><a href="/servicenow-agent-pricing/">ServiceNow</a></li><li><a href="/agent-pricing/#microsoft">Microsoft</a></li><li><a href="/agent-pricing/#reported">Workday, Atlassian and more</a></li></ul></div><div><h2>Resources</h2><ul><li><a href="/agent-pricing/">Agent Pricing Tracker</a></li><li><a href="/salesforce-agent-pricing-calculator/">Salesforce calculator</a></li><li><a href="/guides/salesforce-ai-agent-costs-2027/">Salesforce cost guide</a></li><li><a href="/guides/salesforce-agent-registration-checklist/">Registration checklist</a></li><li><a href="/which-salesforce-automation-is-advanced/">What counts as Advanced</a></li><li><a href="/guides/servicenow-assist-pool-forecast/">Assist pool forecast</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/security/">Security</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/free-scan/">Get a free scan</a></li><li><a href="mailto:hello@lunafare.ai">hello@lunafare.ai</a></li></ul></div></div>
+<div class="lgl"><p>Lunafare AI is independent and not affiliated with or endorsed by any platform named on this site. All product and company names are trademarks of their respective owners.</p><p>Prices are our reading of each vendor's published terms on the dates shown. Estimates aren't quotes, and your contract may differ.</p></div></div></footer>
+<script src="/site.js" defer></script><!--/shell:bottom-->
+<script>
+{
+const SF={std:0.01,adv:0.10},ALLOW={"Starter":200,"Pro Suite":200,"Enterprise":500,"Unlimited":500,"Agentforce 1":12500};
+const $=id=>document.getElementById(id),n0=v=>Math.round(v).toLocaleString("en-US"),usd0=v=>"$"+n0(v),KEY="lunafare-calc",ed=$("ed");
+ed.innerHTML=Object.keys(ALLOW).map(k=>`<option${k==="Enterprise"?" selected":""}>${k}</option>`).join("");
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){["w","p","x","r","u","rs","ra"].forEach(k=>{if(s[k]!=null)$(k).value=s[k]});if(s.ed&&ALLOW[s.ed])ed.value=s.ed;if(s.kind==="per")$("kPer").checked=true;if(s.plat==="cu")$("pCu").checked=true;else if(s.plat==="sf")$("pSf").checked=true}}catch(e){}
+const line=(a,q,v)=>`<div class="rl"><span>${a}</span><span class="q">${q}</span><span class="v">${v}</span></div>`;
+function calc(){
+  const cu=$("pCu").checked,W=+$("w").value,P=+$("p").value/100,X=+$("x").value/100,R=+$("r").value,U=Math.max(0,+$("u").value||0);
+  const rs=cu?Math.max(0,+$("rs").value||0):SF.std,ra=cu?Math.max(0,+$("ra").value||0):SF.adv,per=!cu&&$("kPer").checked;
+  $("wo").textContent=n0(W);$("po").textContent=Math.round(P*100)+"%";$("xo").textContent=Math.round(X*100)+"%";$("ro").textContent=n0(R);
+  $("cuBox").style.display=cu?"":"none";$("sfBox").style.display=cu?"none":"";$("perBox").style.display=per?"":"none";
+  const wk=52/12,adv=W*P*wk,plain=W*(1-P)*wk,reads=R*wk,acts=adv+plain+reads,gross=adv*ra+(plain+reads)*rs;
+  const covered=per?Math.min(acts,U*(ALLOW[ed.value]||0)):0,share=acts?covered/acts:0,net=gross*(1-share),flat=acts*rs*(1-share);
+  const saving=adv*X*Math.max(0,ra-rs)*(1-share);
+  let h=`<div class="sm">Estimated agent bill, ${cu?"your rates":"Salesforce published rates"}</div><div class="tot">${usd0(net*12)} <small>a year</small></div>`;
+  h+=line("Writes that set off automation",n0(adv),usd0(adv*ra))+line("Plain writes",n0(plain),usd0(plain*rs))+line("Reads",n0(reads),usd0(reads*rs));
+  if(per)h+=line("Included allowance","−"+n0(covered),"−"+usd0(gross*share));
+  h+=line("<b>Per month</b>",n0(acts),usd0(net));
+  if(saving>0)h+=`<div class="sav"><b>${usd0(saving*12)} a year</b>could be saved by fixing automation that didn't need to run, by our reading</div>`;
+  h+=`<p class="sm" style="margin:16px 0 0">${gross>0?`If no automation fired, the same work would cost ${usd0(flat*12)} a year, so automation adds ${usd0((net-flat)*12)}.`:"Move the sliders to see an estimate."}</p>`;
+  $("calcOut").innerHTML=h;
+  try{localStorage.setItem(KEY,JSON.stringify({w:W,p:Math.round(P*100),x:Math.round(X*100),r:R,u:U,ed:ed.value,kind:$("kPer").checked?"per":"ent",plat:cu?"cu":"sf",rs:$("rs").value,ra:$("ra").value}))}catch(e){}
+}
+["w","p","x","r","u","ed","kEnt","kPer","pSf","pCu","rs","ra"].forEach(id=>$(id).addEventListener("input",calc));
+calc();
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "693b71b9ee3647f0bf64acee330c114f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

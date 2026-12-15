@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Agent Pricing and a Free Cost Scan | Lunafare AI</title>
-<meta name="claude:search" content="Landing page for Lunafare AI, a platform-neutral cost layer for AI agents that work inside business platforms such as Salesforce, ServiceNow, Workday, Microsoft and Slack, which are starting to meter, credit or limit agent actions. Visitors see a printed receipt of one week of agent work across platforms, read how each platform prices agents, see a before and after example of removing an unneeded automation surcharge, estimate their bill and savings in a calculator, and sign up for one of the first free scans. Midnight navy hero and bands over a moonlight page, with a cyan halo accent on costs and a crescent moon logo, like a startup marketing site.">
 <meta name="description" content="ServiceNow and Microsoft charge outside AI agents for the work they do, and Salesforce has announced that it will. Lunafare AI shows what your agents will cost on each platform, with every rate sourced, and finds the automation that makes them cost more. Free scan.">
-<meta name="theme-color" content="#0b1530">
+<meta name="theme-color" content="#060c1d">
 <link rel="canonical" href="https://lunafare.ai/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="https://lunafare.ai/llms.txt" title="Lunafare AI summary for AI assistants">
@@ -39,217 +38,62 @@
 ]}
 ]}
 </script>
-<style>
-/* Lunafare brand: see brand/BRAND_GUIDE.md. Fonts: system fonts only (no Google Fonts request, for privacy; legal R3). Sora, Inter and Plex Mono are used only if installed locally.
-   VOICE occasion: a launch page for a cost tool, confident and exact, never alarmist
-   IDEA a fare receipt: one ride, many platforms, each agent action a line item, some still unpriced
-   PICTURE the hero's printed "agent tab" across platforms, then the calculator re-prints it live
-   COLOUR midnight hero and bands #0b1530, moonlight ground #f4f2ea, halo #6fd6e8 / tide #0f6e82 for cost, no red
-   TYPE Sora display + Inter text, Plex Mono only on the receipt paper
-   LAYOUT laptop: title and CTAs left, receipt right, facts band below; phone: title, receipt, CTAs */
-:root{color-scheme:light dark;--bg:light-dark(#f4f2ea,#0b1530);--ink:light-dark(#0b1530,#f4f2ea);--mute:light-dark(#5b6478,#a9b4c6);--line:light-dark(#dcdfe6,#26335f);--adv:light-dark(#0f6e82,#6fd6e8);--on-adv:light-dark(#ffffff,#0b1530);--std:light-dark(#0b1530,#a9b4c6);--on-std:light-dark(#f4f2ea,#0b1530);--paper:light-dark(#ffffff,#16224a);--tint:light-dark(#ffffff,#0f1b3d);--band:#0b1530;--free:light-dark(#5b6478,#a9b4c6)}
-.night{--bg:#0b1530;--ink:#f4f2ea;--mute:#a9b4c6;--line:#26335f;--adv:#6fd6e8;--on-adv:#0b1530;--std:#a9b4c6;--on-std:#0b1530;background:var(--bg);color:var(--ink)}
-.night .receipt{--ink:#0b1530;--mute:#5b6478;--adv:#0f6e82;--on-adv:#ffffff;--std:#0b1530;--free:#5b6478;--paper:#ffffff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,"Segoe UI",system-ui,-apple-system,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
-h1{font-size:clamp(34px,5vw,52px)}
-h2{font-size:clamp(28px,3.6vw,40px)}
-h3{font-size:20px;line-height:1.2}
-p{margin:0 0 1em;max-width:68ch}
-a{color:var(--std)}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:18px;color:var(--mute)}
-.kicker{margin:0 0 12px;font:600 14px/1.4 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6fd6e8}
-.mute{color:var(--mute)}
-.small{font-size:13.5px;color:var(--mute)}
-.alt{background:var(--tint)}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,#060c1d 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #16224a;--ink:#f4f2ea;--std:#6fd6e8;--adv:#6fd6e8;--on-adv:#0b1530}
-nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;letter-spacing:-.02em;font:600 22px Sora,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
-.logo .ai{margin-left:-4px;font-weight:400;color:var(--adv)}
-footer .logo .ai{color:#6fd6e8}
-nav .links{display:flex;gap:18px;flex-wrap:wrap}
-nav .links a{color:var(--ink);text-decoration:none;font-size:15px}
-nav .links a:hover{color:var(--std)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;font:600 16px Inter,"Segoe UI",system-ui,-apple-system,sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
-.btn.pri{background:var(--adv);border-color:var(--adv);color:var(--on-adv)}
-.btn:hover{filter:brightness(1.08)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip input:focus-visible+span,.seg input:focus-visible+span{outline:3px solid var(--std);outline-offset:2px}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 0}
-.receipt{font:14px/1.5 "IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;background:var(--paper);color:var(--ink);padding:22px 22px 30px;border:1px solid var(--line);box-shadow:0 22px 40px -22px rgba(0,0,0,.6);transform:rotate(1.2deg);-webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 6px,#000 7px) 0 0/16px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,transparent 6px,#000 7px) 0 0/16px 100% repeat-x}
-.receipt .hd{text-align:center;border-bottom:1px dashed var(--mute);padding-bottom:10px;margin-bottom:6px}
-.receipt .hd strong{font-size:16px;letter-spacing:.04em}
-.receipt .pf{font-weight:600;margin-top:10px;padding-top:4px;color:var(--std)}
-.rl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;padding:2px 0;align-items:baseline}
-.rl .q{color:var(--mute);white-space:nowrap}
-.rl .v{white-space:nowrap;text-align:right;min-width:7ch}
-.rl .v.u{color:var(--adv);font-weight:600}
-.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:0 5px;border-radius:3px;margin-left:6px;vertical-align:1px;white-space:nowrap}
-.tag.a{background:var(--adv);color:var(--on-adv)}
-.tag.s{border:1px solid var(--std);color:var(--std)}
-.tag.f{border:1px solid var(--free);color:var(--free)}
-.rt{border-top:1px dashed var(--mute);margin-top:10px;padding-top:10px}
-.rt .rl{font-weight:600}
-.big{font:700 clamp(28px,3.8vw,40px)/1.1 "IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;color:var(--adv);text-align:right;white-space:nowrap}
-.big small{font-size:.55em;color:var(--mute)}
-.facts{background:var(--band);color:#f4f2ea;border-top:1px solid #16224a}
-.facts .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.facts b{display:block;font:700 clamp(28px,3.4vw,42px)/1.05 Sora,"Segoe UI",system-ui,-apple-system,sans-serif;margin-bottom:6px}
-.facts p{color:#a9b4c6;font-size:15px;margin:0}
-.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
-.model{border:1px solid var(--line);border-radius:14px;background:var(--bg);display:flex;flex-direction:column}
-.model header{padding:20px 20px 4px}
-.model header p{font-size:15px;color:var(--mute);margin:0}
-.pl{border-top:1px solid var(--line);padding:14px 20px}
-.pl b{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:16px}
-.pl b em{font-style:normal;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
-.on{background:var(--adv);color:var(--on-adv)}
-.part{border:1px solid var(--std);color:var(--std)}
-.pl p{font-size:14.5px;margin:4px 0 0;color:var(--mute)}
-.src{margin-top:18px}
-.src summary{font-size:15px}
-.src li{font-size:14px;margin-bottom:6px}
-.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px}
-.lane{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--tint)}
-.steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
-.st{border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--bg);font-size:14.5px;font-weight:500}
-.st.hot{border-color:var(--adv);color:var(--adv)}
-.arr{color:var(--mute)}
-.price{font:700 34px Sora,"Segoe UI",system-ui,-apple-system,sans-serif}
-.price.a{color:var(--adv)}.price.s{color:var(--std)}
-.auto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
-.auto div{border-left:3px solid var(--adv);padding:4px 0 4px 12px}
-.auto b{display:block}
-.auto span{font-size:14px;color:var(--mute)}
-.gw{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr);gap:14px;align-items:center;margin:28px 0}
-.col{display:flex;flex-direction:column;gap:8px}
-.col h3{font-size:16px;margin:0 0 4px;color:var(--mute);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:0}
-.pill{border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg);font-weight:500;font-size:15px}
-.hub{background:var(--band);color:#f4f2ea;border-radius:14px;padding:22px}
-.hub h3{color:#f4f2ea}
-.hub ul{margin:0;padding-left:18px;color:#a9b4c6}
-.hub li{margin-bottom:6px}
-.hub li b{color:#6fd6e8}
-.go{font-size:28px;color:var(--std);text-align:center}
-.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:4px solid var(--std);margin-top:12px}
-.road div{padding:18px 18px 0 0;position:relative}
-.road div::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--std)}
-.road div.now::before{background:var(--std)}
-.road em{font-style:normal;font-size:13.5px;font-weight:600;color:var(--std)}
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:24px}
-.field{margin-bottom:20px}
-.field label,.lbl{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:6px}
-.field output{font-weight:600;color:var(--std);white-space:nowrap}
-input[type=range]{width:100%;height:44px;accent-color:var(--std);margin:0}
-input[type=number],input[type=text],input[type=email],select,textarea{width:100%;font:16px Inter,"Segoe UI",system-ui,-apple-system,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:46px}
-textarea{min-height:90px;resize:vertical}
-.seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
-.seg label{flex:1;margin:0;cursor:pointer;position:relative}
-.seg input{position:absolute;opacity:0}
-.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;font-weight:500;text-align:center;line-height:1.25}
-.seg input:checked+span{background:var(--std);color:var(--on-std)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.calc .receipt{transform:none;position:sticky;top:84px}
-.cmp{margin-top:12px;font-size:13.5px;color:var(--mute)}
-.scan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-ul{padding-left:20px;margin:0 0 1em}
-li{margin-bottom:6px}
-.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
-th{font-weight:600;background:var(--tint)}
-tr:last-child td{border-bottom:0}
-.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.receipt.flat{transform:none;font-size:13px;padding:16px 14px 26px}
-.receipt .hd.after{color:var(--std)}
-.save{font:700 clamp(22px,2.6vw,30px)/1.1 "IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;color:var(--std);text-align:right;white-space:nowrap}
-.strike{text-decoration:line-through;color:var(--mute)}
-.recs{padding-left:22px;margin:0 0 1em}
-.recs li{margin-bottom:12px}
-.recs li::marker{font-weight:700;color:var(--std)}
-.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.who p{font-size:15px;color:var(--mute)}
-.join{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
-form{border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);background:var(--bg)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{position:relative}
-.chip input{position:absolute;opacity:0}
-.chip span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px}
-.chip input:checked+span{border-color:var(--std);background:var(--std);color:var(--on-std)}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:500}
-.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--std)}
-.done{border:2px solid var(--std);border-radius:12px;padding:20px;background:var(--bg)}
-.err{color:light-dark(#8a2c00,#ffb98a);font-weight:600;min-height:1.5em;margin:0}
-details{border-bottom:1px solid var(--line);padding:14px 0}
-summary{cursor:pointer;font-weight:600;font-size:17px;min-height:30px}
-details p{margin:10px 0 0}
-.faq{columns:2;column-gap:48px}
-.faq details{break-inside:avoid}
-footer{border-top:1px solid var(--line)}
-footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
-@media(prefers-reduced-motion:no-preference){.receipt .rl.in{animation:print .45s ease-out both}@keyframes print{from{opacity:0;transform:translateY(-6px)}}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:980px){.gw{grid-template-columns:minmax(0,1fr)}.go{transform:rotate(90deg)}.col{flex-direction:row;flex-wrap:wrap}.col h3{width:100%}}
-@media(max-width:900px){.facts .grid,.who,.auto{grid-template-columns:repeat(2,minmax(0,1fr))}.models{grid-template-columns:minmax(0,1fr)}.faq{columns:1}}
-@media(max-width:760px){.hero,.calc,.scan,.join,.flow,.fix{grid-template-columns:minmax(0,1fr)}.calc .receipt{position:static}.road{grid-template-columns:minmax(0,1fr);border-top:0;border-left:4px solid var(--std);margin-left:8px}.road div{padding:0 0 22px 22px}.road div::before{top:2px;left:-12px}nav .links{display:none}}
-@media(max-width:600px){nav .wrap{gap:10px;flex-wrap:nowrap}nav .btn{min-height:40px;padding:0 12px;font-size:14px;white-space:nowrap}.hero .ctas{order:3}.two{grid-template-columns:minmax(0,1fr)}.receipt{transform:none;font-size:13px;padding:18px 14px 28px}}
-@media(max-width:420px){.ba{grid-template-columns:minmax(0,1fr)}.facts .grid,.who,.auto{grid-template-columns:minmax(0,1fr)}}
-</style>
+<link rel="preload" href="/fonts/Sora.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="logo" href="#top" aria-label="Lunafare AI"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <span class="ai">ai</span></a>
-  <div class="links"><a href="#shift">The shift</a><a href="#save">How you save</a><a href="#how">How it works</a><a href="#estimate">Estimate</a><a href="#faq">FAQ</a></div>
-  <a class="btn pri" href="#join">Get a free scan</a>
-</div></nav>
+<!--shell:top--><a class="skip" href="#content">Skip to content</a>
+<header class="sh"><div class="w"><a class="lg" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <i>ai</i></a>
+<nav class="mn" id="menu" aria-label="Main"><div class="mi"><button class="t" type="button" aria-expanded="false">Product</button><div class="dd one"><a href="/product/#scan"><b>Scan</b><span>What your agents would cost today</span></a><a href="/product/#review"><b>Savings review</b><span>The automation you don't need to pay for</span></a><a href="/product/#preflight"><b>Preflight</b><span>A price on every call before it runs</span></a><a href="/product/#meter"><b>Meter and govern</b><span>One ledger, with budgets and limits</span></a><a class="all" href="/product/">Product overview</a></div></div><div class="mi"><button class="t" type="button" aria-expanded="false">Platforms</button><div class="dd one"><a href="/guides/salesforce-ai-agent-costs-2027/"><b>Salesforce</b><span>Announced: $0.01 or $0.10 an action</span></a><a href="/servicenow-agent-pricing/"><b>ServiceNow</b><span>How outside agents draw on assists</span></a><a href="/agent-pricing/#microsoft"><b>Microsoft</b><span>Copilot Credits and Dataverse</span></a><a href="/agent-pricing/#reported"><b>Workday, Atlassian and more</b><span>Where each vendor's terms stand</span></a><a class="all" href="/agent-pricing/">Compare all platforms</a></div></div><div class="mi"><button class="t" type="button" aria-expanded="false">Resources</button><div class="dd"><a href="/agent-pricing/"><b>Agent Pricing Tracker</b><span>Each platform's terms, and when we checked</span></a><a href="/salesforce-agent-pricing-calculator/"><b>Salesforce calculator</b><span>Price agent work object by object</span></a><a href="/guides/salesforce-ai-agent-costs-2027/"><b>Salesforce cost guide</b><span>Rates, dates and a worked budget</span></a><a href="/guides/salesforce-agent-registration-checklist/"><b>Registration checklist</b><span>Dates and steps for registering agents</span></a><a href="/which-salesforce-automation-is-advanced/"><b>What counts as Advanced</b><span>Which automation costs ten times more</span></a><a href="/guides/servicenow-assist-pool-forecast/"><b>Assist pool forecast</b><span>Size your ServiceNow pool before renewal</span></a><a class="all" href="/resources/">All resources</a></div></div><a class="t" href="/security/">Security</a><a class="t" href="/about/">About</a></nav>
+<a class="b p" href="/free-scan/">Get a free scan</a>
+<button class="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></header><!--/shell:top-->
+<main id="content">
+<section class="hero dark"><div class="w"><div class="hg"><div>
+<h1>See what your AI agents could cost, platform by platform</h1>
+<p class="ld">ServiceNow and Microsoft charge outside AI agents for the work they do, and Salesforce has announced that it will. Lunafare AI estimates that cost before the invoice arrives, and finds the automation that makes it higher than it needs to be.</p>
+<div class="row"><a class="b p" href="/free-scan/">Get a free scan</a><a class="b s" href="/product/">See the product</a></div>
+<p class="sm">Read-only. Runs on your own machine. Sends nothing to us.</p></div>
+<div class="win" id="scan" role="img" aria-label="Sample Salesforce scan report: estimated agent cost of $11,076 to $12,948 a year, with Contact and Opportunity updates priced as Advanced, Lead updates unclear and Account updates Standard.">
+<div class="bar"><b>Salesforce scan report</b><span>Sample company</span></div>
+<div class="kp"><div><span>Estimated agent cost a year</span><b>$11,076 to $12,948</b></div><div><span>Agent writes a week</span><b>3,300</b></div><div><span>At the higher rate</span><b>60% or more</b></div></div>
+<div class="rp">
+<div class="r"><div><b>Contact update</b><small>Apex trigger on update</small></div><span class="lv a">Advanced</span><div class="tr"><i style="width:100%"></i></div><div class="v">$120</div></div>
+<div class="r"><div><b>Opportunity stage change</b><small>Flow on Stage</small></div><span class="lv a">Advanced</span><div class="tr"><i style="width:66.7%"></i></div><div class="v">$80</div></div>
+<div class="r"><div><b>Lead update</b><small>Before-save Flow: rate not stated</small></div><span class="lv u">Unclear</span><div class="tr"><i style="width:3.3%"></i><i class="h" style="width:30%"></i></div><div class="v">$4 to $40</div></div>
+<div class="r"><div><b>Account update</b><small>No automation</small></div><span class="lv">Standard</span><div class="tr"><i style="width:7.5%"></i></div><div class="v">$9</div></div>
+</div><div class="ft">Cost per week. Sample company, illustrative volumes, at the rates Salesforce announced on December 2, 2026. Salesforce isn't charging yet. Counts one action per record.</div></div></div>
+<div class="facts">
+<div><span>Salesforce</span><b>$0.01 to $0.10</b><p>Per outside-agent action, as announced. The higher rate applies when an action fires a Flow or Apex, or works across several records or objects.</p></div>
+<div><span>ServiceNow</span><b>1 assist</b><p>Per call to its MCP Server. Records written or read have their own charge; whether both apply isn't stated. Default overage is $0.20 an assist.</p></div>
+<div><span>Microsoft</span><b>0.1 credit</b><p>Per Dataverse MCP tool call an outside agent makes, at $0.01 a Copilot Credit pay-as-you-go.</p></div>
+<div><span>Plan for</span><b>March 8, 2027</b><p>Personal agents: plan to register by March 8, 2027, unless Salesforce confirms a later date for you.</p></div>
+</div></div></section>
 
-<header class="band night" id="top"><div class="wrap hero">
-  <div>
-    <p class="kicker">AI agent pricing, tracked and forecast on every platform</p>
-    <h1>Are you ready to pay for the agents on your platforms?</h1>
-    <p class="lead">The systems your company runs on are starting to charge AI agents for the work they do. Some price every action an agent takes. Some draw it from a pool of AI credits. Others slow agents down unless the app is approved.</p>
-    <p class="lead">Your agents (Claude, ChatGPT, Copilot or your own) already work across all of them. Lunafare AI shows what that work will cost on each platform you run, then finds the automation you're paying for but don't need, and tells you how to fix it.</p>
-    <div class="ctas"><a class="btn pri" href="#join">Get a free scan</a><a class="btn" href="#save">See how you save</a></div>
-  </div>
-  <div>
-    <div class="receipt" id="heroReceipt" aria-label="Sample receipt of one week of agent work across platforms"></div>
-    <p class="small" style="margin-top:14px">Sample company, illustrative weekly volumes. Salesforce lines use its December 2, 2026 rates. ServiceNow bills its line in assists (default overage $0.20 each); Workday's rate card gives no dollar price, and Slack throttles rather than charges.</p>
-  </div>
-</div></header>
+<section class="sx" id="product"><div class="w"><div class="in"><h2>From first estimate to full control</h2><p class="ld">Start with what agents would cost you today. Then remove the spend you don't need, and price every call before it runs.</p></div>
+<div class="stg">
+<a href="/product/#scan"><h3>Scan</h3><p>Every agent create and update priced, table by table, from published rates and your own automation.</p><span class="st on">Being updated for Salesforce</span></a>
+<a href="/product/#review"><h3>Savings review</h3><p>Each avoidable surcharge, the change that removes it, and the yearly saving as a range.</p><span class="st">From early 2027</span></a>
+<a href="/product/#preflight"><h3>Preflight</h3><p>An MCP server and proxy that prices every call an agent makes in a sandbox, before it goes live.</p><span class="st">Working prototype</span></a>
+<a href="/product/#meter"><h3>Meter and govern</h3><p>One ledger of agent spend across platforms, with budgets, limits and alerts.</p><span class="st">Planned</span></a>
+</div></div></section>
 
-<section class="band facts"><div class="wrap grid">
-  <div><b>$0.01 to $0.10</b><p>Salesforce, per outside-agent action. The tenfold jump comes from the automation an action sets off.</p></div>
-  <div><b>1 assist</b><p>ServiceNow, per call to its MCP Server. Records written or read have their own charge; whether both apply isn't stated. Default overage is $0.20 an assist.</p></div>
-  <div><b>0.1 credit</b><p>Microsoft, per Dataverse MCP tool call an outside agent makes, at $0.01 a Copilot Credit pay-as-you-go.</p></div>
-  <div><b>Feb 2027</b><p>Salesforce enterprise agents, the kind that pay from the first action, are targeted to go live. Personal agents: plan to register by March 8, 2027, unless Salesforce confirms a later date for you.</p></div>
-</div></section>
+<section class="sx dark" id="why"><div class="w"><div class="in"><h2>Your agent never sees what its actions set off. Your bill does.</h2><p class="ld">When an agent changes a record, years of automation can fire behind it, and platforms are starting to price the difference. Under Salesforce's announced rates, the same kind of call can cost ten times more.</p></div>
+<div class="pth">
+<div><div><h3>Account: update the phone number</h3><ol><li><span>Agent</span></li><li><span>Update Account</span></li><li><span>Saved</span></li></ol></div><div class="c">$0.01</div></div>
+<div><div><h3>Opportunity: move the stage to Negotiation</h3><ol><li><span>Agent</span></li><li><span>Update Opportunity</span></li><li class="f"><span>Stage-change Flow fires</span></li><li><span>Saved</span></li></ol></div><div class="c h">$0.10</div></div>
+</div>
+<p style="margin:24px 0 0"><a class="go" href="/which-salesforce-automation-is-advanced/">Which automation counts as Advanced</a></p></div></section>
 
-<section class="band" id="shift"><div class="wrap">
-  <h2>The meter is coming to every platform agents touch</h2>
-  <p class="lead">Seat licences assumed a person behind every click. Agents break that, so each platform is choosing how to charge for them. Three models have appeared, and most companies will face all three at once.</p>
-  <div class="models" id="models">
-    <article class="model"><header><h3>Priced per action</h3><p>Each thing an agent does is counted and charged.</p></header>
-      <div class="pl"><b>Salesforce<em class="part">Announced</em></b><p>$0.01 per Standard action, $0.10 when it fires a Flow or Apex, or works across several records or objects. Personal agents: plan to register by March 8, 2027, unless Salesforce confirms a later date for you. Enterprise agents are targeted for February 2027. Billing follows at least 30 days' notice.</p></div>
-      <div class="pl"><b>ServiceNow<em class="on">Live</em></b><p>Outside agents act through its MCP server and consume assists, the same currency as its own AI: 1 assist per MCP call, plus 1 per 20 records written or 100 read, with overage at $0.20 an assist. It's not yet clear whether call and record charges stack. <a href="/servicenow-agent-pricing/">How ServiceNow counts assists</a></p></div>
-    </article>
-    <article class="model"><header><h3>Paid in credits</h3><p>Agent work draws down a prepaid pool you top up.</p></header>
-      <div class="pl"><b>Microsoft<em class="on">Live</em></b><p>Billed in Copilot Credits, $0.01 each pay-as-you-go. Each Dataverse MCP tool call an outside agent makes is 0.1 credit; an autonomous agent action is 5.</p></div>
-      <div class="pl"><b>Atlassian<em class="on">Live</em></b><p>Basic Rovo MCP reads and writes are free; most enriched calls use 1 to 10 Rovo credits. Past a per-user allowance it's $0.01 a credit, billed since December 3, 2026; pay as you go is on by default.</p></div>
-      <div class="pl"><b>Workday<em class="part">Official rates</em></b><p>Its <a href="https://www.workday.com/content/dam/web/en-us/documents/legal/flex-credits-rate-card.pdf" rel="nofollow">Flex Credits Rate Card</a> (last updated December 10, 2026) lists Agent-Ready Tool calls by "non-Custom Agents" at 10 Flex Credits per 100 base calls and 50 per 100 advanced calls. The card doesn't define "non-Custom Agents", so we can't say whether that includes outside agents. It gives no dollar price per credit.</p></div>
-    </article>
-    <article class="model"><header><h3>Gated or throttled</h3><p>Access is limited unless the app is approved or upgraded.</p></header>
-      <div class="pl"><b>Slack<em class="on">Live</em></b><p>Commercially distributed apps that aren't Marketplace-approved, created or newly installed after May 29, 2025, can request message history once a minute, 15 messages at a time. Existing installs keep their old limits; internal apps are exempt.</p></div>
-      <div class="pl"><b>Others<em class="part">Watching</em></b><p>HubSpot says third-party agents on its existing APIs count toward the plan's API capacity and don't use credits. It says agent work at scale in a governed environment it's building will be paid for with credits. It gives no rate or date. Oracle says the NetSuite AI Connector Service isn't a paid feature. Your AI client may need its own subscription. Zendesk and SAP: no outside-agent price published.</p></div>
-    </article>
-  </div>
-  <p class="small" style="margin:14px 0 0"><a href="/agent-pricing/">See the full Agent Pricing Tracker</a>: every term, its source and what the vendors haven't said yet.</p>
-  <details class="src"><summary>Sources: ServiceNow and SAP checked December 14, 2026; all others December 15, 2026</summary><ul>
+<section class="sx" id="platforms"><div class="w"><div class="in"><h2>One view of every platform your agents touch</h2><p class="ld">Some platforms price each action. Others draw from a pool of credits. We read each vendor's terms, and say so when a price isn't public.</p></div>
+<div class="tw"><table><thead><tr><th>Platform</th><th>How it charges outside agents</th><th>Price</th><th>Status</th><th>Lunafare AI scan</th></tr></thead><tbody>
+<tr><th scope="row">Salesforce</th><td>Per action. More when it fires a Flow or Apex, or works across several records or objects.</td><td>$0.01 Standard<br>$0.10 Advanced</td><td>Announced. Billing follows at least 30 days' notice.</td><td><span class="st on">Being updated</span></td></tr>
+<tr><th scope="row">ServiceNow</th><td>1 assist per call to its MCP Server. Records written or read have their own charge; whether both apply isn't stated.</td><td>$0.20 an assist, default overage</td><td>Live</td><td><span class="st">Prototype</span></td></tr>
+<tr><th scope="row">Microsoft</th><td>Copilot Credits: 0.1 for each Dataverse MCP tool call.</td><td>$0.01 a credit, pay-as-you-go</td><td>Live</td><td><span class="st">Prototype</span></td></tr>
+<tr><th scope="row">Workday</th><td>Workday's Flex Credits Rate Card (last updated December 10, 2026) lists Agent-Ready Tool calls by "non-Custom Agents" at 10 Flex Credits per 100 base calls and 50 per 100 advanced calls. The card doesn't define "non-Custom Agents", so we can't say whether that includes outside agents.</td><td>No dollar price per credit</td><td>Official rates</td><td><span class="st">Tracking</span></td></tr>
+<tr><th scope="row">Atlassian</th><td>Rovo credits for enriched MCP calls; most enriched calls use 1 to 10 Rovo credits. Basic reads and writes are free.</td><td>$0.01 a credit, overage. Pay as you go is on by default.</td><td>Official rates</td><td><span class="st">Tracking</span></td></tr>
+</tbody></table></div>
+<p style="margin:20px 0 0"><a class="go" href="/agent-pricing/">See the full Agent Pricing Tracker</a></p>
+<details style="margin-top:8px" class="sm"><summary style="cursor:pointer;min-height:32px">Sources: ServiceNow and SAP checked December 14, 2026; all others December 15, 2026</summary><ul>
     <li><a href="https://salesforce.com/news/stories/agents-pricing-packaging-update">Salesforce: How Agents Will Work with Salesforce, and What It Will Cost</a>, December 2, 2026</li>
     <li><a href="https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/Flex-Credits-Rate-Card-12.2.26.pdf">Salesforce: Flex Credits Rate Card (PDF)</a>, updated December 2, 2026</li>
     <li><a href="https://help.salesforce.com/s/articleView?id=005360285&amp;type=1">Salesforce Help: Understand Agent Actions in Headless Use Cases</a>, December 3, 2026</li>
@@ -264,298 +108,44 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
     <li><a href="https://support.zendesk.com/hc/en-us/articles/6970583409690">Zendesk: About AI agents</a></li>
     <li><a href="https://www.sap.com/products/artificial-intelligence/pricing.html">SAP: AI pricing</a></li>
     <li><a href="https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps">Slack: rate limit changes for non-Marketplace apps</a></li>
-  </ul><p class="small">Platforms change these terms often. We show the date we last checked each vendor's terms.</p></details>
-</div></section>
+  </ul><p>Platforms change these terms often. We show the date we last checked each vendor's terms.</p></details></div></section>
 
-<section class="band alt" id="why"><div class="wrap">
-  <h2>Your agent never sees what its actions set off. Your bill does.</h2>
-  <p class="lead">Every platform runs years of automation on top of its records. When an agent changes a record, that automation fires, and the platforms are starting to price the difference. Salesforce charges more whenever automation fires; ServiceNow and Microsoft charge more when that automation runs AI. Here is the Salesforce rule, because it's the simplest to see.</p>
-  <div class="flow">
-    <div class="lane" style="background:var(--bg)">
-      <h3>Account: update the phone number</h3>
-      <div class="steps"><span class="st">Agent</span><span class="arr">→</span><span class="st">Update Account</span><span class="arr">→</span><span class="st">Saved</span></div>
-      <div class="price s">$0.01</div><p class="mute">Nothing fires. Standard action.</p>
-    </div>
-    <div class="lane" style="background:var(--bg)">
-      <h3>Opportunity: move the stage to Negotiation</h3>
-      <div class="steps"><span class="st">Agent</span><span class="arr">→</span><span class="st">Update Opportunity</span><span class="arr">→</span><span class="st hot">Stage-change Flow fires</span><span class="arr">→</span><span class="st">Saved</span></div>
-      <div class="price a">$0.10</div><p class="mute">Same kind of call, ten times the price. Change the close date instead and the Flow doesn't run, so by our reading it's back to $0.01.</p>
-    </div>
-  </div>
-  <p style="margin-top:28px;font-weight:600">The same hidden layer exists everywhere your agents work:</p>
-  <div class="auto">
-    <div><b>Salesforce</b><span>Flows, Apex triggers, Process Builder, workflow rules</span></div>
-    <div><b>ServiceNow</b><span>Business rules, flows, Now Assist skills</span></div>
-    <div><b>Workday</b><span>Business processes and approval chains</span></div>
-    <div><b>Microsoft</b><span>Power Automate flows, Copilot Studio agent actions</span></div>
-  </div>
-</div></section>
+<section class="sx" id="save" style="background:#f4f2ea;--moon:#fff"><div class="w ba"><div><h2>Stop paying for automation your agents don't need</h2><p class="ld">Automation built years ago often runs on every change to a record, even though it only cares about one field. Where a platform prices what fires, every unrelated agent edit pays for it.</p><p class="ld" style="margin-top:16px">The savings review finds those cases and tells you what to change. Nothing changes until your team makes the change.</p><p style="margin:22px 0 0"><a class="go" href="/product/#review">How the savings review works</a></p></div>
+<div class="bars"><h3>Account updates by agents, cost per year</h3>
+<div class="i"><p>Flow runs on every update <b>$4,680</b></p><div class="k"></div></div>
+<div class="i"><p>Flow runs when the billing address changes <b>$889</b></p><div class="k n"></div></div>
+<p class="sv">Saved each year, by our reading <b>$3,791</b></p>
+<p class="sm" style="margin:18px 0 0">Sample at Salesforce's announced rates: 900 agent updates to Account a week. The Flow "Sync billing address" runs on every update but only reads the billing address, which changes in about 1 in 10 of them. By our reading, the other edits would cost the Standard price. Salesforce hasn't confirmed it.</p></div></div></section>
 
-<section class="band" id="save"><div class="wrap">
-  <h2>Stop paying for automation your agents don't need</h2>
-  <p class="lead">Much of the surcharge is waste. Automation built years ago runs on every change to a record, even though it only cares about one field. Where a platform prices what that automation does, every unrelated agent edit pays for it. Once the scan shows what you would pay today, our savings review finds those cases, works out the saving, and tells you exactly what to change.</p>
-  <div class="fix">
-    <div class="fixcase">
-      <h3>One fix, worked through</h3>
-      <div class="ba">
-        <div class="receipt flat" id="before"></div>
-        <div class="receipt flat" id="after"></div>
-      </div>
-      <p class="small" style="margin-top:12px">Sample: 900 agent updates to Account a week. The Flow "Sync billing address" runs on every update but only reads the billing address, which changes in about 1 in 10 of them.</p>
-    </div>
-    <div>
-      <h3>What the savings review recommends, on Salesforce</h3>
-      <ol class="recs">
-        <li><b>Add entry conditions to always-on Flows.</b> Run them only when the fields they use change, so, by our reading, unrelated agent edits stay at the Standard price. Salesforce hasn't confirmed it.</li>
-        <li><b>Retire duplicate automation.</b> Workflow rules and Process Builder often repeat what a newer Flow already does. Salesforce ended support for both at the end of 2025.</li>
-        <li><b>Teach agents the cheap path.</b> Agents that re-send every field of a record can set off automation they never needed. Ours price each call first and send only what changed.</li>
-      </ol>
-      <p class="small">Each recommendation lists the object, the automation, the fields involved and the yearly saving as a range. Nothing changes until your team reviews it: some automation exists for good reasons, and we say what each rule does before you touch it.</p>
-    </div>
-  </div>
-</div></section>
+<section class="sx" id="security"><div class="w"><div class="in"><h2>Made for a careful security team</h2><p class="ld">You can read every line of the scan before you run it, and nothing leaves your machine unless you send it.</p></div>
+<div class="c4 rule"><div><h3>Read-only</h3><p>It sends only read requests, through each platform's official API. It never installs, creates, changes or deletes anything.</p></div><div><h3>Your machine</h3><p>The scan runs on your own computer and writes its reports there. It sends nothing to us.</p></div><div><h3>No record contents</h3><p>It reads automation settings and record counts, never the contents of your records.</p></div><div><h3>You choose what to share</h3><p>The shareable copy removes org, user, automation and custom names. Sending it is up to you.</p></div></div>
+<p style="margin:28px 0 0"><a class="go" href="/security/">Security and data handling</a></p></div></section>
 
-<section class="band alt" id="how"><div class="wrap">
-  <h2>One cost layer between your agents and your platforms</h2>
-  <p class="lead">Lunafare AI sits where your agents connect, through MCP or an API proxy. Every call is priced against that platform's rules and your own automation before it runs, then logged against a budget.</p>
-  <div class="gw">
-    <div class="col"><h3>Your agents</h3><span class="pill">Claude</span><span class="pill">ChatGPT</span><span class="pill">Microsoft Copilot</span><span class="pill">Agentforce</span><span class="pill">In-house agents</span></div>
-    <div class="go" aria-hidden="true">→</div>
-    <div class="hub"><h3>Lunafare AI</h3><ul>
-      <li><b>Price</b> each call before it runs, from the platform's rate card and what it will set off</li>
-      <li><b>Log</b> every action by agent, platform, object and cost</li>
-      <li><b>Budget</b> per agent and per platform, with alerts</li>
-      <li><b>Stop</b> calls that would break a limit, or ask a person first</li>
-    </ul></div>
-    <div class="go" aria-hidden="true">→</div>
-    <div class="col"><h3>Your platforms</h3><span class="pill">Salesforce</span><span class="pill">ServiceNow</span><span class="pill">Workday</span><span class="pill">Microsoft 365</span><span class="pill">Slack</span></div>
-  </div>
-  <h3>Where we are</h3>
-  <div class="road">
-    <div class="now"><em>Being updated · Salesforce; ServiceNow and Microsoft in prototype</em><h3>Scan</h3><p class="mute">What you would pay today: every agent action priced, table by table, with your systems exactly as they are.</p></div>
-    <div><em>After the scan</em><h3>Savings review</h3><p class="mute">With you: each avoidable surcharge, the change that removes it, and the yearly saving.</p></div>
-    <div class="now"><em>Working prototype</em><h3>Preflight</h3><p class="mute">An MCP server and proxy that prices every call an agent makes in a sandbox, before it goes live.</p></div>
-    <div><em>Planned · across platforms</em><h3>Meter and govern</h3><p class="mute">One ledger of agent spend across platforms, with budgets, limits and alerts when automation changes move the price.</p></div>
-  </div>
-</div></section>
+<section class="sx moon"><div class="w"><div class="in"><h2>For the teams that approve, fund and build agents</h2></div>
+<div class="c4 rule"><div><h3>CIOs and IT</h3><p>You approve which agents connect to which systems. See the cost of each before it reaches production.</p></div><div><h3>Finance and FinOps</h3><p>Agent spend may arrive on several vendors' invoices. Budget for it from real volume.</p></div><div><h3>Platform owners</h3><p>You own the automation that sets the price. Find the rules that turn cheap agent work into expensive work.</p></div><div><h3>AI and engineering</h3><p>You build the agents. Design them to take the cheaper path, with a price on every tool call.</p></div></div></div></section>
 
-<section class="band" id="estimate"><div class="wrap">
-  <h2>Estimate your agent bill</h2>
-  <p class="lead">Enter your platform's rates, or start from Salesforce's published ones, to see what agent work would cost you.</p>
-  <div class="calc">
-    <div>
-      <div class="field"><span class="lbl">Rates</span>
-        <div class="seg" role="radiogroup" aria-label="Rates">
-          <label><input type="radio" name="plat" value="cu" id="pCu" checked><span>Your platform's rates</span></label>
-          <label><input type="radio" name="plat" value="sf" id="pSf"><span>Salesforce, published</span></label>
-        </div>
-      </div>
-      <div class="two" id="cuBox">
-        <div class="field"><label for="rs">Price per plain action ($)</label><input type="number" id="rs" min="0" step="0.005" value="0.01"></div>
-        <div class="field"><label for="ra">Price when automation fires ($)</label><input type="number" id="ra" min="0" step="0.01" value="0.10"></div>
-      </div>
-      <div class="field"><label for="w">Records agents create or update each week <output id="wo"></output></label><input type="range" id="w" min="0" max="50000" step="500" value="6000"></div>
-      <div class="field"><label for="p">Share of those writes that set off automation <output id="po"></output></label><input type="range" id="p" min="0" max="100" step="5" value="45"></div>
-      <div class="field"><label for="x">Of those, automation that didn't need to run <output id="xo"></output></label><input type="range" id="x" min="0" max="100" step="5" value="25"><p class="small" style="margin:4px 0 0">Your guess for now. A savings review measures it from your own automation.</p></div>
-      <div class="field"><label for="r">Records agents read each week <output id="ro"></output></label><input type="range" id="r" min="0" max="200000" step="1000" value="25000"></div>
-      <div id="sfBox">
-        <div class="field"><span class="lbl">How agents sign in to Salesforce</span>
-          <div class="seg" role="radiogroup" aria-label="How agents sign in">
-            <label><input type="radio" name="kind" value="ent" id="kEnt" checked><span>As a shared integration user</span></label>
-            <label><input type="radio" name="kind" value="per" id="kPer"><span>As each person</span></label>
-          </div>
-        </div>
-        <div class="two" id="perBox">
-          <div class="field"><label for="ed">Edition</label><select id="ed"></select></div>
-          <div class="field"><label for="u">Licensed users</label><input type="number" id="u" min="0" step="10" value="150"></div>
-        </div>
-        <p class="small">Agents signed in as one person draw first on a monthly allowance pooled across licensed users; shared agents pay from the first action. Describe calls through MCP tools are free within fair use. Choose how your agents are set up today. This compares prices. It isn't advice to change how an agent signs in. We assume the allowance covers a fair mix of plain and automated actions. This estimate counts one action per record. If one call touching several records is a single Advanced action, the real cost could be higher or lower.</p>
-      </div>
-    </div>
-    <div>
-      <div class="receipt" id="calcReceipt" aria-live="polite"></div>
-      <p class="cmp" id="cmp"></p>
-    </div>
-  </div>
-</div></section>
+<section class="sx" id="resources"><div class="w"><div class="in"><h2>Guides and tools for agent pricing</h2></div>
+<div class="rs"><a class="big" href="/agent-pricing/"><span>Tracker</span><h3>AI Agent Pricing Tracker</h3><p>What each business platform charges AI agents, with the source and the date we checked. When a vendor hasn't said, we write "unknown".</p><em>Salesforce, ServiceNow, Microsoft and more</em></a>
+<a href="/salesforce-agent-pricing-calculator/" id="estimate"><span>Calculator</span><h3>Salesforce AI agent pricing calculator</h3><p>Enter what agents will do each week, object by object, and see the range.</p><em>Salesforce</em></a>
+<a href="/guides/salesforce-ai-agent-costs-2027/"><span>Guide</span><h3>AI agent costs on Salesforce in 2027</h3><p>The rates, the dates, and a worked budget for a mid-size org.</p><em>Salesforce</em></a>
+<a href="/guides/salesforce-agent-registration-checklist/"><span>Checklist</span><h3>Salesforce agent registration</h3><p>Dates and steps for registering agents.</p><em>Salesforce</em></a>
+<a href="/guides/servicenow-assist-pool-forecast/"><span>Guide</span><h3>Forecast your ServiceNow assist pool</h3><p>Build the forecast before renewal, with questions to ask ServiceNow.</p><em>ServiceNow</em></a></div>
+<p style="margin:24px 0 0"><a class="go" href="/resources/">All resources</a></p></div></section>
 
-<section class="band alt" id="scan"><div class="wrap scan">
-  <div>
-    <h2>Start with a free scan: what you'd pay today</h2>
-    <p class="lead">The scan answers one question: if agents did the work your systems do now, what would it cost, with your automation exactly as it is today? Every create and update is priced from the platform's published rates and your own automation.</p>
-    <p>It's an estimate of your current state, nothing more. It doesn't recommend changes or touch anything. Finding the spend you don't need is a separate step we do with you afterwards. The scan is read-only, takes about ten minutes, and runs on your own machine.</p>
-    <ul><li>Reads automation settings and record counts, never the contents of your records. For the users who changed the most records it keeps only an ID and user type. It reads Apex trigger code to check one pattern, without keeping it.</li><li>Never installs, creates, changes or deletes anything</li><li>Sends nothing anywhere. You choose whether to share a copy with identifying names removed.</li><li>Short Python scripts you can read, a fingerprint to check the download, and a test that fails if the kit ever gains a write</li></ul>
-    <p>We're updating our Salesforce scan before the first ones go out. Ask for yours now and we'll contact you when it's ready. ServiceNow and Microsoft Dynamics 365 scans are in prototype, and we'll run them with our first users. Tell us which platforms your agents touch; that decides what comes next.</p>
-  </div>
-  <div>
-    <h3>Example: what a Salesforce scan returns</h3>
-    <div class="tbl"><table class="stack">
-      <thead><tr><th>Object</th><th>Create</th><th>Update</th><th>Why</th></tr></thead>
-      <tbody>
-        <tr><td>Contact</td><td><span class="tag a">Advanced</span></td><td><span class="tag a">Advanced</span></td><td>Apex trigger on insert and update</td></tr>
-        <tr><td>Opportunity</td><td><span class="tag s">Standard</span></td><td><span class="tag a">Advanced</span> if Stage or Amount</td><td>Flow with field conditions</td></tr>
-        <tr><td>Lead</td><td><span class="tag a">Advanced</span></td><td><span class="tag a">Advanced</span></td><td>Before-save Flow, no conditions. Advanced if before-save Flows count (not stated)</td></tr>
-        <tr><td>Account</td><td><span class="tag s">Standard</span></td><td><span class="tag s">Standard</span></td><td>No automation</td></tr>
-      </tbody></table></div>
-    <p class="small" style="margin-top:10px">From our test org. Your report adds weekly volume, a low to high cost range, and how much of the per-user allowance the work would use.</p>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Who it's for</h2>
-  <div class="who">
-    <div><h3>CIOs and IT</h3><p>You approve which agents connect to which systems. See the cost of each before it reaches production, and one view of all of them after.</p></div>
-    <div><h3>Finance and FinOps</h3><p>Agent spend is about to be spread across a dozen vendor invoices. Budget for it from real volume, then track it in one place.</p></div>
-    <div><h3>Platform owners</h3><p>Whatever platform you run, you own the automation that sets the price. Find the rules that turn cheap agent work into expensive work.</p></div>
-    <div><h3>AI and engineering teams</h3><p>You build the agents. Design them to take the cheaper path, and get a price on every tool call while you build.</p></div>
-  </div>
-</div></section>
-
-<section class="band alt" id="join"><div class="wrap join">
-  <div>
-    <h2>Be one of the first to run a scan</h2>
-    <p class="lead">We're taking requests for the first scans, free, for companies whose agents work inside their business platforms, or soon will. We'll contact you when yours is ready. If a platform charges your agents, or has said it will, we want to see what it costs you.</p>
-    <ul><li>A free scan of what your agents would cost today, for a sandbox or production</li><li>A 30-minute review of your results, and where the savings are</li><li>Early access to Preflight and the cross-platform meter</li></ul>
-    <p class="small">We'll use your details only to reply and to talk to you about Lunafare AI. See our <a href="/privacy/">privacy policy</a>.</p>
-  </div>
-  <div>
-    <form id="form" data-endpoint="https://api.web3forms.com/submit" data-access-key="835b76e1-188d-47fd-bc01-4a5db096055a" novalidate>
-      <div class="two">
-        <div class="field"><label for="fn">Name</label><input type="text" id="fn" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="fe">Work email</label><input type="email" id="fe" name="email" autocomplete="email" required></div>
-        <div class="field"><label for="fc">Company</label><input type="text" id="fc" name="company" autocomplete="organization"></div>
-        <div class="field"><label for="fr">Role</label><select id="fr" name="role"><option value="">Choose one</option><option>CIO or IT leadership</option><option>Platform owner or admin</option><option>RevOps</option><option>Finance or FinOps</option><option>AI or engineering</option><option>Consultant or partner</option><option>Other</option></select></div>
-      </div>
-      <div class="field"><span class="lbl">Platforms your agents touch, or will</span><div class="chips" id="fp"></div></div>
-      <div class="field"><span class="lbl">Agents you use or plan to</span><div class="chips" id="fa"></div></div>
-      <div class="field"><label for="ft">When will agents reach production?</label><select id="ft" name="timeline"><option value="">Choose one</option><option>Already live</option><option>Within 3 months</option><option>3 to 12 months</option><option>Not decided</option></select></div>
-      <div class="field"><label class="check" for="fk"><input type="checkbox" id="fk" name="kit" checked><span>Send me the free scan for my platforms</span></label></div>
-      <div class="field"><label for="fh">How did you find us? <span class="mute" style="font-weight:400">Optional</span></label><select id="fh" name="source"><option value="">Choose one</option><option>Google or Bing search</option><option>ChatGPT, Perplexity, Gemini, Copilot or Claude</option><option>LinkedIn</option><option>A community or forum</option><option>A colleague or partner</option><option>Other</option></select></div>
-      <div class="field"><label for="fm">Anything we should know? <span class="mute" style="font-weight:400">Optional</span></label><textarea id="fm" name="note"></textarea></div>
-      <p class="err" id="ferr" role="alert"></p>
-      <button class="btn pri" type="submit" style="width:100%">Get my free scan</button>
-      <p class="small" style="margin:10px 0 0">We use these details only to answer your request. <a href="/privacy/">Privacy policy</a></p>
-      <p class="small" id="fnote" style="margin:10px 0 0"></p>
-    </form>
-  </div>
-</div></section>
-
-<section class="band" id="faq"><div class="wrap">
-  <h2>Questions</h2>
-  <div class="faq">
-    <details open><summary>Which platforms do you support?</summary><p>Any platform that charges AI agents, or has said it will. Our Salesforce scan is being updated before the first ones go out; ServiceNow and Microsoft Dynamics 365 scans are in prototype. Preflight's gateway is built to work with any platform an agent calls, and the platforms our first users name decide what comes next.</p></details>
+<section class="sx" id="faq" style="padding-top:0"><div class="w fq"><h2>Questions</h2><div>
+    <details><summary>Which platforms do you support?</summary><p>Any platform that charges AI agents, or has said it will. Our Salesforce scan is being updated before the first ones go out; ServiceNow and Microsoft Dynamics 365 scans are in prototype. Preflight's gateway is built to work with any platform an agent calls, and the platforms our first users name decide what comes next.</p></details>
     <details><summary>Am I being billed already?</summary><p>It depends on the platform. Salesforce gives at least 30 days' written notice before metering starts, and enterprise agents are targeted for February 2027. Salesforce's two pages differ on when to register personal agents. Its announcement (December 2, 2026) says “You'll have until March 8, 2027 to register the personal agents you already use.” Its help article (December 3, 2026) gives that date to customers buying new subscriptions or renewing on or after December 8, 2026, and says all other customers register upon renewal. Plan for March 8, 2027 unless Salesforce confirms a later date for you. Its Salesforce MCP Server and Metadata Grounding MCP Server need registration whatever your renewal date. ServiceNow counts outside-agent actions against assists now. Workday's rate card gives no dollar price per credit and doesn't say whether its tool-call rates include outside agents.</p></details>
     <details><summary>Is Lunafare AI part of any of these platforms?</summary><p>No. Lunafare AI is independent. We read each platform's published terms and your own configuration, and show what they mean together.</p></details>
     <details><summary>What's still unclear in the pricing?</summary><p>A lot. Salesforce hasn't said whether before-save Flows count as Advanced, or how a query that returns several records is counted. ServiceNow hasn't published assist values for every case. Where a rule is unclear we show a low to high range rather than guess.</p></details>
     <details><summary>Will the recommended fixes break anything?</summary><p>Nothing changes until your team makes the change. Each one says what the automation does, which fields it uses, and why it ran when it did. Some rules run on every change for a good reason; those we leave flagged, not fixed. Test changes in a sandbox first.</p></details>
     <details><summary>Is the scan safe to run on production?</summary><p>It only sends read requests, through each platform's official API (on Salesforce, the official Salesforce CLI), and never reads the contents of your records. Start in a sandbox, or log in as a read-only user, if you prefer.</p></details>
     <details><summary>What will Lunafare AI cost?</summary><p>The scan is free: it shows what you would pay today. The savings review, Preflight and the meter are paid, and we are setting their prices with our first users, so tell us what they would be worth to you.</p></details>
-  </div>
-</div></section>
-
-<footer class="band"><div class="wrap">
-  <div><a class="logo" href="#top" style="margin-bottom:8px" aria-label="Lunafare AI"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <span class="ai">ai</span></a><p class="small">The cost of what runs in the dark.</p></div>
-  <div><p class="small">hello@lunafare.ai · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p><p class="small">Lunafare AI is independent and not affiliated with or endorsed by any platform named on this page.<br>All product and company names are trademarks of their respective owners.<br>Platform terms checked December 14, 2026.</p></div>
-</div></footer>
-
-<script>
-{
-const SF={std:0.01,adv:0.10};
-const ALLOW={"Starter":200,"Pro Suite":200,"Enterprise":500,"Unlimited":500,"Agentforce 1":12500};
-const SAMPLE=[
-  ["Salesforce",[["Contact update","adv",1200],["Opportunity stage change","adv",800],["Account update","std",900],["Case read","std",6000],["Describe, via MCP","free",2400]]],
-  ["ServiceNow",[["Incident updates","u",3000,"assists"]]],
-  ["Workday",[["Worker lookups","u",2000,"no price yet"]]],
-  ["Slack",[["Channel history reads","u",4000,"throttled"]]]];
-const AGENTS=["Claude","ChatGPT","Microsoft Copilot","Agentforce","Gemini","In-house agent","None yet"];
-const PLATS=["Salesforce","ServiceNow","Workday","Microsoft 365","Slack","HubSpot","Zendesk","Atlassian","SAP","NetSuite","Other"];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const n0=v=>Math.round(v).toLocaleString("en-US");
-const usd=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-const usd0=v=>"$"+Math.round(v).toLocaleString("en-US");
-const TAG={adv:'<span class="tag a">ADV</span>',std:'<span class="tag s">STD</span>',free:'<span class="tag f">FREE</span>'};
-let delay=0;
-const line=(name,kind,q,v,anim,vc)=>`<div class="rl${anim?" in":""}"${anim?` style="animation-delay:${(delay++)*.1}s"`:""}><span>${esc(name)}${TAG[kind]||""}</span><span class="q">${q}</span><span class="v${vc?" "+vc:""}">${v}</span></div>`;
-
-// hero receipt: one tab across platforms
-{
-  let tot=0,open=0,h='<div class="hd"><strong>AGENT FARES</strong><br>Sample company · one week</div>';
-  for(const [plat,rows] of SAMPLE){
-    h+=`<div class="pf">${esc(plat)}</div>`;
-    for(const [nm,k,q,note] of rows){
-      if(k==="u"){open++;h+=line(nm,"","×"+n0(q),esc(note),1,"u")}
-      else{const c=k==="free"?0:q*SF[k];tot+=c;h+=line(nm,k,"×"+n0(q),usd(c),1)}
-    }
-  }
-  h+=`<div class="rt">${line("Priced so far","","",usd(tot))}${line("Lines without a price yet","","",String(open))}<div class="big">${usd0(tot*52)}<small>/yr</small> + ?</div></div>`;
-  $("heroReceipt").innerHTML=h;
-}
-
-// one fix, before and after (yearly)
-{
-  const N=900*52,hit=0.1,b=N*SF.adv,aAdv=N*hit*SF.adv,aStd=N*(1-hit)*SF.std,a=aAdv+aStd;
-  $("before").innerHTML=`<div class="hd"><strong>BEFORE</strong><br>Flow runs on every update</div>${line("Account update","adv","×"+n0(N),usd0(b))}<div class="rt">${line("Per year","","",usd0(b))}</div>`;
-  $("after").innerHTML=`<div class="hd after"><strong>AFTER</strong><br>Runs when billing address changes</div>${line("Address changed","adv","×"+n0(N*hit),usd0(aAdv))}${line("Other edits","std","×"+n0(N*(1-hit)),usd0(aStd))}<div class="rt">${line("Per year","","",usd0(a))}<div class="save">Save ${usd0(b-a)}</div></div>`;
-}
-
-
-// calculator
-const ed=$("ed");ed.innerHTML=Object.keys(ALLOW).map(k=>`<option${k==="Enterprise"?" selected":""}>${esc(k)}</option>`).join("");
-const KEY="lunafare-calc";
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){["w","p","x","r","u","rs","ra"].forEach(k=>{if(s[k]!=null)$(k).value=s[k]});if(s.ed&&ALLOW[s.ed])ed.value=s.ed;if(s.kind==="per")$("kPer").checked=true;if(s.plat==="cu")$("pCu").checked=true;else if(s.plat==="sf")$("pSf").checked=true}}catch(e){}
-function calc(){
-  const cu=$("pCu").checked,W=+$("w").value,P=+$("p").value/100,R=+$("r").value,U=Math.max(0,+$("u").value||0);
-  const rs=cu?Math.max(0,+$("rs").value||0):SF.std,ra=cu?Math.max(0,+$("ra").value||0):SF.adv,per=!cu&&$("kPer").checked;
-  $("wo").textContent=n0(W);$("po").textContent=Math.round(P*100)+"%";$("ro").textContent=n0(R);
-  $("cuBox").style.display=cu?"":"none";$("sfBox").style.display=cu?"none":"";$("perBox").style.display=per?"":"none";
-  const wk=52/12,adv=W*P*wk,plain=W*(1-P)*wk,reads=R*wk,acts=adv+plain+reads;
-  const gross=adv*ra+(plain+reads)*rs;
-  const covered=per?Math.min(acts,U*(ALLOW[ed.value]||0)):0;
-  const share=acts?covered/acts:0,net=gross*(1-share);
-  delay=0;
-  let h=`<div class="hd"><strong>YOUR AGENT FARES</strong><br>${cu?"Your rates":"Salesforce rates"} · per month</div>`;
-  h+=line("Writes that set off automation","adv",n0(adv),usd0(adv*ra));
-  h+=line("Plain writes","std",n0(plain),usd0(plain*rs));
-  h+=line("Reads","std",n0(reads),usd0(reads*rs));
-  if(per)h+=line("Included allowance","","−"+n0(covered),"−"+usd0(gross*share));
-  const X=+$("x").value/100;$("xo").textContent=Math.round(X*100)+"%";
-  const saving=adv*X*Math.max(0,ra-rs)*(1-share);
-  h+=`<div class="rt">${line("Per month","",n0(acts)+" actions",usd0(net))}<div class="big">${usd0(net*12)}<small>/yr</small></div></div>`;
-  if(saving>0)h+=`<div class="rt">${line("Fix automation that didn't need to run","",n0(adv*X),"−"+usd0(saving))}<div class="save">Save ${usd0(saving*12)}<small>/yr</small></div></div>`;
-  $("calcReceipt").innerHTML=h;
-  const flat=acts*rs*(1-share);
-  $("cmp").textContent=gross>0?`If no automation fired, the same work would cost ${usd0(flat*12)} a year, so automation adds ${usd0((net-flat)*12)}. Fixing what didn't need to run would bring the bill to ${usd0((net-saving)*12)}.`:"Move the sliders to see an estimate.";
-  try{localStorage.setItem(KEY,JSON.stringify({w:W,p:Math.round(P*100),x:Math.round(X*100),r:R,u:U,ed:ed.value,kind:$("kPer").checked?"per":"ent",plat:cu?"cu":"sf",rs:$("rs").value,ra:$("ra").value}))}catch(e){}
-}
-["w","p","x","r","u","ed","kEnt","kPer","pSf","pCu","rs","ra"].forEach(id=>$(id).addEventListener("input",calc));
-calc();
-
-// form chips
-const chips=(el,name,list,pre)=>{$(el).innerHTML=list.map((v,i)=>`<label class="chip"><input type="checkbox" name="${name}" value="${esc(v)}" id="${el}${i}"${pre&&pre.includes(v)?" checked":""}><span>${esc(v)}</span></label>`).join("")};
-chips("fp","platforms",PLATS);
-chips("fa","agents",AGENTS);
-
-// form: posts JSON to data-endpoint when set; otherwise preview mode, nothing leaves the page
-const form=$("form"),endpoint=form.dataset.endpoint;
-$("fnote").textContent=endpoint?"":"Preview: this form isn't connected yet, so nothing you enter is sent.";
-form.addEventListener("submit",async ev=>{
-  ev.preventDefault();$("ferr").textContent="";
-  const fd=new FormData(form),data={name:fd.get("name").trim(),email:fd.get("email").trim(),company:fd.get("company").trim(),role:fd.get("role"),platforms:fd.getAll("platforms"),agents:fd.getAll("agents"),timeline:fd.get("timeline"),source:fd.get("source")||"",kit:!!fd.get("kit"),note:fd.get("note").trim()};
-  if(!data.name){$("ferr").textContent="Please add your name.";$("fn").focus();return}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)){$("ferr").textContent="Please add a valid work email.";$("fe").focus();return}
-  if(!data.platforms.length){$("ferr").textContent="Pick at least one platform, so we know where to start.";$("fp0").focus();return}
-  let sent=false;
-  if(endpoint){
-    // Web3Forms needs its public access key in the body; joined lists read better in the email
-    const key=form.dataset.accessKey,body=key?{access_key:key,subject:"Lunafare AI free scan request: "+data.name+(data.company?" ("+data.company+")":""),from_name:"lunafare.ai",replyto:data.email,...data,platforms:data.platforms.join(", "),agents:data.agents.join(", "),kit:data.kit?"yes":"no"}:data;
-    try{const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});sent=r.ok}catch(e){}
-    if(!sent){$("ferr").textContent="That didn't go through. Please try again in a moment.";return}
-  }
-  form.outerHTML=`<div class="done"><h3>Thanks, ${esc(data.name.split(" ")[0])}.</h3><p>${sent?"We'll be in touch within two working days.":"Preview mode: your request was not sent anywhere. Connect the form before launch."}</p></div>`;
-});
-}
-</script>
+  </div></div></section>
+<section class="sx cta dark" id="join"><div class="w"><div><h2>See what your agents would cost today</h2><p class="ld">We're taking requests for the first scans, free, for companies whose agents work inside their business platforms, or soon will. We'll contact you when yours is ready.</p></div><div class="row"><a class="b p" href="/free-scan/">Get a free scan</a><a class="b s" href="mailto:hello@lunafare.ai">Email us</a></div></div></section>
+</main>
+<!--shell:bottom--><footer class="sf"><div class="w"><div class="g"><div><a class="lg" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <i>ai</i></a><p>The cost of what runs in the dark.</p></div><div><h2>Product</h2><ul><li><a href="/product/#scan">Scan</a></li><li><a href="/product/#review">Savings review</a></li><li><a href="/product/#preflight">Preflight</a></li><li><a href="/product/#meter">Meter and govern</a></li></ul></div><div><h2>Platforms</h2><ul><li><a href="/guides/salesforce-ai-agent-costs-2027/">Salesforce</a></li><li><a href="/servicenow-agent-pricing/">ServiceNow</a></li><li><a href="/agent-pricing/#microsoft">Microsoft</a></li><li><a href="/agent-pricing/#reported">Workday, Atlassian and more</a></li></ul></div><div><h2>Resources</h2><ul><li><a href="/agent-pricing/">Agent Pricing Tracker</a></li><li><a href="/salesforce-agent-pricing-calculator/">Salesforce calculator</a></li><li><a href="/guides/salesforce-ai-agent-costs-2027/">Salesforce cost guide</a></li><li><a href="/guides/salesforce-agent-registration-checklist/">Registration checklist</a></li><li><a href="/which-salesforce-automation-is-advanced/">What counts as Advanced</a></li><li><a href="/guides/servicenow-assist-pool-forecast/">Assist pool forecast</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/security/">Security</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/free-scan/">Get a free scan</a></li><li><a href="mailto:hello@lunafare.ai">hello@lunafare.ai</a></li></ul></div></div>
+<div class="lgl"><p>Lunafare AI is independent and not affiliated with or endorsed by any platform named on this site. All product and company names are trademarks of their respective owners.</p><p>Prices are our reading of each vendor's published terms on the dates shown. Estimates aren't quotes, and your contract may differ.</p></div></div></footer>
+<script src="/site.js" defer></script><!--/shell:bottom-->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "693b71b9ee3647f0bf64acee330c114f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

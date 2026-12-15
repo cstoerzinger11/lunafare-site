@@ -6,15 +6,17 @@ The public website for **Lunafare**, served at https://lunafare.ai by GitHub Pag
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The home page: the full Lunafare AI launch page, copied from `site/index.html` in the agent cost-scan project |
-| `styles.css` | Shared styles, using the Lunafare brand colours (midnight, moonlight, halo) |
+| `index.html` | The home page |
+| `product/`, `security/`, `resources/`, `free-scan/`, `agent-cost-calculator/` | Company pages; the signup form is on `free-scan/` |
+| `site.css`, `site.js` | Styles and behaviour shared by every page |
+| `fonts/` | Sora and Inter, with their open font licences |
 | `favicon.svg` | Crescent icon on a midnight tile |
 | `404.html` | Shown by GitHub Pages for any missing page |
 | `robots.txt` | Lets search engines index the site |
 | `CNAME` | Tells GitHub Pages the custom domain is `lunafare.ai`. Don't delete or edit it. |
 | `.nojekyll` | Serves files as-is, with no Jekyll build |
 
-There's no build step: every file is served exactly as committed.
+There's no build step: every file is served exactly as committed. The menu and footer are the same on every page; change them in `site-tools/shell.py` in the agent cost-scan project, then run it on this folder.
 
 ## Preview locally
 

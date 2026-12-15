@@ -17,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Published. Every figure: platforms/servicenow/rates.json (checked Dec 14, 2026). Never call the ServiceNow scan "validated" until the CTO's scorecard passes and the CLO clears it (gtm/servicenow_gtm_plan.md). CLO scores changes before publishing. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Article","@id":"https://lunafare.ai/servicenow-agent-pricing/#article","headline":"ServiceNow AI agent pricing: what outside agents cost in assists","description":"How ServiceNow charges outside AI agents through its MCP Server, with sources, a worked example and the open questions.","datePublished":"2026-12-14","dateModified":"2026-12-15","url":"https://lunafare.ai/servicenow-agent-pricing/","image":"https://lunafare.ai/og.png","author":{"@type":"Organization","@id":"https://lunafare.ai/#org","name":"Lunafare AI","url":"https://lunafare.ai/"},"publisher":{"@id":"https://lunafare.ai/#org"},"about":["ServiceNow AI agent pricing","ServiceNow assists","ServiceNow MCP Server","Now Assist"]},
@@ -34,10 +33,6 @@
 :root{color-scheme:light;--ink:#0b1530;--mute:#5b6478;--line:#dcdfe6;--tide:#0f6e82;--bg:#f4f2ea}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
-nav{background:#0b1530;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,16px)}
-nav a.home{display:inline-flex;align-items:center;gap:10px;color:#f4f2ea;text-decoration:none;font:600 22px Sora,"Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:-.02em;padding:14px 0}
-nav .ai{margin-left:-4px;font-weight:400;color:#6fd6e8}
-nav a.cta{background:#6fd6e8;color:#0b1530;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:8px;font-size:15px}
 main{max-width:900px;margin:0 auto;padding:40px 20px 64px}
 h1,h2,h3{font-family:Sora,"Segoe UI",system-ui,-apple-system,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.15}
 h1{font-size:clamp(28px,4.2vw,40px);margin:0 0 10px}
@@ -64,13 +59,20 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .box h2{margin:0 0 6px;color:#f4f2ea}
 .box p{margin:0 0 14px;max-width:680px}
 .box a{display:inline-block;background:#6fd6e8;color:#0b1530;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px;text-align:center}
 </style>
+<link rel="preload" href="/fonts/Sora.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<nav><a class="home" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <span class="ai">ai</span></a><a class="cta" href="/#join">Get a free scan</a></nav>
-<main>
-<h1>ServiceNow AI agent pricing: what outside agents cost in assists</h1>
+<!--shell:top--><a class="skip" href="#content">Skip to content</a>
+<header class="sh"><div class="w"><a class="lg" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <i>ai</i></a>
+<nav class="mn" id="menu" aria-label="Main"><div class="mi"><button class="t" type="button" aria-expanded="false">Product</button><div class="dd one"><a href="/product/#scan"><b>Scan</b><span>What your agents would cost today</span></a><a href="/product/#review"><b>Savings review</b><span>The automation you don't need to pay for</span></a><a href="/product/#preflight"><b>Preflight</b><span>A price on every call before it runs</span></a><a href="/product/#meter"><b>Meter and govern</b><span>One ledger, with budgets and limits</span></a><a class="all" href="/product/">Product overview</a></div></div><div class="mi"><button class="t" type="button" aria-expanded="false">Platforms</button><div class="dd one"><a href="/guides/salesforce-ai-agent-costs-2027/"><b>Salesforce</b><span>Announced: $0.01 or $0.10 an action</span></a><a href="/servicenow-agent-pricing/"><b>ServiceNow</b><span>How outside agents draw on assists</span></a><a href="/agent-pricing/#microsoft"><b>Microsoft</b><span>Copilot Credits and Dataverse</span></a><a href="/agent-pricing/#reported"><b>Workday, Atlassian and more</b><span>Where each vendor's terms stand</span></a><a class="all" href="/agent-pricing/">Compare all platforms</a></div></div><div class="mi"><button class="t" type="button" aria-expanded="false">Resources</button><div class="dd"><a href="/agent-pricing/"><b>Agent Pricing Tracker</b><span>Each platform's terms, and when we checked</span></a><a href="/salesforce-agent-pricing-calculator/"><b>Salesforce calculator</b><span>Price agent work object by object</span></a><a href="/guides/salesforce-ai-agent-costs-2027/"><b>Salesforce cost guide</b><span>Rates, dates and a worked budget</span></a><a href="/guides/salesforce-agent-registration-checklist/"><b>Registration checklist</b><span>Dates and steps for registering agents</span></a><a href="/which-salesforce-automation-is-advanced/"><b>What counts as Advanced</b><span>Which automation costs ten times more</span></a><a href="/guides/servicenow-assist-pool-forecast/"><b>Assist pool forecast</b><span>Size your ServiceNow pool before renewal</span></a><a class="all" href="/resources/">All resources</a></div></div><a class="t" href="/security/">Security</a><a class="t" href="/about/">About</a></nav>
+<a class="b p" href="/free-scan/">Get a free scan</a>
+<button class="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></header><!--/shell:top-->
+
+<div class="ph dark"><div class="w"><p class="bc"><a href="/resources/">Resources</a></p><h1>ServiceNow AI agent pricing: what outside agents cost in assists</h1></div></div>
+<div class="w dc"><aside class="toc"><nav aria-label="On this page"><b>On this page</b><a href="#how">How outside agents are counted</a><a href="#skills">What AI skills add</a><a href="#example">Worked example</a><a href="#published">Does ServiceNow publish its assist pricing?</a><a href="#unknowns">What ServiceNow hasn't said yet</a></nav></aside><main id="content">
+
 <p class="lede">When Claude, ChatGPT, Copilot or your own agent works in ServiceNow through its MCP Server, it draws from the same pool of <strong>assists</strong> as Now Assist. Here is how that's counted, with ServiceNow's own sources, a worked example, and what ServiceNow hasn't said yet.</p>
 <p class="meta">Last updated December 15, 2026 · Terms checked December 14, 2026 · <a href="/agent-pricing/">All platforms: Agent Pricing Tracker</a></p>
 <p class="note">Figures are our reading of ServiceNow's published terms as of the dates shown. ServiceNow changes its terms, and your own contract may differ. Check ServiceNow's current terms before relying on any figure. This page is not legal, financial or procurement advice. Lunafare AI is independent and not affiliated with or endorsed by ServiceNow.</p>
@@ -93,7 +95,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <tr><td>Are record assists counted across all of a period's writes, or rounded up per call (so a one-record write is at least 1 assist)?</td><td>Not published</td><td><span class="tag unk">Unknown</span></td></tr>
 </tbody></table></div>
 
-<div class="strip"><p><strong>How many assists will your instance burn?</strong> We're building a read-only scan for ServiceNow that estimates assists table by table from your own volumes and AI automation.</p><a href="/#join">Ask for a ServiceNow scan</a></div>
+<div class="strip"><p><strong>How many assists will your instance burn?</strong> We're building a read-only scan for ServiceNow that estimates assists table by table from your own volumes and AI automation.</p><a href="/free-scan/">Ask for a ServiceNow scan</a></div>
 
 <h2 id="skills">What AI skills add</h2>
 <p>ServiceNow lists no assist charge for an ordinary business rule, and it hasn't published whether an ordinary flow counts as an "Automation execution". Automation does add assists when it runs an Otto or Now Assist skill or an LLM call. ServiceNow publishes a count for each skill, from 0 to 2,500. Some examples from the Otto Overview:</p>
@@ -143,12 +145,15 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <div class="box">
 <h2>Know your assist burn before the renewal and before the overage invoice</h2>
 <p>We're building a read-only scan for ServiceNow that estimates assists table by table from your own volumes and AI automation, priced as a range where ServiceNow's terms are open. It's an early version: the scan isn't an AI agent. It only sends read requests, through ServiceNow's standard Table and Aggregate APIs, and makes no changes, and it's designed to run on a sub-production instance. Tell us if you'd like to be one of the first to run it.</p>
-<a href="/#join">Ask for a ServiceNow scan</a>
+<a href="/free-scan/">Ask for a ServiceNow scan</a>
 </div>
 
 <div style="margin-top:32px"><p class="note">Figures are our reading of ServiceNow's published terms as of the dates shown. ServiceNow changes its terms, and your own contract may differ. Check ServiceNow's current terms before relying on any figure. This page is not legal, financial or procurement advice.</p></div>
-</main>
-<footer>Lunafare AI · hello@lunafare.ai · <a href="/privacy/">Privacy</a> · Lunafare AI is independent and not affiliated with or endorsed by ServiceNow or any platform named on this page. All product and company names are trademarks of their respective owners.</footer>
+</main></div>
+<!--shell:bottom--><footer class="sf"><div class="w"><div class="g"><div><a class="lg" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <i>ai</i></a><p>The cost of what runs in the dark.</p></div><div><h2>Product</h2><ul><li><a href="/product/#scan">Scan</a></li><li><a href="/product/#review">Savings review</a></li><li><a href="/product/#preflight">Preflight</a></li><li><a href="/product/#meter">Meter and govern</a></li></ul></div><div><h2>Platforms</h2><ul><li><a href="/guides/salesforce-ai-agent-costs-2027/">Salesforce</a></li><li><a href="/servicenow-agent-pricing/">ServiceNow</a></li><li><a href="/agent-pricing/#microsoft">Microsoft</a></li><li><a href="/agent-pricing/#reported">Workday, Atlassian and more</a></li></ul></div><div><h2>Resources</h2><ul><li><a href="/agent-pricing/">Agent Pricing Tracker</a></li><li><a href="/salesforce-agent-pricing-calculator/">Salesforce calculator</a></li><li><a href="/guides/salesforce-ai-agent-costs-2027/">Salesforce cost guide</a></li><li><a href="/guides/salesforce-agent-registration-checklist/">Registration checklist</a></li><li><a href="/which-salesforce-automation-is-advanced/">What counts as Advanced</a></li><li><a href="/guides/servicenow-assist-pool-forecast/">Assist pool forecast</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/security/">Security</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/free-scan/">Get a free scan</a></li><li><a href="mailto:hello@lunafare.ai">hello@lunafare.ai</a></li></ul></div></div>
+<div class="lgl"><p>Lunafare AI is independent and not affiliated with or endorsed by any platform named on this site. All product and company names are trademarks of their respective owners.</p><p>Prices are our reading of each vendor's published terms on the dates shown. Estimates aren't quotes, and your contract may differ.</p></div></div></footer>
+<script src="/site.js" defer></script><!--/shell:bottom-->
+
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "693b71b9ee3647f0bf64acee330c114f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
