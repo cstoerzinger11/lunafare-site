@@ -4,7 +4,7 @@
 
 ## What we offer
 
-- Free scan: a read-only estimate of what AI agents would cost today, priced from each platform's published rates and the customer's own automation. It reads automation settings and record counts, never the contents of records (for the top-changing users it keeps only an ID and user type), and runs on the customer's own machine. The Salesforce scan is being updated before its first release; ServiceNow and Microsoft Dynamics 365 scans are in prototype.
+- Free scan: a read-only estimate of what AI agents would cost, priced from each platform's published rates and the customer's own automation. It reads automation settings and record counts, never the contents of records (for the top-changing users it keeps only an ID and user type), and runs on the customer's own machine. The Salesforce scan is being updated before its first release; ServiceNow and Microsoft Dynamics 365 scans are in prototype.
 - Savings review (paid): finds automation that agents set off needlessly (for example a Salesforce Flow with no entry conditions), the change that removes it, and the yearly saving as a range.
 - Preflight (prototype): an MCP server and proxy that prices each agent call before it runs.
 
