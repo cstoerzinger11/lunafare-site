@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salesforce AI Agent Registration Checklist (2027) | Lunafare AI</title>
+<meta name="description" content="A step-by-step checklist for registering AI agents in Salesforce: personal agents in use by March 8, 2027, enterprise agents targeted for February 2027, allowances, automation that sets $0.01 or $0.10, and budgeting before billing starts.">
+<link rel="canonical" href="https://lunafare.ai/guides/salesforce-agent-registration-checklist/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1530">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Salesforce AI agent registration checklist: before February and March 8, 2027">
+<meta property="og:description" content="A step-by-step checklist for registering AI agents in Salesforce: personal agents in use by March 8, 2027, enterprise agents targeted for February 2027, allowances, automation that sets $0.01 or $0.10, and budgeting before billing starts.">
+<meta property="og:url" content="https://lunafare.ai/guides/salesforce-agent-registration-checklist/">
+<meta property="og:image" content="https://lunafare.ai/og.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://lunafare.ai/guides/salesforce-agent-registration-checklist/#article", "headline": "Salesforce AI agent registration checklist: before February and March 8, 2027", "description": "A step-by-step checklist for registering AI agents in Salesforce: personal agents in use by March 8, 2027, enterprise agents targeted for February 2027, allowances, automation that sets $0.01 or $0.10, and budgeting before billing starts.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "@id": "https://lunafare.ai/#org", "name": "Lunafare AI", "url": "https://lunafare.ai/"}, "publisher": {"@type": "Organization", "@id": "https://lunafare.ai/#org", "name": "Lunafare AI", "url": "https://lunafare.ai/"}, "mainEntityOfPage": "https://lunafare.ai/guides/salesforce-agent-registration-checklist/", "image": "https://lunafare.ai/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lunafare AI", "item": "https://lunafare.ai/"}, {"@type": "ListItem", "position": 2, "name": "Agent Pricing Tracker", "item": "https://lunafare.ai/agent-pricing/"}, {"@type": "ListItem", "position": 3, "name": "Salesforce AI agent registration checklist", "item": "https://lunafare.ai/guides/salesforce-agent-registration-checklist/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When must AI agents be registered in Salesforce?", "acceptedAnswer": {"@type": "Answer", "text": "As of December 2026: personal agents already in use must be registered by March 8, 2027. Enterprise and partner agents are targeted for general availability in February 2027; no registration deadline for them has been announced. Billing starts only after at least 30 days' written notice, and nothing is metered yet."}}, {"@type": "Question", "name": "Can an AI agent connect to Salesforce as an ordinary integration instead of registering?", "acceptedAnswer": {"@type": "Answer", "text": "No. Salesforce's December 2, 2026 announcement says every agent must register and identify itself, and that presenting an agent as an ordinary integration to avoid registering it isn't permitted under its terms. Ordinary integrations keep their existing API limits and pricing."}}, {"@type": "Question", "name": "What is the difference between personal and enterprise agents on Salesforce?", "acceptedAnswer": {"@type": "Answer", "text": "As of December 2026: a personal agent signs in with one person's identity, can do only what that person can do, and first draws on a pooled monthly allowance per licensed user (200 actions on Starter and Pro Suite, 500 on Enterprise and Unlimited, 5,000 on Core and Advanced, 12,500 on Max and Agentforce 1). An enterprise agent works independently of any one person, for the organization, and is metered from its first action."}}, {"@type": "Question", "name": "What should I check before Salesforce starts billing AI agents?", "acceptedAnswer": {"@type": "Answer", "text": "List every agent and whether it is personal or enterprise, register personal agents in use by March 8, 2027, find the record-triggered Flows and Apex triggers on the objects agents write to (they decide whether an action costs $0.01 or $0.10), compare personal-agent use with your allowance, and price the result as a range until Salesforce settles its open rules."}}]}]}
+</script>
+<style>
+:root{color-scheme:light;--ink:#0b1530;--mute:#5b6478;--line:#dcdfe6;--tide:#0f6e82;--bg:#f4f2ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+nav{background:#0b1530;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,16px)}
+nav a.home{display:inline-flex;align-items:center;gap:10px;color:#f4f2ea;text-decoration:none;font:600 22px Sora,"Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:-.02em;padding:14px 0}
+nav .ai{margin-left:-4px;font-weight:400;color:#6fd6e8}
+nav a.cta{background:#6fd6e8;color:#0b1530;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:8px;font-size:15px}
+main{max-width:900px;margin:0 auto;padding:40px 20px 64px}
+h1,h2,h3{font-family:Sora,"Segoe UI",system-ui,-apple-system,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+h1{font-size:clamp(28px,4.2vw,40px);margin:0 0 10px}
+h2{font-size:24px;margin:40px 0 8px}
+.lede{font-size:18px;max-width:720px;margin:0 0 8px}
+.meta{color:var(--mute);margin:0 0 14px;font-size:15px}
+a{color:var(--tide)}
+.tbl{overflow-x:auto;margin:10px 0 8px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:#fbfaf6}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.src{color:var(--mute);font-size:14px;margin:4px 0 0}
+.tag{display:inline-block;font:600 12px/1 Inter,"Segoe UI",system-ui,sans-serif;padding:4px 7px;border-radius:5px;white-space:nowrap}
+.off{background:#d4f2f8}.asm{background:#e6e9f2}.unk{background:#0b1530;color:#f4f2ea}
+.note{font-size:14px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;max-width:760px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.ex p{margin:0 0 10px}
+.strip{border:1px solid #6fd6e8;border-left:4px solid #6fd6e8;border-radius:10px;padding:14px 18px;margin:28px 0;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.strip p{margin:0;max-width:600px}
+.strip a{background:#0b1530;color:#f4f2ea;text-decoration:none;font-weight:600;padding:9px 14px;border-radius:8px;white-space:nowrap}
+.box{background:#0b1530;color:#f4f2ea;border-radius:12px;padding:22px 24px;margin:40px 0 0}
+.box h2{margin:0 0 6px;color:#f4f2ea}
+.box p{margin:0 0 14px;max-width:680px}
+.box a{display:inline-block;background:#6fd6e8;color:#0b1530;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<nav><a class="home" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <span class="ai">ai</span></a><a class="cta" href="/#join">Get a free scan</a></nav>
+<main>
+<h1>Salesforce AI agent registration checklist: before February and March 8, 2027</h1>
+<p class="lede">Salesforce has announced that every outside AI agent working in Salesforce, whether Claude, ChatGPT, Copilot or your own, must register and identify itself, and will pay per action once billing starts. Personal agents already in use must be registered by <strong>March 8, 2027</strong>. Enterprise and partner agents are targeted for <strong>February 2027</strong>. This checklist covers what to do before then, and what to look at before the bill arrives.</p>
+<p class="meta">Published December 15, 2026 · Terms checked December 10, 2026 · <a href="/guides/salesforce-ai-agent-costs-2027/">Full guide: AI agent costs on Salesforce</a> · <a href="/agent-pricing/">Agent Pricing Tracker</a></p>
+<p class="note">This checklist is our reading of Salesforce's published terms as of the dates shown. Salesforce changes its terms, and your own contract may differ. Follow Salesforce's own registration steps and check its current terms before relying on any date or figure. This is not legal, financial or procurement advice. Lunafare AI is independent and not affiliated with or endorsed by Salesforce.</p>
+
+<h2 id="dates">The dates</h2>
+<div class="tbl"><table>
+<thead><tr><th>Date</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>Dec 2, 2026</td><td>Salesforce announces agent pricing.</td></tr>
+<tr><td>February 2027</td><td>Enterprise and partner agents targeted for general availability. No registration deadline announced for them.</td></tr>
+<tr><td>March 8, 2027</td><td>Personal agents already in use must be registered.</td></tr>
+<tr><td>Not yet set</td><td>Billing starts only after at least 30 days' written notice. Nothing is metered yet.</td></tr>
+</tbody></table></div>
+<p class="src">Source: Salesforce, <a href="https://salesforce.com/news/stories/agents-pricing-packaging-update" rel="nofollow">"How Agents Will Work with Salesforce, and What It Will Cost"</a> (Dec 2, 2026), and the Flex Credits rate card. Effective Dec 2, 2026; checked Dec 10, 2026.</p>
+
+<h2 id="checklist">The checklist</h2>
+
+<h3>1. List every agent that works in Salesforce</h3>
+<p>Include assistants people connect themselves (Claude, ChatGPT, Copilot), agents your team built, and agents that come with partner apps. For each, note who runs it, what it connects through, and which objects it reads or writes.</p>
+
+<h3>2. Mark each one personal or enterprise</h3>
+<p>A <strong>personal agent</strong> signs in with one person's identity and can do only what that person can do. An <strong>enterprise agent</strong> works independently of any one person, for the organization. Classify each by who the work is for, not by which is cheaper. The difference matters for the bill: personal agents first draw on a pooled monthly allowance; enterprise agents are metered from their first action.</p>
+
+<h3>3. Register personal agents in use by March 8, 2027</h3>
+<p>Follow Salesforce's registration steps for your edition. Register every agent as an agent: Salesforce says presenting an agent as an ordinary integration to avoid registering it &ldquo;isn't permitted under our terms&rdquo; (Dec 2, 2026). Ordinary integrations keep their existing API limits and pricing.</p>
+
+<h3>4. Plan for enterprise agents from February 2027</h3>
+<p>Salesforce targets general availability for enterprise and partner agents in February 2027 and hasn't announced a registration deadline for them. Decide which agents will run as enterprise agents, and budget for them from their first action.</p>
+
+<div class="strip"><p><strong>Which of your objects cost $0.10?</strong> Our free scan reads your automation settings and record counts, never the contents of your records, and prices every object.</p><a href="/#join">Get a free scan</a></div>
+
+<h3>5. Find the automation on the objects agents write to</h3>
+<p>This sets the price. A Standard action (one create, read, update or delete on one object) is $0.01. An action that fires a Flow or Apex, including record-triggered automation, is Advanced: $0.10. Salesforce hasn't said whether before-save Flows, workflow rules or Process Builder count as Advanced, so list those too.</p>
+
+<h3>6. Compare personal-agent use with your allowance</h3>
+<div class="tbl"><table>
+<thead><tr><th>Edition</th><th>Allowance per licensed user a month</th></tr></thead>
+<tbody>
+<tr><td>Starter, Pro Suite</td><td class="n">200</td></tr>
+<tr><td>Enterprise, Unlimited</td><td class="n">500</td></tr>
+<tr><td>Agentforce Core, Advanced</td><td class="n">5,000</td></tr>
+<tr><td>Max, Agentforce 1</td><td class="n">12,500</td></tr>
+</tbody></table></div>
+<p class="src">Source: Salesforce, <a href="https://salesforce.com/news/stories/agents-pricing-packaging-update" rel="nofollow">"How Agents Will Work with Salesforce, and What It Will Cost"</a> (Dec 2, 2026), and the Flex Credits rate card. Effective Dec 2, 2026; checked Dec 10, 2026.</p>
+
+<h3>7. Price it as a range</h3>
+<p>Until Salesforce settles its open rules, price each object at Standard and at Advanced, and consider planning the budget on the high end. Our <a href="/guides/salesforce-ai-agent-costs-2027/#example">worked mid-size example</a> shows how wide the range can be.</p>
+
+<h3>8. Decide what to rebuild before the notice arrives</h3>
+<p>Billing starts after at least 30 days' notice, which is little time to change automation. The legitimate levers: add entry conditions so automation runs only when it needs to, skip updates that change nothing, and avoid repeat reads and writes the work doesn't need. Salesforce hasn't said whether sending several records in one call counts as one action.</p>
+
+<h3>9. Name an owner and watch for changes</h3>
+<p>Give one person the agent list, the registrations and the budget. Salesforce's terms are still moving; we record changes in the <a href="/agent-pricing/#changes">Agent Pricing Tracker</a>.</p>
+
+<div class="box">
+<h2>Get your own org's number</h2>
+<p>Steps 5 to 7 are where a scan helps. Our free scan runs with the official Salesforce CLI, only sends read requests, and never reads the contents of your records. It shows what agents would cost, object by object, and which automation drives it.</p>
+<a href="/#join">Get a free scan</a>
+</div>
+
+<h2 id="faq">Questions</h2>
+<h3>When must AI agents be registered in Salesforce?</h3>
+<p>As of December 2026: personal agents already in use must be registered by March 8, 2027. Enterprise and partner agents are targeted for general availability in February 2027; no registration deadline for them has been announced. Billing starts only after at least 30 days' written notice, and nothing is metered yet.</p>
+<h3>Can an AI agent connect to Salesforce as an ordinary integration instead of registering?</h3>
+<p>No. Salesforce's December 2, 2026 announcement says every agent must register and identify itself, and that presenting an agent as an ordinary integration to avoid registering it isn't permitted under its terms. Ordinary integrations keep their existing API limits and pricing.</p>
+<h3>What is the difference between personal and enterprise agents on Salesforce?</h3>
+<p>As of December 2026: a personal agent signs in with one person's identity, can do only what that person can do, and first draws on a pooled monthly allowance per licensed user (200 actions on Starter and Pro Suite, 500 on Enterprise and Unlimited, 5,000 on Core and Advanced, 12,500 on Max and Agentforce 1). An enterprise agent works independently of any one person, for the organization, and is metered from its first action.</p>
+<h3>What should I check before Salesforce starts billing AI agents?</h3>
+<p>List every agent and whether it is personal or enterprise, register personal agents in use by March 8, 2027, find the record-triggered Flows and Apex triggers on the objects agents write to (they decide whether an action costs $0.01 or $0.10), compare personal-agent use with your allowance, and price the result as a range until Salesforce settles its open rules.</p>
+
+<div style="margin-top:32px"><p class="note">Figures are our reading of Salesforce's published terms as of the dates shown. Salesforce changes its terms, and your own contract may differ. Check Salesforce's current terms before relying on any figure. This checklist is not legal, financial or procurement advice. Lunafare AI is independent and not affiliated with or endorsed by Salesforce.</p></div>
+</main>
+<footer>Lunafare AI · hello@lunafare.ai · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · Lunafare AI is independent and not affiliated with or endorsed by Salesforce or any platform named on this page. Salesforce, Flow and Apex are trademarks of Salesforce, Inc. All product and company names are trademarks of their respective owners.</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "693b71b9ee3647f0bf64acee330c114f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -57,6 +57,9 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .note{font-size:14px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;max-width:760px}
 .ex{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .ex p{margin:0 0 10px}
+.strip{border:1px solid #6fd6e8;border-left:4px solid #6fd6e8;border-radius:10px;padding:14px 18px;margin:28px 0;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.strip p{margin:0;max-width:600px}
+.strip a{background:#0b1530;color:#f4f2ea;text-decoration:none;font-weight:600;padding:9px 14px;border-radius:8px;white-space:nowrap}
 .box{background:#0b1530;color:#f4f2ea;border-radius:12px;padding:22px 24px;margin:40px 0 0}
 .box h2{margin:0 0 6px;color:#f4f2ea}
 .box p{margin:0 0 14px;max-width:680px}
@@ -89,6 +92,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <tr><td>Does an ordinary flow started by an agent's write count as an "Automation execution" (listed at 5 assists)?</td><td>Not published</td><td><span class="tag unk">Unknown</span></td></tr>
 <tr><td>Are record assists counted across all of a period's writes, or rounded up per call (so a one-record write is at least 1 assist)?</td><td>Not published</td><td><span class="tag unk">Unknown</span></td></tr>
 </tbody></table></div>
+
+<div class="strip"><p><strong>How many assists will your instance burn?</strong> We're building a read-only scan for ServiceNow that estimates assists table by table from your own volumes and AI automation.</p><a href="/#join">Ask for a ServiceNow scan</a></div>
 
 <h2 id="skills">What AI skills add</h2>
 <p>Ordinary business rules and flows don't add assists by themselves. Automation adds assists when it runs an Otto or Now Assist skill or an LLM call. ServiceNow publishes a count for each skill, from 0 to 2,500. Some examples from the Otto Overview:</p>
