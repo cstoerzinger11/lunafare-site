@@ -27,12 +27,12 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://lunafare.ai/#org","name":"Lunafare AI","alternateName":["Lunafare AI","lunafare.ai"],"url":"https://lunafare.ai/","logo":"https://lunafare.ai/favicon.svg","email":"hello@lunafare.ai","slogan":"The cost of what runs in the dark.","description":"Independent cost control for AI agents working inside business platforms: forecasts what agents will cost on each platform and finds automation that makes them cost more than they need to."},
 {"@type":"WebSite","@id":"https://lunafare.ai/#site","name":"Lunafare AI","url":"https://lunafare.ai/","publisher":{"@id":"https://lunafare.ai/#org"},"inLanguage":"en-US"},
-{"@type":"SoftwareApplication","name":"Lunafare AI agent cost scan","applicationCategory":"BusinessApplication","operatingSystem":"Windows, macOS, Linux","url":"https://lunafare.ai/#scan","publisher":{"@id":"https://lunafare.ai/#org"},"description":"A free, read-only scan that estimates what AI agents would cost today on the platforms that charge them, priced from each platform's published rates and your own automation. Salesforce scans are available now; ServiceNow and Microsoft Dynamics 365 are in prototype.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"SoftwareApplication","name":"Lunafare AI agent cost scan","applicationCategory":"BusinessApplication","operatingSystem":"Windows, macOS, Linux","url":"https://lunafare.ai/#scan","publisher":{"@id":"https://lunafare.ai/#org"},"description":"A free, read-only scan that estimates what AI agents would cost today on the platforms that charge them, priced from each platform's published rates and your own automation. The Salesforce scan is being updated before its first release; ServiceNow and Microsoft Dynamics 365 are in prototype.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Which platforms do you support?","acceptedAnswer":{"@type":"Answer","text":"Any platform that charges AI agents, or has said it will. Salesforce scans are ready today; ServiceNow and Microsoft Dynamics 365 scans are in prototype. Preflight's gateway is built to work with any platform an agent calls, and the platforms our first users name decide what comes next."}},
-{"@type":"Question","name":"Am I being billed already?","acceptedAnswer":{"@type":"Answer","text":"It depends on the platform. Salesforce gives at least 30 days' written notice before metering starts, personal agents already in use must be registered by March 8, 2027, and enterprise agents are targeted for February 2027. ServiceNow counts outside-agent actions against assists now. Workday's rate card gives no dollar price per credit and doesn't say whether its tool-call rates include outside agents."}},
+{"@type":"Question","name":"Which platforms do you support?","acceptedAnswer":{"@type":"Answer","text":"Any platform that charges AI agents, or has said it will. Our Salesforce scan is being updated before the first ones go out; ServiceNow and Microsoft Dynamics 365 scans are in prototype. Preflight's gateway is built to work with any platform an agent calls, and the platforms our first users name decide what comes next."}},
+{"@type":"Question","name":"Am I being billed already?","acceptedAnswer":{"@type":"Answer","text":"It depends on the platform. Salesforce gives at least 30 days' written notice before metering starts, and enterprise agents are targeted for February 2027. Salesforce's two pages differ on when to register personal agents. Its announcement (December 2, 2026) says “You'll have until March 8, 2027 to register the personal agents you already use.” Its help article (December 3, 2026) gives that date to customers buying new subscriptions or renewing on or after December 8, 2026, and says all other customers register upon renewal. Plan for March 8, 2027 unless Salesforce confirms a later date for you. Its Salesforce MCP Server and Metadata Grounding MCP Server need registration whatever your renewal date. ServiceNow counts outside-agent actions against assists now. Workday's rate card gives no dollar price per credit and doesn't say whether its tool-call rates include outside agents."}},
 {"@type":"Question","name":"Is Lunafare AI part of any of these platforms?","acceptedAnswer":{"@type":"Answer","text":"No. Lunafare AI is independent. We read each platform's published terms and your own configuration, and show what they mean together."}},
-{"@type":"Question","name":"What's still unclear in the pricing?","acceptedAnswer":{"@type":"Answer","text":"A lot. Salesforce hasn't said whether before-save Flows count as Advanced, or whether a multi-record call is one action. ServiceNow hasn't published assist values for every case. Where a rule is unclear we show a low to high range rather than guess."}},
+{"@type":"Question","name":"What's still unclear in the pricing?","acceptedAnswer":{"@type":"Answer","text":"A lot. Salesforce hasn't said whether before-save Flows count as Advanced, or how a query that returns several records is counted. ServiceNow hasn't published assist values for every case. Where a rule is unclear we show a low to high range rather than guess."}},
 {"@type":"Question","name":"Will the recommended fixes break anything?","acceptedAnswer":{"@type":"Answer","text":"Nothing changes until your team makes the change. Each one says what the automation does, which fields it uses, and why it ran when it did. Some rules run on every change for a good reason; those we leave flagged, not fixed. Test changes in a sandbox first."}},
 {"@type":"Question","name":"Is the scan safe to run on production?","acceptedAnswer":{"@type":"Answer","text":"It only sends read requests, through each platform's official API (on Salesforce, the official Salesforce CLI), and never reads the contents of your records. Start in a sandbox, or log in as a read-only user, if you prefer."}},
 {"@type":"Question","name":"What will Lunafare AI cost?","acceptedAnswer":{"@type":"Answer","text":"The scan is free: it shows what you would pay today. The savings review, Preflight and the meter are paid, and we are setting their prices with our first users, so tell us what they would be worth to you."}}
@@ -225,9 +225,9 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
 
 <section class="band facts"><div class="wrap grid">
   <div><b>$0.01 to $0.10</b><p>Salesforce, per outside-agent action. The tenfold jump comes from the automation an action sets off.</p></div>
-  <div><b>1 assist</b><p>ServiceNow, per call to its MCP Server, plus more for records written or read. Default overage is $0.20 an assist.</p></div>
+  <div><b>1 assist</b><p>ServiceNow, per call to its MCP Server. Records written or read have their own charge; whether both apply isn't stated. Default overage is $0.20 an assist.</p></div>
   <div><b>0.1 credit</b><p>Microsoft, per Dataverse MCP tool call an outside agent makes, at $0.01 a Copilot Credit pay-as-you-go.</p></div>
-  <div><b>Feb 2027</b><p>Salesforce enterprise agents, the kind that pay from the first action, are targeted to go live. Personal agents in use must register by March 8.</p></div>
+  <div><b>Feb 2027</b><p>Salesforce enterprise agents, the kind that pay from the first action, are targeted to go live. Personal agents: plan to register by March 8, 2027, unless Salesforce confirms a later date for you.</p></div>
 </div></section>
 
 <section class="band" id="shift"><div class="wrap">
@@ -235,29 +235,36 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
   <p class="lead">Seat licences assumed a person behind every click. Agents break that, so each platform is choosing how to charge for them. Three models have appeared, and most companies will face all three at once.</p>
   <div class="models" id="models">
     <article class="model"><header><h3>Priced per action</h3><p>Each thing an agent does is counted and charged.</p></header>
-      <div class="pl"><b>Salesforce<em class="part">Announced</em></b><p>$0.01 per Standard action, $0.10 when it fires automation. Personal agents in use must register by March 8, 2027; enterprise agents follow from February 2027. Billing follows at least 30 days' notice.</p></div>
+      <div class="pl"><b>Salesforce<em class="part">Announced</em></b><p>$0.01 per Standard action, $0.10 when it fires a Flow or Apex, or works across several records or objects. Personal agents: plan to register by March 8, 2027, unless Salesforce confirms a later date for you. Enterprise agents are targeted for February 2027. Billing follows at least 30 days' notice.</p></div>
       <div class="pl"><b>ServiceNow<em class="on">Live</em></b><p>Outside agents act through its MCP server and consume assists, the same currency as its own AI: 1 assist per MCP call, plus 1 per 20 records written or 100 read, with overage at $0.20 an assist. It's not yet clear whether call and record charges stack. <a href="/servicenow-agent-pricing/">How ServiceNow counts assists</a></p></div>
     </article>
     <article class="model"><header><h3>Paid in credits</h3><p>Agent work draws down a prepaid pool you top up.</p></header>
       <div class="pl"><b>Microsoft<em class="on">Live</em></b><p>Billed in Copilot Credits, $0.01 each pay-as-you-go. Each Dataverse MCP tool call an outside agent makes is 0.1 credit; an autonomous agent action is 5.</p></div>
-      <div class="pl"><b>Atlassian<em class="part">Reported</em></b><p>Rovo MCP calls that pull enriched Teamwork Graph context use 1 to 10 Rovo credits each; basic reads and writes are free. Overage is $0.01 a credit, billed since December 3, 2026 (secondary reporting).</p></div>
+      <div class="pl"><b>Atlassian<em class="on">Live</em></b><p>Basic Rovo MCP reads and writes are free; most enriched calls use 1 to 10 Rovo credits. Past a per-user allowance it's $0.01 a credit, billed since December 3, 2026; pay as you go is on by default.</p></div>
       <div class="pl"><b>Workday<em class="part">Official rates</em></b><p>Its <a href="https://www.workday.com/content/dam/web/en-us/documents/legal/flex-credits-rate-card.pdf" rel="nofollow">Flex Credits Rate Card</a> (last updated December 10, 2026) lists Agent-Ready Tool calls by "non-Custom Agents" at 10 Flex Credits per 100 base calls and 50 per 100 advanced calls. The card doesn't define "non-Custom Agents", so we can't say whether that includes outside agents. It gives no dollar price per credit.</p></div>
     </article>
     <article class="model"><header><h3>Gated or throttled</h3><p>Access is limited unless the app is approved or upgraded.</p></header>
       <div class="pl"><b>Slack<em class="on">Live</em></b><p>Commercially distributed apps that aren't Marketplace-approved, created or newly installed after May 29, 2025, can request message history once a minute, 15 messages at a time. Existing installs keep their old limits; internal apps are exempt.</p></div>
-      <div class="pl"><b>Others<em class="part">Watching</em></b><p>HubSpot, Zendesk, SAP and NetSuite: no outside-agent fee announced. We'll add each when it is.</p></div>
+      <div class="pl"><b>Others<em class="part">Watching</em></b><p>HubSpot says third-party agents on its existing APIs count toward the plan's API capacity and don't use credits. It says agent work at scale in a governed environment it's building will be paid for with credits. It gives no rate or date. Oracle says the NetSuite AI Connector Service isn't a paid feature. Your AI client may need its own subscription. Zendesk and SAP: no outside-agent price published.</p></div>
     </article>
   </div>
   <p class="small" style="margin:14px 0 0"><a href="/agent-pricing/">See the full Agent Pricing Tracker</a>: every term, its source and what the vendors haven't said yet.</p>
-  <details class="src"><summary>Sources, checked December 14, 2026</summary><ul>
-    <li>Salesforce, "How Agents Will Work with Salesforce, and What It Will Cost", December 2, 2026, and the Flex Credits rate card</li>
+  <details class="src"><summary>Sources: ServiceNow and SAP checked December 14, 2026; all others December 15, 2026</summary><ul>
+    <li><a href="https://salesforce.com/news/stories/agents-pricing-packaging-update">Salesforce: How Agents Will Work with Salesforce, and What It Will Cost</a>, December 2, 2026</li>
+    <li><a href="https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/Flex-Credits-Rate-Card-12.2.26.pdf">Salesforce: Flex Credits Rate Card (PDF)</a>, updated December 2, 2026</li>
+    <li><a href="https://help.salesforce.com/s/articleView?id=005360285&amp;type=1">Salesforce Help: Understand Agent Actions in Headless Use Cases</a>, December 3, 2026</li>
     <li><a href="https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-opens-its-full-system-of-action-to-every-AI-Agent-in-the-enterprise/default.aspx">ServiceNow: opens its full system of action to every AI agent in the enterprise</a></li>
     <li><a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/servicenow-otto-overview.pdf">ServiceNow: Otto Overview (PDF), effective November 12, 2026</a></li>
     <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-billed-sessions">Microsoft Learn: Copilot Studio billing</a></li>
     <li><a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/ai/CopilotCreditsGuide.pdf">Microsoft: Copilot Credits Guide (PDF)</a></li>
-    <li><a href="https://www.novalutions.de/en/rovo-credits/">Atlassian: Rovo credits (secondary reporting, novalutions)</a></li>
+    <li><a href="https://support.atlassian.com/rovo/docs/rovo-usage-limits/">Atlassian Support: how Rovo credits work</a></li>
+    <li><a href="https://www.workday.com/content/dam/web/en-us/documents/legal/flex-credits-rate-card.pdf">Workday: Flex Credits Rate Card (PDF)</a>, updated December 10, 2026</li>
+    <li><a href="https://www.hubspot.com/company-news/pricing-headless">HubSpot: HubSpot is headless</a></li>
+    <li><a href="https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html">Oracle: NetSuite AI Connector Service FAQ</a></li>
+    <li><a href="https://support.zendesk.com/hc/en-us/articles/6970583409690">Zendesk: About AI agents</a></li>
+    <li><a href="https://www.sap.com/products/artificial-intelligence/pricing.html">SAP: AI pricing</a></li>
     <li><a href="https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps">Slack: rate limit changes for non-Marketplace apps</a></li>
-  </ul><p class="small">Platforms change these terms often. We re-check each one before publishing and say when a detail comes from secondary reporting.</p></details>
+  </ul><p class="small">Platforms change these terms often. We show the date we last checked each vendor's terms.</p></details>
 </div></section>
 
 <section class="band alt" id="why"><div class="wrap">
@@ -272,7 +279,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
     <div class="lane" style="background:var(--bg)">
       <h3>Opportunity: move the stage to Negotiation</h3>
       <div class="steps"><span class="st">Agent</span><span class="arr">→</span><span class="st">Update Opportunity</span><span class="arr">→</span><span class="st hot">Stage-change Flow fires</span><span class="arr">→</span><span class="st">Saved</span></div>
-      <div class="price a">$0.10</div><p class="mute">Same kind of call, ten times the price. Change the close date instead and the Flow stays quiet, so it's back to $0.01.</p>
+      <div class="price a">$0.10</div><p class="mute">Same kind of call, ten times the price. Change the close date instead and the Flow doesn't run, so by our reading it's back to $0.01.</p>
     </div>
   </div>
   <p style="margin-top:28px;font-weight:600">The same hidden layer exists everywhere your agents work:</p>
@@ -299,8 +306,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
     <div>
       <h3>What the savings review recommends, on Salesforce</h3>
       <ol class="recs">
-        <li><b>Add entry conditions to always-on Flows.</b> Run them only when the fields they use change, so unrelated agent edits stay at the plain price.</li>
-        <li><b>Add a field-change check to triggers.</b> Apex that runs its logic whatever changed is the most common source of avoidable surcharges.</li>
+        <li><b>Add entry conditions to always-on Flows.</b> Run them only when the fields they use change, so, by our reading, unrelated agent edits stay at the Standard price. Salesforce hasn't confirmed it.</li>
         <li><b>Retire duplicate automation.</b> Workflow rules and Process Builder often repeat what a newer Flow already does. Salesforce ended support for both at the end of 2025.</li>
         <li><b>Teach agents the cheap path.</b> Agents that re-send every field of a record can set off automation they never needed. Ours price each call first and send only what changed.</li>
       </ol>
@@ -326,7 +332,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
   </div>
   <h3>Where we are</h3>
   <div class="road">
-    <div class="now"><em>Available now · Salesforce; ServiceNow and Microsoft in prototype</em><h3>Scan</h3><p class="mute">What you would pay today: every agent action priced, table by table, with your systems exactly as they are.</p></div>
+    <div class="now"><em>Being updated · Salesforce; ServiceNow and Microsoft in prototype</em><h3>Scan</h3><p class="mute">What you would pay today: every agent action priced, table by table, with your systems exactly as they are.</p></div>
     <div><em>After the scan</em><h3>Savings review</h3><p class="mute">With you: each avoidable surcharge, the change that removes it, and the yearly saving.</p></div>
     <div class="now"><em>Working prototype</em><h3>Preflight</h3><p class="mute">An MCP server and proxy that prices every call an agent makes in a sandbox, before it goes live.</p></div>
     <div><em>Planned · across platforms</em><h3>Meter and govern</h3><p class="mute">One ledger of agent spend across platforms, with budgets, limits and alerts when automation changes move the price.</p></div>
@@ -363,7 +369,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
           <div class="field"><label for="ed">Edition</label><select id="ed"></select></div>
           <div class="field"><label for="u">Licensed users</label><input type="number" id="u" min="0" step="10" value="150"></div>
         </div>
-        <p class="small">Agents signed in as one person draw first on a monthly allowance pooled across licensed users; shared agents pay from the first action. Describe calls are free. Choose how your agents are set up today. This compares prices. It isn't advice to change how an agent signs in. We assume the allowance covers a fair mix of plain and automated actions.</p>
+        <p class="small">Agents signed in as one person draw first on a monthly allowance pooled across licensed users; shared agents pay from the first action. Describe calls through MCP tools are free within fair use. Choose how your agents are set up today. This compares prices. It isn't advice to change how an agent signs in. We assume the allowance covers a fair mix of plain and automated actions. This estimate counts one action per record. If one call touching several records is a single Advanced action, the real cost could be higher or lower.</p>
       </div>
     </div>
     <div>
@@ -379,7 +385,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
     <p class="lead">The scan answers one question: if agents did the work your systems do now, what would it cost, with your automation exactly as it is today? Every create and update is priced from the platform's published rates and your own automation.</p>
     <p>It's an estimate of your current state, nothing more. It doesn't recommend changes or touch anything. Finding the spend you don't need is a separate step we do with you afterwards. The scan is read-only, takes about ten minutes, and runs on your own machine.</p>
     <ul><li>Reads automation settings and record counts, never the contents of your records. For the users who changed the most records it keeps only an ID and user type. It reads Apex trigger code to check one pattern, without keeping it.</li><li>Never installs, creates, changes or deletes anything</li><li>Sends nothing anywhere. You choose whether to share a copy with identifying names removed.</li><li>Short Python scripts you can read, a fingerprint to check the download, and a test that fails if the kit ever gains a write</li></ul>
-    <p>Salesforce scans are ready now. ServiceNow and Microsoft Dynamics 365 scans are in prototype, and we'll run them with our first users. Tell us which platforms your agents touch; that decides what comes next.</p>
+    <p>We're updating our Salesforce scan before the first ones go out. Ask for yours now and we'll contact you when it's ready. ServiceNow and Microsoft Dynamics 365 scans are in prototype, and we'll run them with our first users. Tell us which platforms your agents touch; that decides what comes next.</p>
   </div>
   <div>
     <h3>Example: what a Salesforce scan returns</h3>
@@ -388,7 +394,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
       <tbody>
         <tr><td>Contact</td><td><span class="tag a">Advanced</span></td><td><span class="tag a">Advanced</span></td><td>Apex trigger on insert and update</td></tr>
         <tr><td>Opportunity</td><td><span class="tag s">Standard</span></td><td><span class="tag a">Advanced</span> if Stage or Amount</td><td>Flow with field conditions</td></tr>
-        <tr><td>Lead</td><td><span class="tag a">Advanced</span></td><td><span class="tag a">Advanced</span></td><td>Before-save Flow, no conditions</td></tr>
+        <tr><td>Lead</td><td><span class="tag a">Advanced</span></td><td><span class="tag a">Advanced</span></td><td>Before-save Flow, no conditions. Advanced if before-save Flows count (not stated)</td></tr>
         <tr><td>Account</td><td><span class="tag s">Standard</span></td><td><span class="tag s">Standard</span></td><td>No automation</td></tr>
       </tbody></table></div>
     <p class="small" style="margin-top:10px">From our test org. Your report adds weekly volume, a low to high cost range, and how much of the per-user allowance the work would use.</p>
@@ -408,7 +414,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
 <section class="band alt" id="join"><div class="wrap join">
   <div>
     <h2>Be one of the first to run a scan</h2>
-    <p class="lead">We're running the first scans now, free, for companies whose agents work inside their business platforms, or soon will. If a platform charges your agents, or has said it will, we want to see what it costs you.</p>
+    <p class="lead">We're taking requests for the first scans, free, for companies whose agents work inside their business platforms, or soon will. We'll contact you when yours is ready. If a platform charges your agents, or has said it will, we want to see what it costs you.</p>
     <ul><li>A free scan of what your agents would cost today, for a sandbox or production</li><li>A 30-minute review of your results, and where the savings are</li><li>Early access to Preflight and the cross-platform meter</li></ul>
     <p class="small">We'll use your details only to reply and to talk to you about Lunafare AI. See our <a href="/privacy/">privacy policy</a>.</p>
   </div>
@@ -437,10 +443,10 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
 <section class="band" id="faq"><div class="wrap">
   <h2>Questions</h2>
   <div class="faq">
-    <details open><summary>Which platforms do you support?</summary><p>Any platform that charges AI agents, or has said it will. Salesforce scans are ready today; ServiceNow and Microsoft Dynamics 365 scans are in prototype. Preflight's gateway is built to work with any platform an agent calls, and the platforms our first users name decide what comes next.</p></details>
-    <details><summary>Am I being billed already?</summary><p>It depends on the platform. Salesforce gives at least 30 days' written notice before metering starts, personal agents already in use must be registered by March 8, 2027, and enterprise agents are targeted for February 2027. ServiceNow counts outside-agent actions against assists now. Workday's rate card gives no dollar price per credit and doesn't say whether its tool-call rates include outside agents.</p></details>
+    <details open><summary>Which platforms do you support?</summary><p>Any platform that charges AI agents, or has said it will. Our Salesforce scan is being updated before the first ones go out; ServiceNow and Microsoft Dynamics 365 scans are in prototype. Preflight's gateway is built to work with any platform an agent calls, and the platforms our first users name decide what comes next.</p></details>
+    <details><summary>Am I being billed already?</summary><p>It depends on the platform. Salesforce gives at least 30 days' written notice before metering starts, and enterprise agents are targeted for February 2027. Salesforce's two pages differ on when to register personal agents. Its announcement (December 2, 2026) says “You'll have until March 8, 2027 to register the personal agents you already use.” Its help article (December 3, 2026) gives that date to customers buying new subscriptions or renewing on or after December 8, 2026, and says all other customers register upon renewal. Plan for March 8, 2027 unless Salesforce confirms a later date for you. Its Salesforce MCP Server and Metadata Grounding MCP Server need registration whatever your renewal date. ServiceNow counts outside-agent actions against assists now. Workday's rate card gives no dollar price per credit and doesn't say whether its tool-call rates include outside agents.</p></details>
     <details><summary>Is Lunafare AI part of any of these platforms?</summary><p>No. Lunafare AI is independent. We read each platform's published terms and your own configuration, and show what they mean together.</p></details>
-    <details><summary>What's still unclear in the pricing?</summary><p>A lot. Salesforce hasn't said whether before-save Flows count as Advanced, or whether a multi-record call is one action. ServiceNow hasn't published assist values for every case. Where a rule is unclear we show a low to high range rather than guess.</p></details>
+    <details><summary>What's still unclear in the pricing?</summary><p>A lot. Salesforce hasn't said whether before-save Flows count as Advanced, or how a query that returns several records is counted. ServiceNow hasn't published assist values for every case. Where a rule is unclear we show a low to high range rather than guess.</p></details>
     <details><summary>Will the recommended fixes break anything?</summary><p>Nothing changes until your team makes the change. Each one says what the automation does, which fields it uses, and why it ran when it did. Some rules run on every change for a good reason; those we leave flagged, not fixed. Test changes in a sandbox first.</p></details>
     <details><summary>Is the scan safe to run on production?</summary><p>It only sends read requests, through each platform's official API (on Salesforce, the official Salesforce CLI), and never reads the contents of your records. Start in a sandbox, or log in as a read-only user, if you prefer.</p></details>
     <details><summary>What will Lunafare AI cost?</summary><p>The scan is free: it shows what you would pay today. The savings review, Preflight and the meter are paid, and we are setting their prices with our first users, so tell us what they would be worth to you.</p></details>
@@ -457,7 +463,7 @@ footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
 const SF={std:0.01,adv:0.10};
 const ALLOW={"Starter":200,"Pro Suite":200,"Enterprise":500,"Unlimited":500,"Agentforce 1":12500};
 const SAMPLE=[
-  ["Salesforce",[["Contact update","adv",1200],["Opportunity stage change","adv",800],["Account update","std",900],["Case read","std",6000],["Describe object","free",2400]]],
+  ["Salesforce",[["Contact update","adv",1200],["Opportunity stage change","adv",800],["Account update","std",900],["Case read","std",6000],["Describe, via MCP","free",2400]]],
   ["ServiceNow",[["Incident updates","u",3000,"assists"]]],
   ["Workday",[["Worker lookups","u",2000,"no price yet"]]],
   ["Slack",[["Channel history reads","u",4000,"throttled"]]]];
