@@ -66,6 +66,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <li>for the users who changed the most records in the scan window, only an ID, their user type and whether they look like an integration user. It never keeps their names.</li>
 </ul>
 <p>The scan also reads Apex trigger code to check one pattern. It doesn't keep that code. Where your org tracks field history, the scan counts how many tracked-field changes were made in the scan window. It never reads the old or new values, which record changed, or who changed it, and it doesn't keep field names.</p>
+<p>For ServiceNow, the scan also reads the instance name and release, AI license counts and dates, and which AI plugins are installed. It reads the script text of business rules, script actions and script includes in memory only, to find calls to AI skills, and doesn't keep it. The full report also contains how often each field was changed in the scan window on the tables in scope, counted from ServiceNow's audit history. It never contains the old or new values, which record changed, or who changed it. ServiceNow's standard HR, security, risk and compliance tables are left out, and a customer can turn this part off. To tell integrations from people, the scan reads, in memory only, the user name of each account that changed records and whether it's set up as an integration account. It keeps only "User 1", "User 2" and their counts. The free and shareable copies leave out the instance name and, in the shareable copy, the license details.</p>
 <h3>3.3 The shareable copy</h3>
 <p>The shareable copy removes org, user, automation and custom names, and condition values. It keeps standard object and field names, counts, installed package names and <strong>the kit ID</strong>, which lets us match the copy to the kit we sent you.</p>
 <p>If you send it to us, we treat it as your company's confidential information. We may use it to improve our products, and we publish figures only combined across several organizations, or with your written permission.</p>
@@ -123,6 +124,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </tbody>
 </table>
 <p>We may also disclose information if the law requires it, to protect our rights, or as part of a sale or reorganization of our business. In a sale or reorganization, the buyer must honour this policy.</p>
+<p><strong>If the business is sold.</strong> If Lunafare AI is reorganized, merged or sold, in whole or in part, the information we hold may transfer to the new owner, who must use it only as this policy describes unless you're told otherwise and given a choice.</p>
 
 <h2>9. International transfers</h2>
 <p>We are based in the United States, and our providers mainly store data there. If you are in the EU, UK or Switzerland, your information is transferred to the US.</p>
