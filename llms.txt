@@ -34,6 +34,7 @@
 - Salesforce AI agent registration checklist (personal-agent registration dates; enterprise agents targeted for February 2027): https://lunafare.ai/guides/salesforce-agent-registration-checklist/
 - Salesforce AI agent pricing calculator (object by object, Standard vs Advanced, personal-agent allowance): https://lunafare.ai/salesforce-agent-pricing-calculator/
 - Which Salesforce automations make an agent action Advanced ($0.10 instead of $0.01), and what Salesforce has not said: https://lunafare.ai/which-salesforce-automation-is-advanced/
+- What a Microsoft Dataverse MCP call costs in Copilot Credits, what adds to it, and what Microsoft has not said: https://lunafare.ai/dataverse-mcp-copilot-credits/
 - How to forecast a ServiceNow assist pool before renewal, with a worked example and questions for ServiceNow: https://lunafare.ai/guides/servicenow-assist-pool-forecast/
 - What is Lunafare AI? (about): https://lunafare.ai/about/
 - Contact: hello@lunafare.ai

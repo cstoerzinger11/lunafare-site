@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dataverse MCP cost: how agent calls use Copilot Credits | Lunafare AI</title>
+<meta name="description" content="What a Dataverse MCP call costs in Copilot Credits, whether Power Automate flows add credits, and what Microsoft hasn&#x27;t said yet. Every rate sourced and dated.">
+<link rel="canonical" href="https://lunafare.ai/dataverse-mcp-copilot-credits/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1530">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lunafare AI">
+<meta property="og:title" content="How much does a Dataverse MCP call cost?">
+<meta property="og:description" content="What a Dataverse MCP call costs in Copilot Credits, whether Power Automate flows add credits, and what Microsoft hasn&#x27;t said yet. Every rate sourced and dated.">
+<meta property="og:url" content="https://lunafare.ai/dataverse-mcp-copilot-credits/">
+<meta property="og:image" content="https://lunafare.ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://lunafare.ai/dataverse-mcp-copilot-credits/#article", "headline": "How much does a Dataverse MCP call cost?", "description": "What a Dataverse MCP call costs in Copilot Credits, whether Power Automate flows add credits, and what Microsoft hasn't said yet. Every rate sourced and dated.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "url": "https://lunafare.ai/dataverse-mcp-copilot-credits/", "image": "https://lunafare.ai/og.png", "author": {"@type": "Organization", "@id": "https://lunafare.ai/#org", "name": "Lunafare AI", "url": "https://lunafare.ai/"}, "publisher": {"@id": "https://lunafare.ai/#org"}, "about": ["Dataverse MCP server", "Copilot Credits", "Microsoft AI agent pricing"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lunafare AI", "item": "https://lunafare.ai/"}, {"@type": "ListItem", "position": 2, "name": "Agent Pricing Tracker", "item": "https://lunafare.ai/agent-pricing/"}, {"@type": "ListItem", "position": 3, "name": "Dataverse MCP costs", "item": "https://lunafare.ai/dataverse-mcp-copilot-credits/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a Dataverse MCP call cost?", "acceptedAnswer": {"@type": "Answer", "text": "As of December 2026: 0.1 Copilot Credit for every tool except search_data, by our reading, when Microsoft bills the call. That is $0.001 at the pay-as-you-go price of $0.01 a credit. Whether a call is billed depends on how you access the server and what your license covers. search_data is usage-based, with no fixed figure."}}, {"@type": "Question", "name": "Do Power Automate flows add Copilot Credits?", "acceptedAnswer": {"@type": "Answer", "text": "As of December 2026: ordinary cloud flows don't; Microsoft says they use Power Automate licensing. Copilot Studio agent flows use 13 credits per 100 actions, and AI steps are charged on top."}}, {"@type": "Question", "name": "Does it cost more to use Claude or ChatGPT than Copilot Studio?", "acceptedAnswer": {"@type": "Answer", "text": "Microsoft's pages don't give different rates by client. They say billing depends on how you access the server and what your license covers. An admin has to allow other clients first."}}, {"@type": "Question", "name": "Are Dataverse MCP calls free with a Dynamics 365 or Microsoft 365 Copilot license?", "acceptedAnswer": {"@type": "Answer", "text": "It isn't clear for outside agents. Microsoft's FAQ says it depends on how you access the server and what your license covers. Ask Microsoft about your own licenses."}}]}]}
+</script>
+<style>
+:root{color-scheme:light;--ink:#0b1530;--mute:#5b6478;--line:#dcdfe6;--tide:#0f6e82;--bg:#f4f2ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+main{max-width:900px;margin:0 auto;padding:40px 20px 64px}
+h1,h2,h3{font-family:Sora,"Segoe UI",system-ui,-apple-system,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+h1{font-size:clamp(28px,4.2vw,40px);margin:0 0 10px}
+h2{font-size:24px;margin:40px 0 8px}
+.lede{font-size:18px;max-width:720px;margin:0 0 8px}
+.meta{color:var(--mute);margin:0 0 14px;font-size:15px}
+a{color:var(--tide)}
+.tbl{overflow-x:auto;margin:10px 0 8px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:#fbfaf6}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.src{color:var(--mute);font-size:14px;margin:4px 0 0}
+.tag{display:inline-block;font:600 12px/1 Inter,"Segoe UI",system-ui,sans-serif;padding:4px 7px;border-radius:5px;white-space:nowrap}
+.off{background:#d4f2f8}.asm{background:#e6e9f2}.unk{background:#0b1530;color:#f4f2ea}
+.note{font-size:14px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;max-width:760px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.ex p{margin:0 0 10px}
+.strip{border:1px solid #6fd6e8;border-left:4px solid #6fd6e8;border-radius:10px;padding:14px 18px;margin:28px 0;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.strip p{margin:0;max-width:600px}
+.strip a{background:#0b1530;color:#f4f2ea;text-decoration:none;font-weight:600;padding:9px 14px;border-radius:8px;white-space:nowrap}
+.box{background:#0b1530;color:#f4f2ea;border-radius:12px;padding:22px 24px;margin:40px 0 0}
+.box h2{margin:0 0 6px;color:#f4f2ea}
+.box p{margin:0 0 14px;max-width:680px}
+.box a{display:inline-block;background:#6fd6e8;color:#0b1530;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+</style>
+<link rel="preload" href="/fonts/Sora.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<!--shell:top--><a class="skip" href="#content">Skip to content</a>
+<header class="sh"><div class="w"><a class="lg" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <i>ai</i></a>
+<nav class="mn" id="menu" aria-label="Main"><div class="mi"><button class="t" type="button" aria-expanded="false">Product</button><div class="dd one"><a href="/product/#scan"><b>Scan</b><span>What your agents would cost today</span></a><a href="/product/#review"><b>Savings review</b><span>The automation you don't need to pay for</span></a><a href="/product/#preflight"><b>Preflight</b><span>A price on every call before it runs</span></a><a href="/product/#meter"><b>Meter and govern</b><span>One ledger, with budgets and limits</span></a><a class="all" href="/product/">Product overview</a></div></div><div class="mi"><button class="t" type="button" aria-expanded="false">Platforms</button><div class="dd one"><a href="/guides/salesforce-ai-agent-costs-2027/"><b>Salesforce</b><span>Announced: $0.01 or $0.10 an action</span></a><a href="/servicenow-agent-pricing/"><b>ServiceNow</b><span>How outside agents draw on assists</span></a><a href="/agent-pricing/#microsoft"><b>Microsoft</b><span>Copilot Credits and Dataverse</span></a><a href="/agent-pricing/#reported"><b>Workday, Atlassian and more</b><span>Where each vendor's terms stand</span></a><a class="all" href="/agent-pricing/">Compare all platforms</a></div></div><div class="mi"><button class="t" type="button" aria-expanded="false">Resources</button><div class="dd"><a href="/agent-pricing/"><b>Agent Pricing Tracker</b><span>Each platform's terms, and when we checked</span></a><a href="/salesforce-agent-pricing-calculator/"><b>Salesforce calculator</b><span>Price agent work object by object</span></a><a href="/guides/salesforce-ai-agent-costs-2027/"><b>Salesforce cost guide</b><span>Rates, dates and what 1,000 actions cost</span></a><a href="/guides/salesforce-agent-registration-checklist/"><b>Registration checklist</b><span>Dates and steps for registering agents</span></a><a href="/which-salesforce-automation-is-advanced/"><b>What counts as Advanced</b><span>Which automation costs ten times more</span></a><a href="/guides/servicenow-assist-pool-forecast/"><b>Assist pool forecast</b><span>Size your ServiceNow pool before renewal</span></a><a class="all" href="/resources/">All resources</a></div></div><a class="t" href="/security/">Security</a><a class="t" href="/about/">About</a></nav>
+<a class="b p" href="/free-scan/">Get a free scan</a>
+<button class="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></header><!--/shell:top-->
+
+<div class="ph dark"><div class="w"><p class="bc"><a href="/resources/">Resources</a></p><h1>How much does a Dataverse MCP call cost?</h1></div></div>
+<div class="w dc"><aside class="toc"><nav aria-label="On this page"><b>On this page</b><a href="#tools">What each tool costs</a><a href="#example">A plain price example</a><a href="#flows">Do Power Automate flows add credits?</a><a href="#before">What you need before agents can connect</a><a href="#unknowns">What Microsoft hasn't said</a><a href="#estimate">How to estimate your own cost</a><a href="#questions">Questions</a></nav></aside><main id="content">
+
+<p class="lede">When Microsoft bills them, most Dataverse MCP tool calls use <strong>0.1 Copilot Credit</strong>. At Microsoft's pay-as-you-go price of $0.01 a credit, that is <strong>$0.001 a call</strong>, or $1 for 1,000 calls. Microsoft says whether usage is billed depends on how you access the server and what your license covers. The <code>search_data</code> tool is the exception: it has no fixed price per call.</p>
+
+<p>This page covers outside agents, such as Claude, ChatGPT or your own, that work in Dataverse through Microsoft's MCP server. Agents built in Copilot Studio have their own rates.</p>
+
+<p class="meta">Published December 15, 2026 · Terms checked December 15, 2026 · <a href="/agent-pricing/">All platforms: Agent Pricing Tracker</a></p>
+
+<p class="note">This is our reading of Microsoft's published terms as of the date shown. Microsoft changes its terms, and your own agreement may differ. Check Microsoft's current terms before relying on any figure. Not legal, financial or procurement advice. Lunafare AI is independent and not affiliated with or endorsed by Microsoft.</p>
+
+<h2 id="tools">What each tool costs</h2>
+
+<div class="tbl"><table>
+<thead><tr><th>Tool</th><th>What it does</th><th>Copilot Credits</th></tr></thead>
+<tbody>
+<tr><td><code>create_record</code>, <code>update_record</code>, <code>delete_record</code></td><td>Changes one row</td><td>0.1 a call</td></tr>
+<tr><td><code>read_query</code></td><td>Runs a Dataverse SQL SELECT query</td><td>0.1 a call</td></tr>
+<tr><td><code>search</code>, <code>describe</code></td><td>Finds tables and skills; describes tables, records, skills and apps</td><td>0.1 a call</td></tr>
+<tr><td>Table, skill and file tools, <code>invoke_api</code></td><td>Changes tables and skills, moves files, calls a custom API</td><td>0.1 a call, by our reading</td></tr>
+<tr><td><code>search_data</code></td><td>Searches the data itself</td><td>Usage-based, no fixed figure</td></tr>
+</tbody></table></div>
+
+<p>Microsoft describes the rate in two ways. Its Copilot Credits Guide says 0.1 Copilot Credits per API call "for deterministic actions and tools", including through MCP servers. Its Dataverse page says every tool except <code>search_data</code> follows the basic AI tool rate, which is 1 credit per 10 responses. Both come to 0.1 a call if each call counts as one response. Microsoft's rate table also lists 0.1 credits per 1,000 tokens beside this rate, and doesn't explain how the two fit together, so calls that return a lot of data might cost more. It doesn't say how a part of ten is counted.</p>
+
+<h2 id="example">A plain price example</h2>
+
+<p>These are Microsoft's published prices multiplied by round numbers. They don't describe a company.</p>
+
+<div class="tbl"><table>
+<thead><tr><th>Calls (not <code>search_data</code>)</th><th>Copilot Credits</th><th>Pay-as-you-go cost</th></tr></thead>
+<tbody>
+<tr><td>1,000</td><td class="n">100</td><td class="n">$1</td></tr>
+<tr><td>100,000</td><td class="n">10,000</td><td class="n">$100</td></tr>
+<tr><td>1,000,000</td><td class="n">100,000</td><td class="n">$1,000</td></tr>
+</tbody></table></div>
+
+<p>This covers the MCP calls only. It leaves out licenses, the AI model the agent runs on, and any AI steps the calls set off.</p>
+
+<h2 id="flows">Do Power Automate flows add credits?</h2>
+
+<p><strong>Ordinary cloud flows don't.</strong> Microsoft says they "use Power Automate licensing, not Copilot Credits". AI does add credits when an agent's change sets it off:</p>
+
+<div class="tbl"><table>
+<thead><tr><th>What the change sets off</th><th>Copilot Credits</th></tr></thead>
+<tbody>
+<tr><td>Ordinary Power Automate cloud flow</td><td>0</td></tr>
+<tr><td>Copilot Studio agent flow</td><td>13 per 100 actions</td></tr>
+<tr><td>Copilot Studio agent (standard harness)</td><td>5 per agent action, 2 per generative answer</td></tr>
+<tr><td>AI tool, standard rate</td><td>15 per 10 responses</td></tr>
+<tr><td>AI tool, premium rate</td><td>10 per 1,000 tokens</td></tr>
+<tr><td>Plug-in, classic workflow or business rule</td><td>Not listed as a charge. We count 0, which is our assumption</td></tr>
+</tbody></table></div>
+
+<p>The Copilot Studio rates are for agents on its standard harness. Agents that use a reasoning model pay 10 more credits per 1,000 tokens, and agents on the Microsoft Copilot harness are billed differently.</p>
+
+<p>One agent action (5 credits) costs as much as 50 of the MCP calls above. So when you estimate a bill, look first for flows that run AI or call a Copilot Studio agent.</p>
+
+<h2 id="before">What you need before agents can connect</h2>
+
+<ul>
+<li><strong>An admin has to allow other clients.</strong> Copilot Studio is allowed by default. For Claude, ChatGPT and other clients, an admin turns on MCP clients for the environment in the Power Platform admin center, then enables each client.</li>
+<li><strong>The data still needs a license.</strong> Microsoft says "appropriate Dynamics 365 or Power Platform licenses are required" for the underlying business data.</li>
+<li><strong>Security roles still apply.</strong> People can reach only the tables and records their role permits.</li>
+</ul>
+
+<h2 id="unknowns">What Microsoft hasn't said</h2>
+
+<p>We looked for these in the Microsoft pages listed below and didn't find an answer:</p>
+
+<ol>
+<li><strong>Which licenses cover MCP calls.</strong> Microsoft says billing "depends on how you access the server and what your license covers", without listing them there. A Microsoft 365 Copilot license covers some employee use of Copilot Studio agents and the tools those agents call, but Microsoft doesn't say that it covers calls from other clients.</li>
+<li><strong>Whether failed calls count.</strong></li>
+<li><strong>How part of ten responses is counted.</strong></li>
+<li><strong>What a typical <code>search_data</code> call costs.</strong> Microsoft says it is charged to the calling service under that service's own rate card. It doesn't say which rate card applies to an outside agent.</li>
+<li><strong>Whether spending limits cover MCP calls from other clients.</strong> Microsoft lets admins set limits for users, environments and agents, but the page doesn't mention MCP.</li>
+</ol>
+
+<h2 id="estimate">How to estimate your own cost</h2>
+
+<ol>
+<li><strong>Count calls, not records.</strong> List each tool an agent uses and how often.</li>
+<li><strong>Keep <code>search_data</code> separate.</strong> Run a small test and read the credits used.</li>
+<li><strong>Check what each write sets off.</strong> Look for AI steps and Copilot Studio agents in your flows.</li>
+<li><strong>Multiply credits by your own price.</strong> Microsoft's pre-purchase plan has volume discounts, but its guide says they no longer apply from January 1, 2027. Check your own agreement.</li>
+<li><strong>Compare with the admin center.</strong> Microsoft shows Copilot Credit use in the Power Platform and Microsoft 365 admin centers. We haven't confirmed how calls from outside agents appear there.</li>
+</ol>
+
+<h2 id="questions">Questions</h2>
+
+<h3>How much does a Dataverse MCP call cost?</h3>
+<p>As of December 2026: 0.1 Copilot Credit for every tool except <code>search_data</code>, by our reading, when Microsoft bills the call. That is $0.001 at the pay-as-you-go price of $0.01 a credit. Whether a call is billed depends on how you access the server and what your license covers. <code>search_data</code> is usage-based, with no fixed figure.</p>
+
+<h3>Do Power Automate flows add Copilot Credits?</h3>
+<p>As of December 2026: ordinary cloud flows don't; Microsoft says they use Power Automate licensing. Copilot Studio agent flows use 13 credits per 100 actions, and AI steps are charged on top.</p>
+
+<h3>Does it cost more to use Claude or ChatGPT than Copilot Studio?</h3>
+<p>Microsoft's pages don't give different rates by client. They say billing depends on how you access the server and what your license covers. An admin has to allow other clients first.</p>
+
+<h3>Are Dataverse MCP calls free with a Dynamics 365 or Microsoft 365 Copilot license?</h3>
+<p>It isn't clear for outside agents. Microsoft's FAQ says it depends on how you access the server and what your license covers. Ask Microsoft about your own licenses.</p>
+
+<h2 id="sources">Sources, all checked December 15, 2026</h2>
+
+<ul>
+<li><a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/ai/CopilotCreditsGuide.pdf" rel="nofollow">Microsoft Copilot Credits Guide, December 2026 (PDF)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp" rel="nofollow">Connect to Dataverse with MCP, updated November 13, 2026</a></li>
+<li><a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp-faq" rel="nofollow">Dataverse MCP FAQ, updated December 9, 2026</a></li>
+<li><a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp-disable" rel="nofollow">Configure the Dataverse MCP server, updated June 5, 2026</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management" rel="nofollow">Copilot Studio billing rates, updated December 4, 2026</a></li>
+<li><a href="https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits" rel="nofollow">Usage-based billing for Copilot Credits, updated December 10, 2026</a></li>
+</ul>
+
+<p>Changes also go into the <a href="/agent-pricing/#microsoft">Agent Pricing Tracker</a>.</p>
+</main></div>
+<!--shell:bottom--><footer class="sf"><div class="w"><div class="g"><div><a class="lg" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <i>ai</i></a><p>The cost of what runs in the dark.</p></div><div><h2>Product</h2><ul><li><a href="/product/#scan">Scan</a></li><li><a href="/product/#review">Savings review</a></li><li><a href="/product/#preflight">Preflight</a></li><li><a href="/product/#meter">Meter and govern</a></li></ul></div><div><h2>Platforms</h2><ul><li><a href="/guides/salesforce-ai-agent-costs-2027/">Salesforce</a></li><li><a href="/servicenow-agent-pricing/">ServiceNow</a></li><li><a href="/agent-pricing/#microsoft">Microsoft</a></li><li><a href="/agent-pricing/#reported">Workday, Atlassian and more</a></li></ul></div><div><h2>Resources</h2><ul><li><a href="/agent-pricing/">Agent Pricing Tracker</a></li><li><a href="/salesforce-agent-pricing-calculator/">Salesforce calculator</a></li><li><a href="/guides/salesforce-ai-agent-costs-2027/">Salesforce cost guide</a></li><li><a href="/guides/salesforce-agent-registration-checklist/">Registration checklist</a></li><li><a href="/which-salesforce-automation-is-advanced/">What counts as Advanced</a></li><li><a href="/guides/servicenow-assist-pool-forecast/">Assist pool forecast</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/security/">Security</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/free-scan/">Get a free scan</a></li><li><a href="mailto:hello@lunafare.ai">hello@lunafare.ai</a></li></ul></div></div>
+<div class="lgl"><p>Lunafare AI is independent and not affiliated with or endorsed by any platform named on this site. All product and company names are trademarks of their respective owners.</p><p>Prices are our reading of each vendor's published terms on the dates shown. Estimates aren't quotes, and your contract may differ.</p></div></div></footer>
+<script src="/site.js" defer></script><!--/shell:bottom-->
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "693b71b9ee3647f0bf64acee330c114f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
