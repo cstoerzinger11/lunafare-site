@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salesforce AI Agent Pricing Calculator (2027) | Lunafare AI</title>
+<meta name="description" content="Estimate what outside AI agents (Claude, ChatGPT, Copilot, your own) will cost in Salesforce, object by object: $0.01 Standard and $0.10 Advanced actions, the automation that decides which, and the personal-agent allowance.">
+<link rel="canonical" href="https://lunafare.ai/salesforce-agent-pricing-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1530">
+<meta property="og:title" content="Salesforce AI agent pricing calculator">
+<meta property="og:description" content="Estimate what outside AI agents (Claude, ChatGPT, Copilot, your own) will cost in Salesforce, object by object: $0.01 Standard and $0.10 Advanced actions, the automation that decides which, and the personal-agent allowance.">
+<meta property="og:url" content="https://lunafare.ai/salesforce-agent-pricing-calculator/">
+<meta property="og:image" content="https://lunafare.ai/og.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://lunafare.ai/salesforce-agent-pricing-calculator/#app", "name": "Salesforce AI agent pricing calculator", "url": "https://lunafare.ai/salesforce-agent-pricing-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "isAccessibleForFree": true, "description": "Estimate what outside AI agents (Claude, ChatGPT, Copilot, your own) will cost in Salesforce, object by object: $0.01 Standard and $0.10 Advanced actions, the automation that decides which, and the personal-agent allowance.", "publisher": {"@type": "Organization", "@id": "https://lunafare.ai/#org", "name": "Lunafare AI", "url": "https://lunafare.ai/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lunafare AI", "item": "https://lunafare.ai/"}, {"@type": "ListItem", "position": 2, "name": "Agent Pricing Tracker", "item": "https://lunafare.ai/agent-pricing/"}, {"@type": "ListItem", "position": 3, "name": "Salesforce AI agent pricing calculator", "item": "https://lunafare.ai/salesforce-agent-pricing-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I estimate what AI agents will cost on Salesforce?", "acceptedAnswer": {"@type": "Answer", "text": "As of December 2026: count the records agents will create or update each week on each object, and the records they will read. Writes that fire a Flow or Apex are Advanced actions at $0.10; other creates, reads, updates and deletes are Standard at $0.01. Where automation runs only under conditions, price a range. Personal agents first draw on a monthly allowance per licensed user; enterprise agents are metered from their first action."}}, {"@type": "Question", "name": "Does a before-save Flow make a Salesforce agent action Advanced?", "acceptedAnswer": {"@type": "Answer", "text": "Salesforce has not said, as of December 2026. This calculator counts before-save Flows, workflow rules and Process Builder as Advanced, to budget on the high end, and shows how much lower the estimate would be if Salesforce doesn't bill them as Advanced."}}, {"@type": "Question", "name": "Does the calculator send my numbers anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The calculator runs in your browser, and the numbers you enter are not sent to Lunafare AI or anyone else. Like every page on this site, the visit is counted by Cloudflare Web Analytics (see Privacy)."}}]}]}
+</script>
+<style>
+:root{color-scheme:light;--ink:#0b1530;--mute:#5b6478;--line:#dcdfe6;--tide:#0f6e82;--bg:#f4f2ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+nav{background:#0b1530;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,16px)}
+nav a.home{display:inline-flex;align-items:center;gap:10px;color:#f4f2ea;text-decoration:none;font:600 22px Sora,"Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:-.02em;padding:14px 0}
+nav .ai{margin-left:-4px;font-weight:400;color:#6fd6e8}
+nav a.cta{background:#6fd6e8;color:#0b1530;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:8px;font-size:15px}
+main{max-width:900px;margin:0 auto;padding:40px 20px 64px}
+h1,h2,h3{font-family:Sora,"Segoe UI",system-ui,-apple-system,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+h1{font-size:clamp(28px,4.2vw,40px);margin:0 0 10px}
+h2{font-size:24px;margin:40px 0 8px}
+.lede{font-size:18px;max-width:720px;margin:0 0 8px}
+.meta{color:var(--mute);margin:0 0 14px;font-size:15px}
+a{color:var(--tide)}
+.tbl{overflow-x:auto;margin:10px 0 8px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:#fbfaf6}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.src{color:var(--mute);font-size:14px;margin:4px 0 0}
+.tag{display:inline-block;font:600 12px/1 Inter,"Segoe UI",system-ui,sans-serif;padding:4px 7px;border-radius:5px;white-space:nowrap}
+.off{background:#d4f2f8}.asm{background:#e6e9f2}.unk{background:#0b1530;color:#f4f2ea}
+.note{font-size:14px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;max-width:760px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.ex p{margin:0 0 10px}
+.strip{border:1px solid #6fd6e8;border-left:4px solid #6fd6e8;border-radius:10px;padding:14px 18px;margin:28px 0;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.strip p{margin:0;max-width:600px}
+.strip a{background:#0b1530;color:#f4f2ea;text-decoration:none;font-weight:600;padding:9px 14px;border-radius:8px;white-space:nowrap}
+.box{background:#0b1530;color:#f4f2ea;border-radius:12px;padding:22px 24px;margin:40px 0 0}
+.box h2{margin:0 0 6px;color:#f4f2ea}
+.box p{margin:0 0 14px;max-width:680px}
+.box a{display:inline-block;background:#6fd6e8;color:#0b1530;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px;text-align:center}
+.calc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:20px 0}
+.calc table{margin:0 0 12px}
+.calc input,.calc select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%}
+.calc input[type=number]{max-width:130px;min-width:90px}
+.calc td input:not([type]){min-width:120px}
+.calc td select{min-width:260px}
+.calc .row{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}
+.calc .row label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);min-width:180px}
+.calc button{font:inherit;background:none;border:1px solid var(--tide);color:var(--tide);border-radius:8px;padding:6px 12px;cursor:pointer}
+.calc button.x{border:none;padding:4px 8px;color:var(--mute)}
+.out{background:#0b1530;color:#f4f2ea;border-radius:12px;padding:18px 22px;margin:16px 0}
+.out .big{font:600 30px Sora,"Segoe UI",system-ui,sans-serif;margin:2px 0 6px}
+.out p{margin:4px 0}
+.out .mute{color:#b9c0d0;font-size:14px}
+</style>
+</head>
+<body>
+<nav><a class="home" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <span class="ai">ai</span></a><a class="cta" href="/#join">Get a free scan</a></nav>
+<main>
+<h1>Salesforce AI agent pricing calculator</h1>
+<p class="lede">Salesforce has announced that outside AI agents, whether Claude, ChatGPT, Copilot or your own, will pay per action once billing starts: <strong>$0.01</strong> for a Standard action and <strong>$0.10</strong> for an Advanced one. Which one an agent's write costs depends on the automation on that object. Enter what agents will do each week, object by object, to see the range.</p>
+<p class="meta">Published December 15, 2026 · Terms checked December 10, 2026 · <a href="/guides/salesforce-ai-agent-costs-2027/">Full guide: AI agent costs on Salesforce</a></p>
+<p class="note">This is an estimate from Salesforce's published terms as of the dates shown, not a quote. Salesforce changes its terms, and your own contract may differ. Nothing is metered yet: billing starts only after at least 30 days' written notice. The numbers you enter stay in your browser and aren't sent to Lunafare AI or anyone else. Like every page on this site, the visit is counted by Cloudflare Web Analytics (see <a href="/privacy/">Privacy</a>). Not legal, financial or procurement advice. Lunafare AI is independent and not affiliated with or endorsed by Salesforce.</p>
+
+<div class="calc">
+<p style="margin:0 0 10px"><strong>Agent writes by object.</strong> The starting rows are our <a href="/guides/salesforce-ai-agent-costs-2027/#example">modeled mid-size example</a>; replace them with your own.</p>
+<div class="tbl"><table>
+<thead><tr><th>Object</th><th>Agent creates and updates a week</th><th>Automation on agent writes</th><th></th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<button type="button" id="add">Add an object</button>
+<div class="row">
+<label>Records agents read a week<input type="number" id="reads" min="0" step="1000" value="0"></label>
+<label>How agents run<select id="kind"><option value="ent">Enterprise agents (for the organization)</option><option value="per">Personal agents (one person's identity)</option></select></label>
+</div>
+<div class="row" id="perBox" style="display:none">
+<label>Edition<select id="ed"></select></label>
+<label>Licensed users<input type="number" id="users" min="0" step="10" value="250"></label>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+</div>
+
+<h2 id="how">How the calculator prices agent work</h2>
+<div class="tbl"><table>
+<thead><tr><th>Automation on agent writes</th><th>Priced as</th></tr></thead>
+<tbody>
+<tr><td>No Flow or Apex</td><td>Standard, $0.01</td></tr>
+<tr><td>Flow or Apex that runs on every write</td><td>Advanced, $0.10</td></tr>
+<tr><td>Flow or Apex that runs only under conditions</td><td>A range: Standard to Advanced</td></tr>
+<tr><td>Only a before-save Flow, workflow rule or Process Builder</td><td>Advanced, since Salesforce hasn't said; the result shows how much lower it would be if they don't count</td></tr>
+<tr><td>Reads</td><td>Standard, $0.01</td></tr>
+</tbody></table></div>
+<p>Personal agents first draw on a pooled monthly allowance per licensed user: 200 actions on Starter and Pro Suite, 500 on Enterprise and Unlimited, 5,000 on Agentforce Core and Advanced, 12,500 on Max and Agentforce 1. Enterprise agents are metered from their first action. Describe and discover calls are free within fair use, and failed requests are not charged. Salesforce hasn't said whether a multi-record call is one action or one per record; the calculator counts one per record.</p>
+<p class="src">Source: Salesforce, <a href="https://salesforce.com/news/stories/agents-pricing-packaging-update" rel="nofollow">"How Agents Will Work with Salesforce, and What It Will Cost"</a> (Dec 2, 2026), and the Flex Credits rate card. Effective Dec 2, 2026; checked Dec 10, 2026.</p>
+
+<div class="box">
+<h2>Don't know which automation fires?</h2>
+<p>It's hard to tell object by object without looking. Our free scan runs with the official Salesforce CLI, only sends read requests, and never reads the contents of your records. It lists the Flows and Apex on each object and prices what agents would cost.</p>
+<a href="/#join">Get a free scan</a>
+</div>
+
+<h2 id="faq">Questions</h2>
+<h3>How do I estimate what AI agents will cost on Salesforce?</h3>
+<p>As of December 2026: count the records agents will create or update each week on each object, and the records they will read. Writes that fire a Flow or Apex are Advanced actions at $0.10; other creates, reads, updates and deletes are Standard at $0.01. Where automation runs only under conditions, price a range. Personal agents first draw on a monthly allowance per licensed user; enterprise agents are metered from their first action.</p>
+<h3>Does a before-save Flow make a Salesforce agent action Advanced?</h3>
+<p>Salesforce has not said, as of December 2026. This calculator counts before-save Flows, workflow rules and Process Builder as Advanced, to budget on the high end, and shows how much lower the estimate would be if Salesforce doesn't bill them as Advanced.</p>
+<h3>Does the calculator send my numbers anywhere?</h3>
+<p>No. The calculator runs in your browser, and the numbers you enter are not sent to Lunafare AI or anyone else. Like every page on this site, the visit is counted by Cloudflare Web Analytics (see <a href="/privacy/">Privacy</a>).</p>
+</main>
+<footer>Lunafare AI · hello@lunafare.ai · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · Lunafare AI is independent and not affiliated with or endorsed by Salesforce or any platform named on this page. Salesforce, Flow and Apex are trademarks of Salesforce, Inc. All product and company names are trademarks of their respective owners.</footer>
+<script>
+(()=>{
+const STD=0.01,ADV=0.10,WK_MONTH=30/7,WK_YEAR=52;
+const ALLOW={"Starter, Pro Suite":200,"Enterprise, Unlimited":500,"Agentforce Core, Advanced":5000,"Max, Agentforce 1":12500};
+const AUTO=[["none","No Flow or Apex on agent writes"],["always","Flow or Apex that runs on every write"],["cond","Flow or Apex that runs only under conditions"],["unstated","Only a before-save Flow, workflow rule or Process Builder"]];
+const START=[["Contact",6800,"always"],["Lead",5200,"unstated"],["Opportunity",3000,"cond"]];
+const $=id=>document.getElementById(id),rows=$("rows");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const usd=v=>"$"+Math.round(v).toLocaleString("en-US"),usd100=v=>"$"+(Math.round(v/100)*100).toLocaleString("en-US");
+function addRow(n,w,a){const tr=document.createElement("tr");
+ tr.innerHTML=`<td><input aria-label="Object" value="${esc(n)}"></td><td><input type="number" aria-label="Agent creates and updates a week" min="0" step="100" value="${w}"></td><td><select aria-label="Automation on agent writes">${AUTO.map(([k,t])=>`<option value="${k}"${k===a?" selected":""}>${t}</option>`).join("")}</select></td><td><button type="button" class="x" aria-label="Remove row">✕</button></td>`;
+ tr.querySelector("button").onclick=()=>{tr.remove();calc()};tr.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));rows.appendChild(tr)}
+$("ed").innerHTML=Object.keys(ALLOW).map(k=>`<option${k==="Enterprise, Unlimited"?" selected":""}>${k}</option>`).join("");
+function calc(){
+ let lo=0,hi=0,unst=0,acts=0;
+ for(const tr of rows.children){const w=Math.max(0,+tr.querySelector("input[type=number]").value||0),a=tr.querySelector("select").value;acts+=w;
+  const s=w*STD,v=w*ADV;
+  if(a==="none"){lo+=s;hi+=s}else if(a==="always"){lo+=v;hi+=v}else if(a==="cond"){lo+=s;hi+=v}else{lo+=v;hi+=v;unst+=v-s}}
+ const r=Math.max(0,+$("reads").value||0);lo+=r*STD;hi+=r*STD;acts+=r;
+ let share=0;const per=$("kind").value==="per";$("perBox").style.display=per?"":"none";
+ if(per&&acts>0){const cap=Math.max(0,+$("users").value||0)*ALLOW[$("ed").value];share=Math.min(1,cap/(acts*WK_MONTH))}
+ const f=1-share,mid=(lo+hi)/2,flat=acts*STD*f;
+ if(per&&share>=1){$("out").innerHTML=`<p class="mute">Estimated cost at Salesforce's published rates</p><div class="big">Covered by the allowance</div><p>About ${Math.round(acts*WK_MONTH).toLocaleString("en-US")} actions a month, within the pooled allowance of ${(Math.max(0,+$("users").value||0)*ALLOW[$("ed").value]).toLocaleString("en-US")}. The pool is shared with all personal-agent use in your org, so other agents and users draw on it too. Actions beyond the allowance would cost $0.01 or $0.10 each.</p><p class="mute">A month is 30 days.</p>`;return}
+ $("out").innerHTML=`<p class="mute">Estimated cost at Salesforce's published rates</p>
+<div class="big">${usd(lo*WK_YEAR*f)} to ${usd(hi*WK_YEAR*f)} a year</div>
+<p>Likely figure: about <strong>${usd(mid*WK_MONTH*f)} a month (${usd(mid*WK_YEAR*f)} a year)</strong>, the middle of the range.</p>
+<p>With no automation firing, the same work would cost ${usd(flat*WK_YEAR)} a year.</p>
+${unst>0?`<p>If Salesforce doesn't bill before-save Flows, workflow rules or Process Builder as Advanced, the estimate is about ${usd100(unst*WK_YEAR*f)} a year lower.</p>`:""}
+${per?`<p class="mute">The personal-agent allowance covers about ${Math.round(share*100)}% of these actions.</p>`:""}
+<p class="mute">A year is 52 weeks; a month is 30 days. The range comes from automation that runs only under conditions.</p>`}
+START.forEach(r=>addRow(...r));
+$("add").onclick=()=>{addRow("Account",1000,"none");calc()};
+["reads","kind","ed","users"].forEach(id=>$(id).addEventListener("input",calc));
+calc();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "693b71b9ee3647f0bf64acee330c114f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
