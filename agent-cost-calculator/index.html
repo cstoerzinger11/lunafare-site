@@ -40,7 +40,7 @@
       </div>
       <div class="field"><label for="w">Records agents create or update each week <output id="wo"></output></label><input type="range" id="w" min="0" max="50000" step="500" value="6000"></div>
       <div class="field"><label for="p">Share of those writes that set off automation <output id="po"></output></label><input type="range" id="p" min="0" max="100" step="5" value="45"></div>
-      <div class="field"><label for="x">Of those, automation that didn't need to run <output id="xo"></output></label><input type="range" id="x" min="0" max="100" step="5" value="25"><p class="sm" style="margin:4px 0 0">Enter your best guess.</p></div>
+      <div class="field"><label for="x">Of those, automation that may run when it isn't needed <output id="xo"></output></label><input type="range" id="x" min="0" max="100" step="5" value="0"><p class="sm" style="margin:4px 0 0">Enter your best guess.</p></div>
       <div class="field"><label for="r">Records agents read each week <output id="ro"></output></label><input type="range" id="r" min="0" max="200000" step="1000" value="25000"></div>
       <div id="sfBox">
         <div class="field"><span class="lbl">How agents sign in to Salesforce</span>
@@ -66,7 +66,7 @@
 const SF={std:0.01,adv:0.10},ALLOW={"Starter":200,"Pro Suite":200,"Enterprise":500,"Unlimited":500,"Agentforce 1":12500};
 const $=id=>document.getElementById(id),n0=v=>Math.round(v).toLocaleString("en-US"),usd0=v=>"$"+n0(v),KEY="lunafare-calc",ed=$("ed");
 ed.innerHTML=Object.keys(ALLOW).map(k=>`<option${k==="Enterprise"?" selected":""}>${k}</option>`).join("");
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){["w","p","x","r","u","rs","ra"].forEach(k=>{if(s[k]!=null)$(k).value=s[k]});if(s.ed&&ALLOW[s.ed])ed.value=s.ed;if(s.kind==="per")$("kPer").checked=true;if(s.plat==="cu")$("pCu").checked=true;else if(s.plat==="sf")$("pSf").checked=true}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){["w","p","r","u","rs","ra"].forEach(k=>{if(s[k]!=null)$(k).value=s[k]});if(s.share!=null)$("x").value=s.share;if(s.ed&&ALLOW[s.ed])ed.value=s.ed;if(s.kind==="per")$("kPer").checked=true;if(s.plat==="cu")$("pCu").checked=true;else if(s.plat==="sf")$("pSf").checked=true}}catch(e){}
 const line=(a,q,v)=>`<div class="rl"><span>${a}</span><span class="q">${q}</span><span class="v">${v}</span></div>`;
 function calc(){
   const cu=$("pCu").checked,W=+$("w").value,P=+$("p").value/100,X=+$("x").value/100,R=+$("r").value,U=Math.max(0,+$("u").value||0);
@@ -76,14 +76,14 @@ function calc(){
   const wk=52/12,adv=W*P*wk,plain=W*(1-P)*wk,reads=R*wk,acts=adv+plain+reads,gross=adv*ra+(plain+reads)*rs;
   const covered=per?Math.min(acts,U*(ALLOW[ed.value]||0)):0,share=acts?covered/acts:0,net=gross*(1-share),flat=acts*rs*(1-share);
   const saving=adv*X*Math.max(0,ra-rs)*(1-share);
-  let h=`<div class="sm">Estimated agent bill, ${cu?"your rates":"Salesforce published rates"}</div><div class="tot">${usd0(net*12)} <small>a year</small></div>`;
+  let h=`<div class="sm">Estimated agent cost, ${cu?"your rates":"Salesforce published rates"}</div><div class="tot">${usd0(net*12)} <small>a year</small></div>`;
   h+=line("Writes that set off automation",n0(adv),usd0(adv*ra))+line("Plain writes",n0(plain),usd0(plain*rs))+line("Reads",n0(reads),usd0(reads*rs));
   if(per)h+=line("Included allowance","−"+n0(covered),"−"+usd0(gross*share));
   h+=line("<b>Per month</b>",n0(acts),usd0(net));
-  if(saving>0)h+=`<div class="sav"><b>${usd0(saving*12)} a year</b>could be saved by fixing automation that didn't need to run, by our reading</div>`;
+  if(saving>0)h+=`<div class="sav"><b>${usd0(saving*12)} a year</b>may be avoidable, based on the share you entered. An estimate, not a promise.</div>`;
   h+=`<p class="sm" style="margin:16px 0 0">${gross>0?`If no automation fired, the same work would cost ${usd0(flat*12)} a year, so automation adds ${usd0((net-flat)*12)}.`:"Move the sliders to see an estimate."}</p>`;
   $("calcOut").innerHTML=h;
-  try{localStorage.setItem(KEY,JSON.stringify({w:W,p:Math.round(P*100),x:Math.round(X*100),r:R,u:U,ed:ed.value,kind:$("kPer").checked?"per":"ent",plat:cu?"cu":"sf",rs:$("rs").value,ra:$("ra").value}))}catch(e){}
+  try{localStorage.setItem(KEY,JSON.stringify({w:W,p:Math.round(P*100),share:Math.round(X*100),r:R,u:U,ed:ed.value,kind:$("kPer").checked?"per":"ent",plat:cu?"cu":"sf",rs:$("rs").value,ra:$("ra").value}))}catch(e){}
 }
 ["w","p","x","r","u","ed","kEnt","kPer","pSf","pCu","rs","ra"].forEach(id=>$(id).addEventListener("input",calc));
 calc();
