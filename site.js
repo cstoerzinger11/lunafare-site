@@ -42,6 +42,7 @@ if(form){
     data.agreement=form.dataset.agreement;data.accepted_at=new Date().toISOString();
     if(!data.name){err.textContent="Please add your name.";$("fn").focus();return}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)){err.textContent="Please add a valid work email.";$("fe").focus();return}
+    if(!data.company){err.textContent="Please add your company.";$("fc").focus();return}
     // Web3Forms needs its public access key in the body
     const body={access_key:form.dataset.accessKey,subject:"Lunafare AI free scan request: "+data.name+(data.company?" ("+data.company+")":""),from_name:"lunafare.ai",replyto:data.email,...data};
     let sent=false;btn.disabled=true;
