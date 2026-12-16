@@ -31,14 +31,9 @@
         <div class="field"><label for="fn">Name</label><input type="text" id="fn" name="name" autocomplete="name" required></div>
         <div class="field"><label for="fe">Work email</label><input type="email" id="fe" name="email" autocomplete="email" required></div>
         <div class="field"><label for="fc">Company</label><input type="text" id="fc" name="company" autocomplete="organization"></div>
-        <div class="field"><label for="fr">Role</label><select id="fr" name="role"><option value="">Choose one</option><option>Finance or FinOps</option><option>RevOps</option><option>CIO or IT leadership</option><option>Platform owner or admin</option><option>AI or engineering</option><option>Consultant or partner</option><option>Other</option></select></div>
+        <div class="field"><label for="fr">Role <span class="mut" style="font-weight:400">Optional</span></label><select id="fr" name="role"><option value="">Choose one</option><option>Finance or FinOps</option><option>RevOps</option><option>CIO or IT leadership</option><option>Platform owner or admin</option><option>AI or engineering</option><option>Consultant or partner</option><option>Other</option></select></div>
       </div>
-      <div class="field"><span class="lbl">Platforms your agents touch, or will</span><div class="chips" id="fp"></div></div>
-      <div class="field"><span class="lbl">Agents you use or plan to</span><div class="chips" id="fa"></div></div>
-      <div class="field"><label for="ft">When will agents reach production?</label><select id="ft" name="timeline"><option value="">Choose one</option><option>Already live</option><option>Within 3 months</option><option>3 to 12 months</option><option>Not decided</option></select></div>
-      <div class="field"><label class="check" for="fk"><input type="checkbox" id="fk" name="kit"><span>Tell me when the Salesforce scan is ready</span></label></div>
       <div class="field"><label for="fh">How did you find us? <span class="mut" style="font-weight:400">Optional</span></label><select id="fh" name="source"><option value="">Choose one</option><option>Google or Bing search</option><option>ChatGPT, Perplexity, Gemini, Copilot or Claude</option><option>LinkedIn</option><option>A community or forum</option><option>A colleague or partner</option><option>Other</option></select></div>
-      <div class="field"><label for="fm">Anything we should know? <span class="mut" style="font-weight:400">Optional</span></label><textarea id="fm" name="note"></textarea></div>
       <p class="err" id="ferr" role="alert"></p>
       <button class="b p" type="submit" style="width:100%">Ask for my scan</button>
       <p class="sm" style="margin:10px 0 0">We use these details only to answer your request. <a href="/privacy/">Privacy policy</a></p>

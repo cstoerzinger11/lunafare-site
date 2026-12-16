@@ -50,7 +50,7 @@
 <section class="hero dark"><div class="w"><div class="hg"><div>
 <p class="sm" style="margin:0 0 18px"><a href="/agent-pricing/" style="color:inherit;text-decoration:underline">More business software charges, or plans to charge, for what AI agents do, not only for the people who log in.</a></p>
 <h1>See what AI agents could cost on your Salesforce, before billing starts.</h1>
-<p class="ld">When an AI agent updates a record in Salesforce, the automation behind that record can change the price. Salesforce has announced $0.01 for a standard action and $0.10 for an advanced one, and isn't charging yet. Start with what your agents' work could cost.</p>
+<p class="ld">When an AI agent updates a record in Salesforce, the automation behind that record can change the price. Salesforce has announced $0.01 for a standard action and $0.10 for an advanced one, and isn't charging yet.</p>
 <div class="row"><a class="b p" href="/salesforce-agent-pricing-calculator/">Estimate it now</a><a class="b s" href="/free-scan/">Ask for the scan</a></div>
 <p class="sm">The scan is being updated before the first ones go out.</p></div>
 <div class="win" id="scan" role="img" aria-label="Sample Salesforce scan report: estimated agent cost of $11,076 to $12,948 a year, with Contact and Opportunity updates priced as Advanced, Lead updates unclear and Account updates Standard. 3 automations could raise these costs.">
@@ -62,17 +62,10 @@
 <div class="r"><div><b>Lead update</b></div><span class="lv u">Unclear</span><div class="tr"><i style="width:3.3%"></i><i class="h" style="width:30%"></i></div><div class="v">$4 to $40</div></div>
 <div class="r"><div><b>Account update</b></div><span class="lv">Standard</span><div class="tr"><i style="width:7.5%"></i></div><div class="v">$9</div></div>
 </div><div class="ft"><b>3 automations could raise these costs.</b> Cost per week. Sample company, illustrative volumes, at the rates Salesforce announced on December 2, 2026. Salesforce isn't charging yet. Counts one action per record. Covers records created and edited only.</div></div></div>
-<div class="facts">
-<div><span>Salesforce</span><b>$0.01 to $0.10</b><p>Per outside-agent action, as announced. The higher rate applies when an action fires a Flow or Apex, or works across several records or objects.</p></div>
-<div><span>ServiceNow</span><b>1 assist</b><p>Per call to its MCP Server. Records written or read have their own charge; whether both apply isn't stated. Default overage is $0.20 an assist.</p></div>
-<div><span>Microsoft</span><b>0.1 credit</b><p>Per Dataverse MCP tool call an outside agent makes, at $0.01 a Copilot Credit pay-as-you-go.</p></div>
-<div><span>Plan for</span><b>March 8, 2027</b><p>Personal agents: plan to register by March 8, 2027, unless Salesforce confirms a later date for you.</p></div>
-</div></div></section>
+</div></section>
 
-<section class="sx" id="product"><div class="w"><div class="c3 rule"><div><h3>For Finance</h3><p><b>An estimate you can plan with.</b> Estimate agent cost from your own weekly volumes, at the announced rates, shown as a range. It's an estimate, not a quote.</p></div><div><h3>For RevOps</h3><p><b>See why the price moves.</b> A Flow or Apex that fires on an edit can make it an advanced action. Your team knows which automation is needed. We don't decide that for you.</p></div><div><h3>For the Salesforce owner</h3><p><b>Check it yourself.</b> You can read every line of the scan before you run it. It's designed to send only read requests and not to read what's in your records.</p></div></div></div></section>
-<section class="sx moon"><div class="w"><div class="in"><h2>How it works</h2></div><div class="c2 rule"><div><h3>1. Estimate</h3><p>Use the calculator with your own volumes.</p></div><div><h3>2. Scan</h3><p>Ask for the free scan, which runs on your own machine. We're updating it before the first ones go out.</p></div></div></div></section>
-
-<section class="sx dark" id="why"><div class="w"><div class="in"><h2>Your agent never sees what its actions set off. Your bill does.</h2><p class="ld">When an agent changes a record, years of automation can fire behind it, and platforms are starting to price the difference. Under Salesforce's announced rates, the same kind of call can cost ten times more.</p></div>
+<section class="sx" id="product"><div class="w"><div class="c3 rule"><div><h3>For Finance</h3><p>Estimate agent cost from your own weekly volumes, at the announced rates, shown as a range. It's an estimate, not a quote. Agents that each work for one person use an included allowance first, so their cost could be lower.</p></div><div><h3>For RevOps</h3><p>A Flow or Apex that fires on an edit can make it an advanced action.</p></div><div><h3>For the Salesforce owner</h3><p>You can read every line of the scan before you run it.</p></div></div></div></section>
+<section class="sx dark" id="why"><div class="w"><div class="in"><h2>Your agent never sees what its actions set off. Your bill does.</h2><p class="ld">When an agent changes a record, years of automation can fire behind it. Under Salesforce's announced rates, the same kind of call could cost ten times as much.</p></div>
 <div class="pth">
 <div><div><h3>Account: update the phone number</h3><ol><li><span>Agent</span></li><li><span>Update Account</span></li><li><span>Saved</span></li></ol></div><div class="c">$0.01</div></div>
 <div><div><h3>Opportunity: move the stage to Negotiation</h3><ol><li><span>Agent</span></li><li><span>Update Opportunity</span></li><li class="f"><span>Stage-change Flow fires</span></li><li><span>Saved</span></li></ol></div><div class="c h">$0.10</div></div>
@@ -80,14 +73,13 @@
 <p style="margin:24px 0 0"><a class="go" href="/which-salesforce-automation-is-advanced/">Which automation counts as Advanced</a></p></div></section>
 
 <section class="sx" id="platforms"><div class="w"><div class="in"><h2>One view of every platform your agents touch</h2><p class="ld">Some platforms price each action. Others draw from a pool of credits. We read each vendor's terms, and say so when a price isn't public.</p></div>
-<div class="tw"><table><thead><tr><th>Platform</th><th>How it charges outside agents</th><th>Price</th><th>Status</th><th>Lunafare AI scan</th></tr></thead><tbody>
+<details class="fold" id="ptable"><summary>Show the platform table</summary><div class="tw"><table><thead><tr><th>Platform</th><th>How it charges outside agents</th><th>Price</th><th>Status</th><th>Lunafare AI scan</th></tr></thead><tbody>
 <tr><th scope="row">Salesforce</th><td>Per action. More when it fires a Flow or Apex, or works across several records or objects.</td><td>$0.01 Standard<br>$0.10 Advanced</td><td>Announced. Billing follows at least 30 days' notice.</td><td><span class="st on">Being updated</span></td></tr>
 <tr><th scope="row">ServiceNow</th><td>1 assist per call to its MCP Server. Records written or read have their own charge; whether both apply isn't stated.</td><td>$0.20 an assist, default overage</td><td>Live</td><td><span class="st">Not offered yet</span></td></tr>
 <tr><th scope="row">Microsoft</th><td>Copilot Credits: 0.1 for each Dataverse MCP tool call.</td><td>$0.01 a credit, pay-as-you-go</td><td>Live</td><td><span class="st">Prototype</span></td></tr>
 <tr><th scope="row">Workday</th><td>Workday's Flex Credits Rate Card (last updated December 10, 2026) lists Agent-Ready Tool calls by "non-Custom Agents" at 10 Flex Credits per 100 base calls and 50 per 100 advanced calls. The card doesn't define "non-Custom Agents", so we can't say whether that includes outside agents.</td><td>No dollar price per credit</td><td>Official rates</td><td><span class="st">Tracking</span></td></tr>
 <tr><th scope="row">Atlassian</th><td>Rovo credits for enriched MCP calls; most enriched calls use 1 to 10 Rovo credits. Basic reads and writes are free.</td><td>$0.01 a credit, overage. Pay as you go is on by default.</td><td>Official rates</td><td><span class="st">Tracking</span></td></tr>
-</tbody></table></div>
-<p style="margin:20px 0 0"><a class="go" href="/agent-pricing/">See the full Agent Pricing Tracker</a></p>
+</tbody></table></div></details>
 <details style="margin-top:8px" class="sm"><summary style="cursor:pointer;min-height:32px">Sources: ServiceNow and SAP checked December 14, 2026; all others December 15, 2026</summary><ul>
     <li><a href="https://salesforce.com/news/stories/agents-pricing-packaging-update">Salesforce: How Agents Will Work with Salesforce, and What It Will Cost</a>, December 2, 2026</li>
     <li><a href="https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/Flex-Credits-Rate-Card-12.2.26.pdf">Salesforce: Flex Credits Rate Card (PDF)</a>, updated December 2, 2026</li>
@@ -103,18 +95,18 @@
     <li><a href="https://support.zendesk.com/hc/en-us/articles/6970583409690">Zendesk: About AI agents</a></li>
     <li><a href="https://www.sap.com/products/artificial-intelligence/pricing.html">SAP: AI pricing</a></li>
     <li><a href="https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps">Slack: rate limit changes for non-Marketplace apps</a></li>
-  </ul><p>Platforms change these terms often. We show the date we last checked each vendor's terms.</p></details></div></section>
+  </ul><p>Platforms change these terms often. We show the date we last checked each vendor's terms.</p></details>
+<p style="margin:20px 0 0"><a class="go" href="/agent-pricing/">See the full Agent Pricing Tracker</a></p></div></section>
 
-<section class="sx" id="security"><div class="w"><div class="in"><h2>Made for a careful security team</h2><p class="ld">You can read every line of the scan before you run it, and nothing leaves your machine unless you send it.</p></div>
-<div class="c4 rule"><div><h3>Read-only</h3><p>It sends only read requests, through each platform's official API. It never installs, creates, changes or deletes anything.</p></div><div><h3>Your machine</h3><p>The scan runs on your own computer and writes its reports there. It sends nothing to us.</p></div><div><h3>No record contents</h3><p>It reads automation settings and record counts, never the contents of your records.</p></div><div><h3>You choose what to share</h3><p>The shareable copy removes org, user, automation and custom names. Sending it is up to you.</p></div></div>
+<section class="sx" id="security"><div class="w"><div class="in"><h2>Made for a careful security team</h2><p class="ld">You can read every line of the scan before you run it. It sends nothing to us, and you choose what to share.</p></div>
 <p style="margin:28px 0 0"><a class="go" href="/security/">Security and data handling</a></p></div></section>
 
 <section class="sx" id="resources"><div class="w"><div class="in"><h2>Guides and tools for agent pricing</h2></div>
-<div class="rs"><a class="big" href="/agent-pricing/"><span>Tracker</span><h3>AI Agent Pricing Tracker</h3><p>What each business platform charges AI agents, with the source and the date we checked. When a vendor hasn't said, we write "unknown".</p><em>Salesforce, ServiceNow, Microsoft and more</em></a>
+<div class="rs three"><a class="big" href="/agent-pricing/"><span>Tracker</span><h3>AI Agent Pricing Tracker</h3><p>What each business platform charges AI agents, with the source and the date we checked. When a vendor hasn't said, we write "unknown".</p><em>Salesforce, ServiceNow, Microsoft and more</em></a>
 <a href="/salesforce-agent-pricing-calculator/" id="estimate"><span>Calculator</span><h3>Salesforce AI agent pricing calculator</h3><p>Enter what agents will do each week, object by object, and see the range.</p><em>Salesforce</em></a>
 <a href="/guides/salesforce-ai-agent-costs-2027/"><span>Guide</span><h3>AI agent costs on Salesforce in 2027</h3><p>The rates, the dates, and what 1,000 actions cost.</p><em>Salesforce</em></a>
-<a href="/guides/salesforce-agent-registration-checklist/"><span>Checklist</span><h3>Salesforce agent registration</h3><p>Dates and steps for registering agents.</p><em>Salesforce</em></a>
-<a href="/guides/servicenow-assist-pool-forecast/"><span>Guide</span><h3>Forecast your ServiceNow assist pool</h3><p>Build the forecast before renewal, with questions to ask ServiceNow.</p><em>ServiceNow</em></a></div>
+
+</div>
 <p style="margin:24px 0 0"><a class="go" href="/resources/">All resources</a></p></div></section>
 
 <section class="sx" id="faq" style="padding-top:0"><div class="w fq"><h2>Questions</h2><div>
@@ -125,11 +117,11 @@
     <details><summary>Is the scan safe to run on production?</summary><p>It only sends read requests, through each platform's official API (on Salesforce, the official Salesforce CLI), and never reads the contents of your records. Start in a sandbox, or log in as a read-only user, if you prefer.</p></details>
     <details><summary>What will Lunafare AI cost?</summary><p>The scan is free: it estimates what your agents could cost. We plan to charge for Preflight and the meter, which aren't available to customers yet. We haven't set their prices, so tell us what they would be worth to you.</p></details>
   </div></div></section>
-<section class="sx cta dark" id="join"><div class="w"><div><h2>See what your agents would cost</h2><p class="ld">We're taking requests for the first scans, free, for companies whose agents work inside their business platforms, or soon will. We'll contact you when yours is ready.</p></div><div class="row"><a class="b p" href="/salesforce-agent-pricing-calculator/">Estimate it now</a><a class="b s" href="/free-scan/">Ask for the scan</a></div></div></section>
+<section class="sx cta dark" id="join"><div class="w"><div><h2>See what your agents would cost</h2></div><div class="row"><a class="b p" href="/salesforce-agent-pricing-calculator/">Estimate it now</a><a class="b s" href="/free-scan/">Ask for the scan</a></div></div></section>
 </main>
 <!--shell:bottom--><footer class="sf"><div class="w"><div class="g"><div><a class="lg" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <i>ai</i></a><p>The cost of what runs in the dark.</p></div><div><h2>Product</h2><ul><li><a href="/product/#scan">Scan</a></li><li><a href="/product/#preflight">Preflight</a></li><li><a href="/product/#meter">Meter and govern</a></li></ul></div><div><h2>Platforms</h2><ul><li><a href="/guides/salesforce-ai-agent-costs-2027/">Salesforce</a></li><li><a href="/servicenow-agent-pricing/">ServiceNow</a></li><li><a href="/agent-pricing/#microsoft">Microsoft</a></li><li><a href="/agent-pricing/#reported">Workday, Atlassian and more</a></li></ul></div><div><h2>Resources</h2><ul><li><a href="/agent-pricing/">Agent Pricing Tracker</a></li><li><a href="/salesforce-agent-pricing-calculator/">Salesforce calculator</a></li><li><a href="/guides/salesforce-ai-agent-costs-2027/">Salesforce cost guide</a></li><li><a href="/guides/salesforce-agent-registration-checklist/">Registration checklist</a></li><li><a href="/which-salesforce-automation-is-advanced/">What counts as Advanced</a></li><li><a href="/guides/servicenow-assist-pool-forecast/">Assist pool forecast</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/security/">Security</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/free-scan/">Get a free scan</a></li><li><a href="mailto:hello@lunafare.ai">hello@lunafare.ai</a></li></ul></div></div>
 <div class="lgl"><p>Lunafare AI is independent and not affiliated with or endorsed by any platform named on this site. All product and company names are trademarks of their respective owners.</p><p>Prices are our reading of each vendor's published terms on the dates shown. Estimates aren't quotes, and your contract may differ.</p></div></div></footer>
-<script src="/site.js" defer></script><!--/shell:bottom-->
+<script src="/site.js?v=2" defer></script><!--/shell:bottom-->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "693b71b9ee3647f0bf64acee330c114f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

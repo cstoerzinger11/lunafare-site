@@ -24,22 +24,22 @@ if(links.length){
   addEventListener("scroll",mark,{passive:true});mark();
 }
 
+// platform table: folded on phones, open on wider screens
+const fold=document.getElementById("ptable");
+if(fold){const wide=matchMedia("(min-width:701px)");const open=()=>{if(wide.matches)fold.open=true};wide.addEventListener("change",open);open()}
+
 // free-scan form: posts JSON to data-endpoint
 const form=document.getElementById("form");
 if(form){
   const $=id=>document.getElementById(id);
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-  const chips=(el,name,list)=>{$(el).innerHTML=list.map((v,i)=>`<label class="chip"><input type="checkbox" name="${name}" value="${esc(v)}" id="${el}${i}"><span>${esc(v)}</span></label>`).join("")};
-  chips("fp","platforms",["Salesforce","ServiceNow","Workday","Microsoft 365","Slack","HubSpot","Zendesk","Atlassian","SAP","NetSuite","Other"]);
-  chips("fa","agents",["Claude","ChatGPT","Microsoft Copilot","Agentforce","Gemini","In-house agent","None yet"]);
   form.addEventListener("submit",async ev=>{
     ev.preventDefault();const err=$("ferr"),btn=form.querySelector("[type=submit]");err.textContent="";
-    const fd=new FormData(form),data={name:fd.get("name").trim(),email:fd.get("email").trim(),company:fd.get("company").trim(),role:fd.get("role"),platforms:fd.getAll("platforms"),agents:fd.getAll("agents"),timeline:fd.get("timeline"),source:fd.get("source")||"",kit:!!fd.get("kit"),note:fd.get("note").trim()};
+    const fd=new FormData(form),data={name:fd.get("name").trim(),email:fd.get("email").trim(),company:fd.get("company").trim(),role:fd.get("role"),source:fd.get("source")||""};
     if(!data.name){err.textContent="Please add your name.";$("fn").focus();return}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)){err.textContent="Please add a valid work email.";$("fe").focus();return}
-    if(!data.platforms.length){err.textContent="Pick at least one platform, so we know where to start.";$("fp0").focus();return}
-    // Web3Forms needs its public access key in the body; joined lists read better in the email
-    const body={access_key:form.dataset.accessKey,subject:"Lunafare AI free scan request: "+data.name+(data.company?" ("+data.company+")":""),from_name:"lunafare.ai",replyto:data.email,...data,platforms:data.platforms.join(", "),agents:data.agents.join(", "),kit:data.kit?"yes":"no"};
+    // Web3Forms needs its public access key in the body
+    const body={access_key:form.dataset.accessKey,subject:"Lunafare AI free scan request: "+data.name+(data.company?" ("+data.company+")":""),from_name:"lunafare.ai",replyto:data.email,...data};
     let sent=false;btn.disabled=true;
     try{const r=await fetch(form.dataset.endpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});sent=r.ok}catch(e){}
     btn.disabled=false;
