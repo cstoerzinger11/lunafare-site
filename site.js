@@ -44,7 +44,7 @@ if(form){
     try{const r=await fetch(form.dataset.endpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});sent=r.ok}catch(e){}
     btn.disabled=false;
     if(!sent){err.textContent="That didn't go through. Please try again in a moment.";return}
-    const done=document.createElement("div");done.className="card";done.tabIndex=-1;done.innerHTML=`<h3>Thanks, ${esc(data.name.split(" ")[0])}.</h3><p class="mut">We'll be in touch within two working days.</p>`;form.replaceWith(done);done.focus();
+    const done=document.createElement("div");done.className="card";done.tabIndex=-1;done.innerHTML=`<h3>Thanks, ${esc(data.name.split(" ")[0])}.</h3><p class="mut">We have your request. We're still updating the scan, and we'll contact you when yours is ready.</p>`;form.replaceWith(done);done.focus();
   });
 }
 }
