@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lunafare.ai/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://lunafare.ai/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://lunafare.ai/agent-pricing/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://lunafare.ai/servicenow-agent-pricing/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://lunafare.ai/guides/salesforce-ai-agent-costs-2027/</loc><lastmod>2026-12-15</lastmod></url>
@@ -9,14 +9,15 @@
   <url><loc>https://lunafare.ai/which-salesforce-automation-is-advanced/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://lunafare.ai/guides/servicenow-assist-pool-forecast/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://lunafare.ai/dataverse-mcp-copilot-credits/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://lunafare.ai/about/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://lunafare.ai/about/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://lunafare.ai/privacy/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunafare.ai/product/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://lunafare.ai/security/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://lunafare.ai/product/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://lunafare.ai/security/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://lunafare.ai/resources/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunafare.ai/free-scan/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://lunafare.ai/free-scan/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://lunafare.ai/agent-cost-calculator/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://lunafare.ai/guides/ai-agent-costs-across-platforms-2027/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://lunafare.ai/guides/salesforce-included-agent-actions/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://lunafare.ai/guides/estimate-salesforce-agent-costs/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://lunafare.ai/scan-user-agreement/</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>

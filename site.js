@@ -32,10 +32,14 @@ if(fold){const wide=matchMedia("(min-width:701px)");const open=()=>{if(wide.matc
 const form=document.getElementById("form");
 if(form){
   const $=id=>document.getElementById(id);
+  const agree=$("ag"),go=form.querySelector("[type=submit]");
+  const gate=()=>{go.disabled=!agree.checked};agree.addEventListener("change",gate);gate();
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
   form.addEventListener("submit",async ev=>{
     ev.preventDefault();const err=$("ferr"),btn=form.querySelector("[type=submit]");err.textContent="";
     const fd=new FormData(form),data={name:fd.get("name").trim(),email:fd.get("email").trim(),company:fd.get("company").trim(),role:fd.get("role"),source:fd.get("source")||""};
+    if(!agree.checked){err.textContent="Please accept the scan user agreement.";agree.focus();return}
+    data.agreement=form.dataset.agreement;data.accepted_at=new Date().toISOString();
     if(!data.name){err.textContent="Please add your name.";$("fn").focus();return}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)){err.textContent="Please add a valid work email.";$("fe").focus();return}
     // Web3Forms needs its public access key in the body
@@ -44,7 +48,7 @@ if(form){
     try{const r=await fetch(form.dataset.endpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});sent=r.ok}catch(e){}
     btn.disabled=false;
     if(!sent){err.textContent="That didn't go through. Please try again in a moment.";return}
-    const done=document.createElement("div");done.className="card";done.tabIndex=-1;done.innerHTML=`<h3>Thanks, ${esc(data.name.split(" ")[0])}.</h3><p class="mut">We have your request. We're still updating the scan, and we'll contact you when yours is ready.</p>`;form.replaceWith(done);done.focus();
+    const done=document.createElement("div");done.className="card";done.tabIndex=-1;done.innerHTML=`<h3>Thanks, ${esc(data.name.split(" ")[0])}.</h3><p class="mut">You're on the list. We send links in small batches, so it may take a while.</p>`;form.replaceWith(done);done.focus();
   });
 }
 }

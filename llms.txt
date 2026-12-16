@@ -4,7 +4,7 @@
 
 ## What we offer
 
-- Free scan: a read-only estimate of what AI agents would cost, priced from each platform's published rates and the customer's own automation. It reads automation settings and record counts, never the contents of records (for the top-changing users it keeps only an ID and user type), and runs on the customer's own machine. The Salesforce scan is being updated before its first release; the Microsoft Dynamics 365 scan is in prototype, and we don't offer a ServiceNow scan yet.
+- Free scan: a read-only estimate of what AI agents would cost, priced from each platform's published rates and the customer's own automation. It reads automation settings and record counts, never the contents of records (for the top-changing users it keeps only an ID and user type), and runs on the customer's own machine. Our Salesforce scan is free. We send links by email in small batches, to companies in the United States for now. The Microsoft Dynamics 365 scan is in prototype, and we don't offer a ServiceNow scan yet.
 - Preflight (prototype): an MCP server and proxy that prices each agent call before it runs.
 
 ## Agent pricing by platform (ServiceNow and SAP checked December 14, 2026; all others December 15, 2026)
