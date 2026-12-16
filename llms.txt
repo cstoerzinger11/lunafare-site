@@ -5,7 +5,7 @@
 ## What we offer
 
 - Free scan: a read-only estimate of what AI agents would cost, priced from each platform's published rates and the customer's own automation. It reads automation settings and record counts, never the contents of records (for the top-changing users it keeps only an ID and user type), and runs on the customer's own machine. The free scan is for Salesforce.
-- Preflight (early access): an MCP server and proxy that prices each agent call before it runs.
+- Preflight (prototype): an MCP server and proxy that prices each agent call before it runs.
 
 ## Agent pricing by platform (ServiceNow and SAP checked December 14, 2026; all others December 15, 2026)
 
