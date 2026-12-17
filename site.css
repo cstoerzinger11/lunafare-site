@@ -217,3 +217,4 @@ form.card,.card{background:#fff;border:1px solid var(--line);border-radius:14px;
 @media(max-width:480px){.w{padding-inline:20px}.facts{grid-template-columns:minmax(0,1fr)}.facts div,.facts div+div{border-left:0;padding:22px 0}.facts div+div{border-top:1px solid var(--n3)}.hero .row .b,.cta .b{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.sh,.sf,.toc,.cta{display:none}}
+.imp{margin:28px 0;font-size:13px;line-height:1.6;color:var(--mute)}.imp summary{cursor:pointer;min-height:32px}.imp p{margin:8px 0 0;max-width:80ch}
