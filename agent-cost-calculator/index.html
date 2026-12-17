@@ -33,6 +33,7 @@
           <label><input type="radio" name="plat" value="cu" id="pCu" checked><span>Your platform's rates</span></label>
           <label><input type="radio" name="plat" value="sf" id="pSf"><span>Salesforce, published</span></label>
         </div>
+        <p class="sm" style="margin:6px 0 0">Announced rates. Salesforce isn't charging yet.</p>
       </div>
       <div class="two" id="cuBox">
         <div class="field"><label for="rs">Price per plain action ($)</label><input type="number" id="rs" min="0" step="0.005" value="0.01"></div>
@@ -81,7 +82,7 @@ function calc(){
   h+=line("Writes that set off automation",n0(adv),usd0(adv*ra))+line("Plain writes",n0(plain),usd0(plain*rs))+line("Reads",n0(reads),usd0(reads*rs));
   if(per)h+=line("Included allowance","−"+n0(covered),"−"+usd0(gross*share));
   h+=line("<b>Per month</b>",n0(acts),usd0(net));
-  if(saving>0)h+=`<div class="sav"><b>${usd0(saving*12)} a year</b>may be avoidable, based on the share you entered.</div>`;
+  if(saving>0)h+=`<div class="sav"><b>Estimated ${usd0(saving*12)} a year</b>may be avoidable, based on the share you entered.</div>`;
   h+=`<p class="sm" style="margin:16px 0 0">${gross>0?`If no automation fired, the same work would cost ${usd0(flat*12)} a year, so automation adds ${usd0((net-flat)*12)}.`:"Move the sliders to see an estimate."}</p>`;
   $("calcOut").innerHTML=h;
   try{localStorage.setItem(KEY,JSON.stringify({w:W,p:Math.round(P*100),share:Math.round(X*100),r:R,u:U,ed:ed.value,kind:$("kPer").checked?"per":"ent",plat:cu?"cu":"sf",rs:$("rs").value,ra:$("ra").value}))}catch(e){}
