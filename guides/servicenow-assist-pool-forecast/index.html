@@ -53,14 +53,14 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <!--shell:top--><a class="skip" href="#content">Skip to content</a>
 <header class="sh"><div class="w"><a class="lg" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <i>ai</i></a>
 <nav class="mn" id="menu" aria-label="Main"><div class="mi"><button class="t" type="button" aria-expanded="false">Product</button><div class="dd one"><a href="/product/#scan"><b>Scan</b><span>What your agents would cost</span></a><a href="/product/#preflight"><b>Preflight</b><span>A price on every call before it runs</span></a><a class="all" href="/product/">Product overview</a></div></div><div class="mi"><button class="t" type="button" aria-expanded="false">Platforms</button><div class="dd one"><a href="/guides/salesforce-ai-agent-costs-2027/"><b>Salesforce</b><span>Announced: $0.01 or $0.10 an action</span></a><a href="/servicenow-agent-pricing/"><b>ServiceNow</b><span>How outside agents draw on assists</span></a><a href="/agent-pricing/#microsoft"><b>Microsoft</b><span>Copilot Credits and Dataverse</span></a><a href="/agent-pricing/#reported"><b>Workday, Atlassian and more</b><span>Where each vendor's terms stand</span></a><a class="all" href="/agent-pricing/">Compare all platforms</a></div></div><div class="mi"><button class="t" type="button" aria-expanded="false">Resources</button><div class="dd"><a href="/agent-pricing/"><b>Agent Pricing Tracker</b><span>Each platform's terms, and when we checked</span></a><a href="/salesforce-agent-pricing-calculator/"><b>Salesforce calculator</b><span>Price agent work object by object</span></a><a href="/servicenow-agent-cost-calculator/"><b>ServiceNow calculator</b><span>Count assists for MCP calls and records</span></a><a href="/guides/salesforce-ai-agent-costs-2027/"><b>Salesforce cost guide</b><span>Rates, dates and what 1,000 actions cost</span></a><a href="/guides/salesforce-agent-registration-checklist/"><b>Registration checklist</b><span>Dates and steps for registering agents</span></a><a href="/which-salesforce-automation-is-advanced/"><b>What counts as Advanced</b><span>Which automations are priced at ten times the rate</span></a><a href="/guides/servicenow-assist-pool-forecast/"><b>Assist pool forecast</b><span>Size your ServiceNow pool before renewal</span></a><a class="all" href="/resources/">All resources</a></div></div><a class="t" href="/security/">Security</a><a class="t" href="/about/">About</a></nav>
-<a class="b p" href="/free-scan/">Request your free scan</a>
+<a class="b p" href="/free-scan/">Get your free scan</a>
 <button class="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" stroke-width="2"/></svg></button>
 </div></header><!--/shell:top-->
 
 <div class="ph dark"><div class="w"><p class="bc"><a href="/resources/">Resources</a></p><h1>ServiceNow assists: how to forecast your pool before renewal</h1></div></div>
-<div class="w dc"><aside class="toc"><nav aria-label="On this page"><b>On this page</b><a href="#counts">What draws on the pool</a><a href="#steps">How to build the forecast</a><a href="#example">Worked example</a><a href="#ask">What to ask ServiceNow before you renew</a><a href="#reduce">What can make a pool last longer</a><a href="#faq">Questions</a></nav></aside><main id="content">
+<div class="w dc"><aside class="toc"><nav aria-label="On this page"><b>On this page</b><a href="#counts">What draws on the pool</a><a href="#steps">How to build the forecast</a><a href="#example">Worked example</a><a href="#ask">What to ask ServiceNow before you renew</a><a href="#reduce">Make the pool last longer</a><a href="#faq">Questions</a></nav></aside><main id="content">
 
-<p class="lede">Your ServiceNow contract includes a yearly pool of <strong>assists</strong>. Now Assist draws on it, and so do outside AI agents such as Claude, ChatGPT or Copilot when they work through ServiceNow's MCP Server. Use above the pool is invoiced, at $0.20 an assist by default. This guide shows how to estimate whether your pool will last, and what to settle with ServiceNow before you renew.</p>
+<p class="lede">Your ServiceNow contract includes a yearly pool of <strong>assists</strong>. Now Assist draws on it, and so do outside AI agents such as Claude, ChatGPT or Copilot when they work through ServiceNow's MCP Server. Use above the pool is invoiced, at $0.20 an assist by default. Estimate whether your pool lasts, and settle the open terms with ServiceNow before you renew.</p>
 <p class="meta">Published December 15, 2026 · Terms checked December 14, 2026 · <a href="/servicenow-agent-pricing/">ServiceNow AI agent pricing explained</a> · <a href="/agent-pricing/">Agent Pricing Tracker</a></p>
 
 <h2 id="counts">What draws on the assist pool</h2>
@@ -83,7 +83,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <p class="src">Source for the pool terms: <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/servicenow-otto-overview.pdf" rel="nofollow">ServiceNow Otto Overview</a>, effective Nov 12, 2026. Checked Dec 14, 2026.</p>
 <h3>2. See what you use today</h3>
 <p>Subscription Management shows assist use <a href="https://www.servicenow.com/docs/r/platform-administration/monitoring-now-assist-usage.html" rel="nofollow">by instance, skill and domain</a>. It needs the usage_admin, sn_sub_man.admin or admin role. AI Admin Center shows the <a href="https://www.servicenow.com/docs/r/intelligent-experiences/now-assist-center-assist-consumption.html" rel="nofollow">last three months</a> by skills, agents, agentic workflows and others. Work out an average week.</p>
-<p>The documentation we read describes no separate line for MCP Server calls or record reads and writes. So you may see the pool going down without seeing that outside agents are the reason.</p>
+<p>The documentation we read describes no separate line for MCP Server calls or record reads and writes. The pool can go down without showing that outside agents are the reason.</p>
 <p class="src">Sources: ServiceNow documentation, <a href="https://www.servicenow.com/docs/r/platform-administration/monitoring-now-assist-usage.html" rel="nofollow">Monitoring Now Assist usage</a> and <a href="https://www.servicenow.com/docs/r/intelligent-experiences/now-assist-center-assist-consumption.html" rel="nofollow">assist consumption in AI Admin Center</a>. Checked Dec 14, 2026.</p>
 <h3>3. Estimate what outside agents will do each week</h3>
 <p>For each agent, write down three numbers: calls to the MCP Server, records written, and records read. If agents aren't live yet, start from the work they will take over.</p>
@@ -93,11 +93,11 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <p>Add today's weekly use to the agents' use, multiply by the weeks left in your period, and compare the result with what is left in the pool. Use a range, because ServiceNow hasn't published how some of these rows combine.</p>
 <p>You can <a href="/servicenow-agent-cost-calculator/">price your own volume</a> with the ServiceNow calculator.</p>
 
-<div class="strip"><p><strong>How many assists will your instance burn?</strong> The free scan runs on Salesforce. This guide can still help you work out the estimate yourself.</p><a href="/free-scan/">Tell us you'd want a ServiceNow scan</a></div>
+<div class="strip"><p><strong>How many assists will your instance use?</strong> The free scan runs on Salesforce. Use this guide to build the ServiceNow estimate yourself.</p><a href="/free-scan/">On ServiceNow? Talk to us.</a></div>
 
 <h2 id="example">Worked example</h2>
 <div class="ex">
-<p><strong>Illustrative only.</strong> The pool and volumes are made up; the rates are ServiceNow's. A company has a pool of <strong>300,000 assists a year</strong> and uses <strong>4,000 a week</strong> today, which is 208,000 a year. It adds outside agents that make <strong>1,000 one-record updates</strong> and <strong>2,000 one-record reads</strong> a week through the MCP Server, one call each. No AI skill runs. These are four possible readings of the terms, not all of them.</p>
+<p><strong>Modeled example.</strong> The pool and volumes are illustrative; the rates are ServiceNow's. A company has a pool of <strong>300,000 assists a year</strong> and uses <strong>4,000 a week</strong> today, which is 208,000 a year. It adds outside agents that make <strong>1,000 one-record updates</strong> and <strong>2,000 one-record reads</strong> a week through the MCP Server, one call each. No AI skill runs. Four of the possible readings of the terms:</p>
 <div class="tbl"><table>
 <thead><tr><th>How the terms are read</th><th>Agent assists a week</th><th>Total for the year</th><th>The pool</th><th>Overage at $0.20</th></tr></thead>
 <tbody>
@@ -106,13 +106,13 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <tr><td>Both count, and each call's records round up to 1 assist</td><td class="n">6,000</td><td class="n">520,000</td><td>Runs out in week 30</td><td class="n">$44,000</td></tr>
 <tr><td>Calls and records both count, and each update also starts a flow that counts as an "Automation execution"</td><td class="n">8,070</td><td class="n">627,640</td><td>Runs out in week 25</td><td class="n">$65,528</td></tr>
 </tbody></table></div>
-<p>The last row is the least certain. ServiceNow also sells a separate Flow product, and its <a href="https://www.letsflow.ai/pricing" rel="nofollow">pricing page</a> lists $1 per automation run. So "Automation execution" may mean that product, not ordinary flows on your instance. ServiceNow hasn't said.</p>
-<p style="margin:0">The agents do the same work in every row. Whether this company pays nothing or tens of thousands of dollars depends on terms ServiceNow hasn't published, so it is worth getting them in writing.</p>
+<p>The last row is the least certain. ServiceNow also sells a separate Flow product, and its <a href="https://www.letsflow.ai/pricing" rel="nofollow">pricing page</a> lists $1 per automation run. ServiceNow hasn’t said whether “Automation execution” means that product or ordinary flows on your instance.</p>
+<p style="margin:0">The agents do the same work in every row. In this example, overage runs from $0 to $65,528 across these four readings of the terms, set by terms ServiceNow hasn't published. Get them in writing.</p>
 <p class="src">Sources: rates from the <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/servicenow-otto-overview.pdf" rel="nofollow">Otto Overview</a>, effective Nov 12, 2026, section 2.1; $0.20 from the <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/sn-overage-fee-schedule.pdf" rel="nofollow">Overage Fee Schedule</a>, effective Jan 30, 2026. Checked Dec 14, 2026.</p>
 </div>
 
 <h2 id="ask">What to ask ServiceNow before you renew</h2>
-<p>We couldn't find a published answer to the first three. The rest depend on your contract.</p>
+<p>We found no published answer to the first three. The rest depend on your contract.</p>
 <ol>
 <li>Does one MCP Server call that writes a record use the call assist, the record assist, or both?</li>
 <li>Are record assists added up over a period, or rounded up for each call?</li>
@@ -124,18 +124,18 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <li>Can we get a usage report that separates outside agents from Now Assist?</li>
 </ol>
 
-<h2 id="reduce">What can make a pool last longer</h2>
+<h2 id="reduce">Make the pool last longer</h2>
 <ul>
 <li><strong>Skip updates that change nothing,</strong> so agents don't write values a record already has.</li>
 <li><strong>Avoid repeat reads</strong> of records the agent has already read for the same task.</li>
 <li><strong>Check AI skills that run on every change,</strong> and limit them to the changes that need them.</li>
-<li><strong>Plan your testing.</strong> Agent tests in sub-production may use the same pool.</li>
+<li><strong>Plan your testing.</strong> Agent tests in sub-production can draw on the same pool.</li>
 </ul>
 
 <div class="box">
 <h2>Work out your assist use before the renewal</h2>
 <p>The free scan runs on Salesforce. Tell us if ServiceNow is your platform.</p>
-<a href="/free-scan/">Tell us you'd want a ServiceNow scan</a>
+<a href="/free-scan/">On ServiceNow? Talk to us.</a>
 </div>
 
 <h2 id="faq">Questions</h2>
@@ -150,7 +150,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <p class="src">Sources for these answers: <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/servicenow-otto-overview.pdf" rel="nofollow">Otto Overview</a> (Nov 12, 2026), <a href="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/legal/sn-overage-fee-schedule.pdf" rel="nofollow">Overage Fee Schedule</a> (Jan 30, 2026), <a href="https://www.servicenow.com/docs/r/platform-administration/monitoring-now-assist-usage.html" rel="nofollow">Monitoring Now Assist usage</a> and <a href="https://www.servicenow.com/docs/r/intelligent-experiences/now-assist-center-assist-consumption.html" rel="nofollow">AI Admin Center assist consumption</a>. Checked Dec 14, 2026.</p>
 <details class="imp"><summary>Important information</summary><p>Figures are our reading of ServiceNow's published terms as of the date shown. ServiceNow changes its terms, and your own contract may differ. Check ServiceNow's current terms and your order form before relying on any figure. This guide is not legal, financial or procurement advice.</p></details>
 </main></div>
-<!--shell:bottom--><footer class="sf"><div class="w"><div class="g"><div><a class="lg" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <i>ai</i></a><p>The cost of what runs in the dark.</p></div><div><h2>Product</h2><ul><li><a href="/product/#scan">Scan</a></li><li><a href="/product/#preflight">Preflight</a></li></ul></div><div><h2>Platforms</h2><ul><li><a href="/guides/salesforce-ai-agent-costs-2027/">Salesforce</a></li><li><a href="/servicenow-agent-pricing/">ServiceNow</a></li><li><a href="/agent-pricing/#microsoft">Microsoft</a></li><li><a href="/agent-pricing/#reported">Workday, Atlassian and more</a></li></ul></div><div><h2>Resources</h2><ul><li><a href="/agent-pricing/">Agent Pricing Tracker</a></li><li><a href="/salesforce-agent-pricing-calculator/">Salesforce calculator</a></li><li><a href="/guides/salesforce-ai-agent-costs-2027/">Salesforce cost guide</a></li><li><a href="/guides/salesforce-agent-registration-checklist/">Registration checklist</a></li><li><a href="/which-salesforce-automation-is-advanced/">What counts as Advanced</a></li><li><a href="/guides/servicenow-assist-pool-forecast/">Assist pool forecast</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/security/">Security</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/free-scan/">Request your free scan</a></li><li><a href="/scan-user-agreement/">Scan user agreement</a></li><li><a href="mailto:hello@lunafare.ai">hello@lunafare.ai</a></li></ul></div></div>
+<!--shell:bottom--><footer class="sf"><div class="w"><div class="g"><div><a class="lg" href="/" aria-label="Lunafare AI home"><svg width="26" height="26" viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" d="M-0.660 -19.989A20 20 0 1 0 18.198 8.298A17 17 0 0 1 -0.660 -19.989Z"/></svg>lunafare <i>ai</i></a><p>The cost of what runs in the dark.</p></div><div><h2>Product</h2><ul><li><a href="/product/#scan">Scan</a></li><li><a href="/product/#preflight">Preflight</a></li></ul></div><div><h2>Platforms</h2><ul><li><a href="/guides/salesforce-ai-agent-costs-2027/">Salesforce</a></li><li><a href="/servicenow-agent-pricing/">ServiceNow</a></li><li><a href="/agent-pricing/#microsoft">Microsoft</a></li><li><a href="/agent-pricing/#reported">Workday, Atlassian and more</a></li></ul></div><div><h2>Resources</h2><ul><li><a href="/agent-pricing/">Agent Pricing Tracker</a></li><li><a href="/salesforce-agent-pricing-calculator/">Salesforce calculator</a></li><li><a href="/guides/salesforce-ai-agent-costs-2027/">Salesforce cost guide</a></li><li><a href="/guides/salesforce-agent-registration-checklist/">Registration checklist</a></li><li><a href="/which-salesforce-automation-is-advanced/">What counts as Advanced</a></li><li><a href="/guides/servicenow-assist-pool-forecast/">Assist pool forecast</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/security/">Security</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/free-scan/">Get your free scan</a></li><li><a href="/scan-user-agreement/">Scan user agreement</a></li><li><a href="mailto:hello@lunafare.ai">hello@lunafare.ai</a></li></ul></div></div>
 <div class="lgl"><p>Lunafare AI is independent and not affiliated with or endorsed by any platform named on this site. All product and company names are trademarks of their respective owners.</p><p>Prices are our reading of each vendor's published terms on the dates shown. Estimates aren't quotes, and your contract may differ.</p></div></div></footer>
 <script src="/site.js?v=4" defer></script><!--/shell:bottom-->
 
